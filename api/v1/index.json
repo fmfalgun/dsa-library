@@ -1,5 +1,6 @@
 {
   "aliases": {
+    "0/1 knapsack": "knapsack",
     "adjacency list": "graph-representation",
     "adjacency matrix": "graph-representation",
     "all-pairs shortest paths": "floyd-warshall",
@@ -12,6 +13,7 @@
     "bfs": "breadth-first-search",
     "big-o notation": "complexity-analysis",
     "bin sort": "bucket-sort",
+    "binary exponentiation": "fast-exponentiation",
     "binary heap": "heap",
     "binary indexed tree": "fenwick-tree",
     "binary search on the answer": "binary-search",
@@ -42,9 +44,15 @@
     "edge list": "graph-representation",
     "edmonds-karp": "maximum-flow",
     "exhaustive search with pruning": "backtracking",
+    "exponentiation by squaring": "fast-exponentiation",
+    "extended euclidean algorithm": "euclidean-gcd",
+    "failure function": "kmp",
     "fifo": "queue",
     "ford-fulkerson": "maximum-flow",
+    "fractional knapsack": "knapsack",
+    "gcd": "euclidean-gcd",
     "graph": "graph-representation",
+    "greatest common divisor": "euclidean-gcd",
     "greedy approach": "greedy",
     "greedy choice": "greedy",
     "growable array": "dynamic-array",
@@ -53,39 +61,56 @@
     "heapsort": "heap-sort",
     "height-balanced tree": "avl-tree",
     "hoare's selection algorithm": "quickselect",
+    "huffman tree": "huffman-coding",
     "inorder traversal": "binary-tree",
+    "interval dp": "matrix-chain-multiplication",
+    "interval partitioning": "activity-selection",
+    "interval scheduling": "activity-selection",
     "kahn's algorithm": "topological-sort",
+    "knuth-morris-pratt": "kmp",
     "kosaraju's algorithm": "strongly-connected-components",
     "kruskal minimum spanning tree": "kruskal",
+    "lcm": "euclidean-gcd",
+    "lcs": "longest-common-subsequence",
     "level-order traversal": "binary-tree",
+    "levenshtein distance": "edit-distance",
     "lifo": "stack",
+    "lis": "longest-increasing-subsequence",
     "list (fixed-size)": "arrays",
     "lower bound": "binary-search",
     "lsd radix sort": "radix-sort",
     "max flow": "maximum-flow",
     "max-heap": "heap",
+    "meeting rooms": "activity-selection",
     "mergesort": "merge-sort",
     "min cut": "maximum-flow",
     "min-heap": "heap",
     "minimum coins": "coin-change",
     "minimum spanning tree": "kruskal",
+    "modular exponentiation": "fast-exponentiation",
     "monotone queue": "monotonic-deque",
     "monotone stack": "monotonic-stack",
     "moving window": "sliding-window",
     "msd radix sort": "radix-sort",
     "multiway search tree": "b-tree",
     "next greater element": "monotonic-stack",
+    "optimal parenthesization": "matrix-chain-multiplication",
     "partition-exchange sort": "quick-sort",
+    "patience sorting": "longest-increasing-subsequence",
+    "polynomial hash": "rabin-karp",
     "postorder traversal": "binary-tree",
+    "prefix function": "kmp",
     "prefix sum": "prefix-sums",
     "prefix tree": "trie",
     "preorder traversal": "binary-tree",
     "prim minimum spanning tree": "prim",
+    "prime sieve": "sieve-of-eratosthenes",
     "priority queue": "heap",
     "quicksort": "quick-sort",
     "recursive function": "recursion",
     "resizable array": "dynamic-array",
     "ring buffer": "queue",
+    "rolling hash": "rabin-karp",
     "scc": "strongly-connected-components",
     "segtree": "segment-tree",
     "select sort": "selection-sort",
@@ -93,7 +118,9 @@
     "sequential search": "linear-search",
     "singly linked list": "linked-list",
     "sinking sort": "bubble-sort",
+    "smallest prime factor sieve": "sieve-of-eratosthenes",
     "straight insertion": "insertion-sort",
+    "string hashing": "rabin-karp",
     "symmetric binary b-tree": "red-black-tree",
     "tarjan's scc algorithm": "strongly-connected-components",
     "time complexity": "complexity-analysis",
@@ -101,12 +128,15 @@
     "tree traversal": "binary-tree",
     "two pointer technique": "two-pointers",
     "ultra sort": "counting-sort",
+    "unbounded knapsack": "knapsack",
     "upper bound": "binary-search",
-    "vector": "dynamic-array"
+    "vector": "dynamic-array",
+    "z-array": "z-algorithm",
+    "z-function": "z-algorithm"
   },
-  "content_hash": "266c5215ea5267dd90b0e9ec1fb536b727b17530d33da063f9f8d48718eedd28",
+  "content_hash": "0b2ee0769214d49d5140feed1d2e47af8901f89136b77c7b3285dbee90f2333c",
   "counts": {
-    "concepts": 54,
+    "concepts": 67,
     "discussions": 1,
     "problems": 1
   },
@@ -146,6 +176,59 @@
       "url": "https://fmfalgun.github.io/dsa-library/discussions/2026-11-17-why-greedy-fails-coin-change.md",
       "xrefs": []
     },
+    "activity-selection": {
+      "aliases": [
+        "interval partitioning",
+        "interval scheduling",
+        "meeting rooms"
+      ],
+      "complexity": {
+        "fewest-rooms": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        },
+        "merge-overlaps": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        },
+        "most-intervals": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "greedy",
+          "heap"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/activity-selection.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Picks the most non-overlapping intervals by always taking the one that ends first; includes related interval problems.",
+      "tags": [
+        "greedy",
+        "intervals",
+        "sorting"
+      ],
+      "title": "Activity selection and intervals",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/activity-selection.md",
+      "xrefs": []
+    },
     "amortized-analysis": {
       "aliases": [
         "amortised analysis",
@@ -164,6 +247,7 @@
         "required_by": [
           "dynamic-array",
           "hash-table",
+          "kmp",
           "monotonic-stack",
           "union-find"
         ],
@@ -224,14 +308,17 @@
           "graph-representation",
           "hash-table",
           "insertion-sort",
+          "kmp",
           "linear-search",
           "monotonic-deque",
           "prefix-sums",
           "queue",
           "selection-sort",
+          "sieve-of-eratosthenes",
           "sliding-window",
           "two-pointers",
-          "union-find"
+          "union-find",
+          "z-algorithm"
         ],
         "used_by": [],
         "variant_of": null,
@@ -495,7 +582,8 @@
           "two-pointers"
         ],
         "required_by": [
-          "b-tree"
+          "b-tree",
+          "longest-increasing-subsequence"
         ],
         "used_by": [],
         "variant_of": null,
@@ -617,6 +705,7 @@
         ],
         "required_by": [
           "heap",
+          "huffman-coding",
           "segment-tree",
           "trie"
         ],
@@ -672,7 +761,9 @@
           "complexity-analysis"
         ],
         "related": [],
-        "required_by": [],
+        "required_by": [
+          "fast-exponentiation"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -915,7 +1006,8 @@
           "dynamic-programming"
         ],
         "related": [
-          "greedy"
+          "greedy",
+          "knapsack"
         ],
         "required_by": [],
         "used_by": [],
@@ -960,12 +1052,14 @@
           "bubble-sort",
           "counting-sort",
           "divide-and-conquer",
+          "euclidean-gcd",
           "fenwick-tree",
           "insertion-sort",
           "linear-search",
           "linked-list",
           "recursion",
-          "selection-sort"
+          "selection-sort",
+          "sieve-of-eratosthenes"
         ],
         "used_by": [],
         "variant_of": null,
@@ -1174,6 +1268,7 @@
         ],
         "required_by": [
           "binary-search",
+          "fast-exponentiation",
           "merge-sort",
           "quick-sort",
           "segment-tree"
@@ -1279,7 +1374,12 @@
         "required_by": [
           "bellman-ford",
           "coin-change",
-          "floyd-warshall"
+          "edit-distance",
+          "floyd-warshall",
+          "knapsack",
+          "longest-common-subsequence",
+          "longest-increasing-subsequence",
+          "matrix-chain-multiplication"
         ],
         "used_by": [],
         "variant_of": null,
@@ -1300,6 +1400,155 @@
       "type": "paradigm",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/dynamic-programming.md",
+      "xrefs": []
+    },
+    "edit-distance": {
+      "aliases": [
+        "levenshtein distance"
+      ],
+      "complexity": {
+        "distance": {
+          "space": "O(min(m, n))",
+          "time": "O(m * n)"
+        },
+        "with-steps": {
+          "space": "O(m * n)",
+          "time": "O(m * n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-programming"
+        ],
+        "related": [
+          "longest-common-subsequence"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/edit-distance.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Counts the fewest insertions, deletions and replacements that turn one string into another, in O(mn).",
+      "tags": [
+        "dynamic-programming",
+        "strings"
+      ],
+      "title": "Edit distance",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/edit-distance.md",
+      "xrefs": []
+    },
+    "euclidean-gcd": {
+      "aliases": [
+        "extended euclidean algorithm",
+        "gcd",
+        "greatest common divisor",
+        "lcm"
+      ],
+      "complexity": {
+        "extended": {
+          "space": "O(1)",
+          "time": "O(log min(a, b))"
+        },
+        "gcd": {
+          "space": "O(1)",
+          "time": "O(log min(a, b))"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "complexity-analysis",
+          "recursion"
+        ],
+        "related": [
+          "fast-exponentiation"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/euclidean-gcd.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the greatest common divisor by repeatedly replacing a pair with (b, a mod b), in O(log min(a, b)).",
+      "tags": [
+        "math",
+        "number-theory"
+      ],
+      "title": "Euclidean algorithm for GCD",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/euclidean-gcd.md",
+      "xrefs": []
+    },
+    "fast-exponentiation": {
+      "aliases": [
+        "binary exponentiation",
+        "exponentiation by squaring",
+        "modular exponentiation"
+      ],
+      "complexity": {
+        "matrix-power": {
+          "space": "O(k^2)",
+          "time": "O(k^3 log n)"
+        },
+        "power": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "bit-manipulation",
+          "divide-and-conquer"
+        ],
+        "related": [
+          "euclidean-gcd"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/fast-exponentiation.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Computes a power with O(log n) multiplications by squaring; also works modulo a number and for matrices.",
+      "tags": [
+        "math",
+        "matrices",
+        "number-theory"
+      ],
+      "title": "Fast exponentiation",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/fast-exponentiation.md",
       "xrefs": []
     },
     "fenwick-tree": {
@@ -1487,10 +1736,13 @@
         "prerequisites": [],
         "related": [
           "coin-change",
-          "dynamic-programming"
+          "dynamic-programming",
+          "knapsack"
         ],
         "required_by": [
+          "activity-selection",
           "dijkstra",
+          "huffman-coding",
           "kruskal",
           "prim"
         ],
@@ -1551,6 +1803,7 @@
         "required_by": [
           "graph-representation",
           "prefix-sums",
+          "rabin-karp",
           "trie"
         ],
         "used_by": [],
@@ -1613,8 +1866,10 @@
           "segment-tree"
         ],
         "required_by": [
+          "activity-selection",
           "dijkstra",
           "heap-sort",
+          "huffman-coding",
           "prim"
         ],
         "used_by": [],
@@ -1691,6 +1946,56 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/heap-sort.md",
       "xrefs": []
     },
+    "huffman-coding": {
+      "aliases": [
+        "huffman tree"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(k)",
+          "time": "O(k log k)"
+        },
+        "encode": {
+          "space": "O(n)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-tree",
+          "greedy",
+          "heap"
+        ],
+        "related": [
+          "trie"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/huffman-coding.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Builds the shortest prefix-free binary code for given symbol frequencies by repeatedly merging the two rarest.",
+      "tags": [
+        "greedy",
+        "heaps",
+        "trees"
+      ],
+      "title": "Huffman coding",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/huffman-coding.md",
+      "xrefs": []
+    },
     "insertion-sort": {
       "aliases": [
         "straight insertion"
@@ -1744,6 +2049,111 @@
       "type": "algorithm",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/insertion-sort.md",
+      "xrefs": []
+    },
+    "kmp": {
+      "aliases": [
+        "failure function",
+        "knuth-morris-pratt",
+        "prefix function"
+      ],
+      "complexity": {
+        "build-table": {
+          "space": "O(m)",
+          "time": "O(m)"
+        },
+        "search": {
+          "space": "O(m)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "amortized-analysis",
+          "arrays"
+        ],
+        "related": [
+          "rabin-karp",
+          "z-algorithm"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/kmp.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds a pattern in a text in O(n + m) by using the pattern's own repeated beginnings to never re-read the text.",
+      "tags": [
+        "searching",
+        "strings"
+      ],
+      "title": "Knuth-Morris-Pratt algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/kmp.md",
+      "xrefs": []
+    },
+    "knapsack": {
+      "aliases": [
+        "0/1 knapsack",
+        "fractional knapsack",
+        "unbounded knapsack"
+      ],
+      "complexity": {
+        "fractional": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        },
+        "unbounded": {
+          "space": "O(W)",
+          "time": "O(n * W)"
+        },
+        "zero-one": {
+          "space": "O(W)",
+          "time": "O(n * W)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-programming"
+        ],
+        "related": [
+          "coin-change",
+          "greedy"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/knapsack.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Chooses items with weights and values to get the most value within a weight limit, by dynamic programming in O(nW).",
+      "tags": [
+        "dynamic-programming",
+        "greedy"
+      ],
+      "title": "Knapsack problem",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/knapsack.md",
       "xrefs": []
     },
     "kruskal": {
@@ -1956,6 +2366,146 @@
       "type": "data-structure",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/linked-list.md",
+      "xrefs": []
+    },
+    "longest-common-subsequence": {
+      "aliases": [
+        "lcs"
+      ],
+      "complexity": {
+        "length-and-string": {
+          "space": "O(m * n)",
+          "time": "O(m * n)"
+        },
+        "length-only": {
+          "space": "O(min(m, n))",
+          "time": "O(m * n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-programming"
+        ],
+        "related": [
+          "edit-distance",
+          "longest-increasing-subsequence"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/longest-common-subsequence.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the longest sequence of characters that appears in the same order in two strings, in O(mn).",
+      "tags": [
+        "dynamic-programming",
+        "strings"
+      ],
+      "title": "Longest common subsequence",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/longest-common-subsequence.md",
+      "xrefs": []
+    },
+    "longest-increasing-subsequence": {
+      "aliases": [
+        "lis",
+        "patience sorting"
+      ],
+      "complexity": {
+        "binary-search": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        },
+        "dynamic-programming": {
+          "space": "O(n)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-search",
+          "dynamic-programming"
+        ],
+        "related": [
+          "longest-common-subsequence"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/longest-increasing-subsequence.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the longest strictly increasing selection of items in their original order, in O(n log n) with binary search.",
+      "tags": [
+        "arrays",
+        "binary-search",
+        "dynamic-programming"
+      ],
+      "title": "Longest increasing subsequence",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/longest-increasing-subsequence.md",
+      "xrefs": []
+    },
+    "matrix-chain-multiplication": {
+      "aliases": [
+        "interval dp",
+        "optimal parenthesization"
+      ],
+      "complexity": {
+        "best-order": {
+          "space": "O(n^2)",
+          "time": "O(n^3)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-programming"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/matrix-chain-multiplication.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the order of multiplying a chain of matrices with the fewest scalar multiplications; the model for interval DP.",
+      "tags": [
+        "dynamic-programming",
+        "matrices"
+      ],
+      "title": "Matrix chain multiplication",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/matrix-chain-multiplication.md",
       "xrefs": []
     },
     "maximum-flow": {
@@ -2442,6 +2992,58 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/quickselect.md",
       "xrefs": []
     },
+    "rabin-karp": {
+      "aliases": [
+        "polynomial hash",
+        "rolling hash",
+        "string hashing"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n + m)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n * m)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "hash-table",
+          "sliding-window"
+        ],
+        "related": [
+          "kmp",
+          "z-algorithm"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/rabin-karp.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds a pattern by comparing a rolling hash of each text window with the pattern's hash, in O(n + m) expected time.",
+      "tags": [
+        "hashing",
+        "sliding-window",
+        "strings"
+      ],
+      "title": "Rabin-Karp algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/rabin-karp.md",
+      "xrefs": []
+    },
     "radix-sort": {
       "aliases": [
         "digital sort",
@@ -2514,7 +3116,8 @@
           "backtracking",
           "binary-tree",
           "depth-first-search",
-          "divide-and-conquer"
+          "divide-and-conquer",
+          "euclidean-gcd"
         ],
         "used_by": [],
         "variant_of": null,
@@ -2699,6 +3302,57 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/selection-sort.md",
       "xrefs": []
     },
+    "sieve-of-eratosthenes": {
+      "aliases": [
+        "prime sieve",
+        "smallest prime factor sieve"
+      ],
+      "complexity": {
+        "factorise-with-table": {
+          "space": "O(n)",
+          "time": "O(log n)"
+        },
+        "sieve": {
+          "space": "O(n)",
+          "time": "O(n log log n)"
+        },
+        "single-check": {
+          "space": "O(1)",
+          "time": "O(sqrt n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/sieve-of-eratosthenes.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds all primes up to n by crossing out the multiples of each prime, in O(n log log n).",
+      "tags": [
+        "math",
+        "number-theory"
+      ],
+      "title": "Sieve of Eratosthenes",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/sieve-of-eratosthenes.md",
+      "xrefs": []
+    },
     "sliding-window": {
       "aliases": [
         "moving window"
@@ -2721,7 +3375,9 @@
           "prefix-sums",
           "two-pointers"
         ],
-        "required_by": [],
+        "required_by": [
+          "rabin-karp"
+        ],
         "used_by": [
           "leetcode-0239-sliding-window-maximum"
         ],
@@ -2926,7 +3582,9 @@
           "binary-tree",
           "hash-table"
         ],
-        "related": [],
+        "related": [
+          "huffman-coding"
+        ],
         "required_by": [],
         "used_by": [],
         "variant_of": null,
@@ -2967,7 +3625,9 @@
           "binary-search",
           "sliding-window"
         ],
-        "required_by": [],
+        "required_by": [
+          "z-algorithm"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -3044,6 +3704,56 @@
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/union-find.md",
       "xrefs": []
+    },
+    "z-algorithm": {
+      "aliases": [
+        "z-array",
+        "z-function"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(n)",
+          "time": "O(n)"
+        },
+        "pattern-search": {
+          "space": "O(n + m)",
+          "time": "O(n + m)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "two-pointers"
+        ],
+        "related": [
+          "kmp",
+          "rabin-karp"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/z-algorithm.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Computes, for every position, how long the text from there matches the beginning of the string, in O(n) total.",
+      "tags": [
+        "searching",
+        "strings"
+      ],
+      "title": "Z-algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/z-algorithm.md",
+      "xrefs": []
     }
   },
   "redirects": {},
@@ -3055,6 +3765,7 @@
       "dynamic-array",
       "leetcode-0239-sliding-window-maximum",
       "linear-search",
+      "longest-increasing-subsequence",
       "monotonic-deque",
       "monotonic-stack",
       "prefix-sums",
@@ -3066,7 +3777,8 @@
       "backtracking"
     ],
     "binary-search": [
-      "binary-search"
+      "binary-search",
+      "longest-increasing-subsequence"
     ],
     "bit-manipulation": [
       "bit-manipulation",
@@ -3091,7 +3803,12 @@
       "bellman-ford",
       "coin-change",
       "dynamic-programming",
-      "floyd-warshall"
+      "edit-distance",
+      "floyd-warshall",
+      "knapsack",
+      "longest-common-subsequence",
+      "longest-increasing-subsequence",
+      "matrix-chain-multiplication"
     ],
     "graphs": [
       "bellman-ford",
@@ -3110,30 +3827,48 @@
     ],
     "greedy": [
       "2026-11-17-why-greedy-fails-coin-change",
+      "activity-selection",
       "coin-change",
       "dijkstra",
       "greedy",
+      "huffman-coding",
+      "knapsack",
       "kruskal",
       "prim"
     ],
     "hashing": [
-      "hash-table"
+      "hash-table",
+      "rabin-karp"
     ],
     "heaps": [
       "dijkstra",
       "heap",
       "heap-sort",
+      "huffman-coding",
       "prim"
+    ],
+    "intervals": [
+      "activity-selection"
     ],
     "linked-lists": [
       "linked-list"
     ],
     "math": [
       "bit-manipulation",
-      "complexity-analysis"
+      "complexity-analysis",
+      "euclidean-gcd",
+      "fast-exponentiation",
+      "sieve-of-eratosthenes"
     ],
     "matrices": [
-      "floyd-warshall"
+      "fast-exponentiation",
+      "floyd-warshall",
+      "matrix-chain-multiplication"
+    ],
+    "number-theory": [
+      "euclidean-gcd",
+      "fast-exponentiation",
+      "sieve-of-eratosthenes"
     ],
     "prefix-sums": [
       "fenwick-tree",
@@ -3161,9 +3896,11 @@
       "binary-search-tree",
       "breadth-first-search",
       "depth-first-search",
+      "kmp",
       "linear-search",
       "quickselect",
-      "red-black-tree"
+      "red-black-tree",
+      "z-algorithm"
     ],
     "segment-trees": [
       "fenwick-tree",
@@ -3178,9 +3915,11 @@
     "sliding-window": [
       "leetcode-0239-sliding-window-maximum",
       "monotonic-deque",
+      "rabin-karp",
       "sliding-window"
     ],
     "sorting": [
+      "activity-selection",
       "bubble-sort",
       "bucket-sort",
       "counting-sort",
@@ -3199,8 +3938,13 @@
       "stack"
     ],
     "strings": [
+      "edit-distance",
+      "kmp",
+      "longest-common-subsequence",
+      "rabin-karp",
       "sliding-window",
-      "trie"
+      "trie",
+      "z-algorithm"
     ],
     "trees": [
       "avl-tree",
@@ -3208,6 +3952,7 @@
       "binary-search-tree",
       "binary-tree",
       "heap",
+      "huffman-coding",
       "red-black-tree",
       "segment-tree",
       "trie"

@@ -17,6 +17,27 @@
   },
   {
     "aliases": [
+      "interval partitioning",
+      "interval scheduling",
+      "meeting rooms"
+    ],
+    "kind": "concept",
+    "path": "concepts/activity-selection.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "activity-selection",
+    "status": "draft",
+    "summary": "Picks the most non-overlapping intervals by always taking the one that ends first; includes related interval problems.",
+    "tags": [
+      "greedy",
+      "intervals",
+      "sorting"
+    ],
+    "title": "Activity selection and intervals"
+  },
+  {
+    "aliases": [
       "amortised analysis",
       "amortized cost"
     ],
@@ -434,6 +455,66 @@
   },
   {
     "aliases": [
+      "levenshtein distance"
+    ],
+    "kind": "concept",
+    "path": "concepts/edit-distance.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "edit-distance",
+    "status": "draft",
+    "summary": "Counts the fewest insertions, deletions and replacements that turn one string into another, in O(mn).",
+    "tags": [
+      "dynamic-programming",
+      "strings"
+    ],
+    "title": "Edit distance"
+  },
+  {
+    "aliases": [
+      "extended euclidean algorithm",
+      "gcd",
+      "greatest common divisor",
+      "lcm"
+    ],
+    "kind": "concept",
+    "path": "concepts/euclidean-gcd.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "euclidean-gcd",
+    "status": "draft",
+    "summary": "Finds the greatest common divisor by repeatedly replacing a pair with (b, a mod b), in O(log min(a, b)).",
+    "tags": [
+      "math",
+      "number-theory"
+    ],
+    "title": "Euclidean algorithm for GCD"
+  },
+  {
+    "aliases": [
+      "binary exponentiation",
+      "exponentiation by squaring",
+      "modular exponentiation"
+    ],
+    "kind": "concept",
+    "path": "concepts/fast-exponentiation.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "fast-exponentiation",
+    "status": "draft",
+    "summary": "Computes a power with O(log n) multiplications by squaring; also works modulo a number and for matrices.",
+    "tags": [
+      "math",
+      "matrices",
+      "number-theory"
+    ],
+    "title": "Fast exponentiation"
+  },
+  {
+    "aliases": [
       "binary indexed tree"
     ],
     "kind": "concept",
@@ -570,6 +651,25 @@
   },
   {
     "aliases": [
+      "huffman tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/huffman-coding.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "huffman-coding",
+    "status": "draft",
+    "summary": "Builds the shortest prefix-free binary code for given symbol frequencies by repeatedly merging the two rarest.",
+    "tags": [
+      "greedy",
+      "heaps",
+      "trees"
+    ],
+    "title": "Huffman coding"
+  },
+  {
+    "aliases": [
       "straight insertion"
     ],
     "kind": "concept",
@@ -584,6 +684,46 @@
       "sorting"
     ],
     "title": "Insertion sort"
+  },
+  {
+    "aliases": [
+      "failure function",
+      "knuth-morris-pratt",
+      "prefix function"
+    ],
+    "kind": "concept",
+    "path": "concepts/kmp.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "kmp",
+    "status": "draft",
+    "summary": "Finds a pattern in a text in O(n + m) by using the pattern's own repeated beginnings to never re-read the text.",
+    "tags": [
+      "searching",
+      "strings"
+    ],
+    "title": "Knuth-Morris-Pratt algorithm"
+  },
+  {
+    "aliases": [
+      "0/1 knapsack",
+      "fractional knapsack",
+      "unbounded knapsack"
+    ],
+    "kind": "concept",
+    "path": "concepts/knapsack.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "knapsack",
+    "status": "draft",
+    "summary": "Chooses items with weights and values to get the most value within a weight limit, by dynamic programming in O(nW).",
+    "tags": [
+      "dynamic-programming",
+      "greedy"
+    ],
+    "title": "Knapsack problem"
   },
   {
     "aliases": [
@@ -658,6 +798,63 @@
       "linked-lists"
     ],
     "title": "Linked list"
+  },
+  {
+    "aliases": [
+      "lcs"
+    ],
+    "kind": "concept",
+    "path": "concepts/longest-common-subsequence.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "longest-common-subsequence",
+    "status": "draft",
+    "summary": "Finds the longest sequence of characters that appears in the same order in two strings, in O(mn).",
+    "tags": [
+      "dynamic-programming",
+      "strings"
+    ],
+    "title": "Longest common subsequence"
+  },
+  {
+    "aliases": [
+      "lis",
+      "patience sorting"
+    ],
+    "kind": "concept",
+    "path": "concepts/longest-increasing-subsequence.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "longest-increasing-subsequence",
+    "status": "draft",
+    "summary": "Finds the longest strictly increasing selection of items in their original order, in O(n log n) with binary search.",
+    "tags": [
+      "arrays",
+      "binary-search",
+      "dynamic-programming"
+    ],
+    "title": "Longest increasing subsequence"
+  },
+  {
+    "aliases": [
+      "interval dp",
+      "optimal parenthesization"
+    ],
+    "kind": "concept",
+    "path": "concepts/matrix-chain-multiplication.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "matrix-chain-multiplication",
+    "status": "draft",
+    "summary": "Finds the order of multiplying a chain of matrices with the fewest scalar multiplications; the model for interval DP.",
+    "tags": [
+      "dynamic-programming",
+      "matrices"
+    ],
+    "title": "Matrix chain multiplication"
   },
   {
     "aliases": [
@@ -836,6 +1033,27 @@
   },
   {
     "aliases": [
+      "polynomial hash",
+      "rolling hash",
+      "string hashing"
+    ],
+    "kind": "concept",
+    "path": "concepts/rabin-karp.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "rabin-karp",
+    "status": "draft",
+    "summary": "Finds a pattern by comparing a rolling hash of each text window with the pattern's hash, in O(n + m) expected time.",
+    "tags": [
+      "hashing",
+      "sliding-window",
+      "strings"
+    ],
+    "title": "Rabin-Karp algorithm"
+  },
+  {
+    "aliases": [
       "digital sort",
       "lsd radix sort",
       "msd radix sort"
@@ -923,6 +1141,25 @@
       "sorting"
     ],
     "title": "Selection sort"
+  },
+  {
+    "aliases": [
+      "prime sieve",
+      "smallest prime factor sieve"
+    ],
+    "kind": "concept",
+    "path": "concepts/sieve-of-eratosthenes.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "sieve-of-eratosthenes",
+    "status": "draft",
+    "summary": "Finds all primes up to n by crossing out the multiples of each prime, in O(n log log n).",
+    "tags": [
+      "math",
+      "number-theory"
+    ],
+    "title": "Sieve of Eratosthenes"
   },
   {
     "aliases": [
@@ -1054,5 +1291,24 @@
       "union-find"
     ],
     "title": "Union-find"
+  },
+  {
+    "aliases": [
+      "z-array",
+      "z-function"
+    ],
+    "kind": "concept",
+    "path": "concepts/z-algorithm.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "z-algorithm",
+    "status": "draft",
+    "summary": "Computes, for every position, how long the text from there matches the beginning of the string, in O(n) total.",
+    "tags": [
+      "searching",
+      "strings"
+    ],
+    "title": "Z-algorithm"
   }
 ]
