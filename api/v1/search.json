@@ -54,6 +54,62 @@
   },
   {
     "aliases": [
+      "height-balanced tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/avl-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "avl-tree",
+    "status": "draft",
+    "summary": "A binary search tree that keeps the heights of both sides within one of each other, guaranteeing O(log n) operations.",
+    "tags": [
+      "searching",
+      "trees"
+    ],
+    "title": "AVL tree"
+  },
+  {
+    "aliases": [
+      "b+ tree",
+      "multiway search tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/b-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "b-tree",
+    "status": "draft",
+    "summary": "Balanced search trees with many keys per node, built to need very few disk reads; the standard database index.",
+    "tags": [
+      "searching",
+      "trees"
+    ],
+    "title": "B-tree and B+ tree"
+  },
+  {
+    "aliases": [
+      "exhaustive search with pruning"
+    ],
+    "kind": "concept",
+    "path": "concepts/backtracking.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "backtracking",
+    "status": "draft",
+    "summary": "Builds a solution one choice at a time and undoes the last choice as soon as it cannot lead to a valid answer.",
+    "tags": [
+      "backtracking",
+      "combinatorics",
+      "recursion"
+    ],
+    "title": "Backtracking"
+  },
+  {
+    "aliases": [
       "bellman-ford shortest path"
     ],
     "kind": "concept",
@@ -132,6 +188,26 @@
       "trees"
     ],
     "title": "Binary tree and traversals"
+  },
+  {
+    "aliases": [
+      "bit tricks",
+      "bitmask",
+      "bitwise operations"
+    ],
+    "kind": "concept",
+    "path": "concepts/bit-manipulation.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "bit-manipulation",
+    "status": "draft",
+    "summary": "Works directly on the binary digits of integers with AND, OR, XOR and shifts, for compact sets and fast tricks.",
+    "tags": [
+      "bit-manipulation",
+      "math"
+    ],
+    "title": "Bit manipulation"
   },
   {
     "aliases": [
@@ -355,6 +431,25 @@
       "recursion"
     ],
     "title": "Dynamic programming"
+  },
+  {
+    "aliases": [
+      "binary indexed tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/fenwick-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "fenwick-tree",
+    "status": "draft",
+    "summary": "An array that uses the lowest set bit of each index to give prefix sums and point updates in O(log n) with little code.",
+    "tags": [
+      "bit-manipulation",
+      "prefix-sums",
+      "segment-trees"
+    ],
+    "title": "Fenwick tree"
   },
   {
     "aliases": [
@@ -624,6 +719,45 @@
   },
   {
     "aliases": [
+      "monotone stack",
+      "next greater element"
+    ],
+    "kind": "concept",
+    "path": "concepts/monotonic-stack.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "monotonic-stack",
+    "status": "draft",
+    "summary": "A stack kept in sorted order that finds the nearest greater or smaller element for every position in O(n) total.",
+    "tags": [
+      "arrays",
+      "stacks-queues"
+    ],
+    "title": "Monotonic stack"
+  },
+  {
+    "aliases": [
+      "cumulative sums",
+      "difference array",
+      "prefix sum"
+    ],
+    "kind": "concept",
+    "path": "concepts/prefix-sums.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "prefix-sums",
+    "status": "draft",
+    "summary": "Precomputes running totals so any range sum takes O(1); the reverse idea applies many range updates in O(1) each.",
+    "tags": [
+      "arrays",
+      "prefix-sums"
+    ],
+    "title": "Prefix sums and difference arrays"
+  },
+  {
+    "aliases": [
       "prim minimum spanning tree"
     ],
     "kind": "concept",
@@ -738,6 +872,43 @@
   },
   {
     "aliases": [
+      "symmetric binary b-tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/red-black-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "red-black-tree",
+    "status": "draft",
+    "summary": "A binary search tree that colours nodes red or black and follows simple colour rules to keep its height O(log n).",
+    "tags": [
+      "searching",
+      "trees"
+    ],
+    "title": "Red-black tree"
+  },
+  {
+    "aliases": [
+      "segtree"
+    ],
+    "kind": "concept",
+    "path": "concepts/segment-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "segment-tree",
+    "status": "draft",
+    "summary": "A binary tree over array ranges that answers sum, minimum or maximum queries and handles updates in O(log n).",
+    "tags": [
+      "arrays",
+      "segment-trees",
+      "trees"
+    ],
+    "title": "Segment tree"
+  },
+  {
+    "aliases": [
       "select sort"
     ],
     "kind": "concept",
@@ -825,6 +996,26 @@
       "graphs"
     ],
     "title": "Topological sort"
+  },
+  {
+    "aliases": [
+      "digital tree",
+      "prefix tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/trie.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "trie",
+    "status": "draft",
+    "summary": "A tree where each edge is a character, so words with the same beginning share a path and lookups depend only on word length.",
+    "tags": [
+      "strings",
+      "trees",
+      "tries"
+    ],
+    "title": "Trie"
   },
   {
     "aliases": [

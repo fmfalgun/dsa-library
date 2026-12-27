@@ -7,23 +7,31 @@
     "amortized cost": "amortized-analysis",
     "array": "arrays",
     "asymptotic analysis": "complexity-analysis",
+    "b+ tree": "b-tree",
     "bellman-ford shortest path": "bellman-ford",
     "bfs": "breadth-first-search",
     "big-o notation": "complexity-analysis",
     "bin sort": "bucket-sort",
     "binary heap": "heap",
+    "binary indexed tree": "fenwick-tree",
     "binary search on the answer": "binary-search",
     "binary tree": "binary-tree",
+    "bit tricks": "bit-manipulation",
+    "bitmask": "bit-manipulation",
+    "bitwise operations": "bit-manipulation",
     "bst": "binary-search-tree",
     "circular linked list": "linked-list",
     "circular queue": "queue",
     "critical connections": "bridges-and-articulation-points",
+    "cumulative sums": "prefix-sums",
     "cut edges": "bridges-and-articulation-points",
     "cut vertices": "bridges-and-articulation-points",
     "deque": "queue",
     "dfs": "depth-first-search",
     "dictionary": "hash-table",
+    "difference array": "prefix-sums",
     "digital sort": "radix-sort",
+    "digital tree": "trie",
     "dijkstra shortest path": "dijkstra",
     "disjoint set union": "union-find",
     "disjoint-set forest": "union-find",
@@ -33,6 +41,7 @@
     "dsu": "union-find",
     "edge list": "graph-representation",
     "edmonds-karp": "maximum-flow",
+    "exhaustive search with pruning": "backtracking",
     "fifo": "queue",
     "ford-fulkerson": "maximum-flow",
     "graph": "graph-representation",
@@ -42,6 +51,7 @@
     "hash map": "hash-table",
     "hash set": "hash-table",
     "heapsort": "heap-sort",
+    "height-balanced tree": "avl-tree",
     "hoare's selection algorithm": "quickselect",
     "inorder traversal": "binary-tree",
     "kahn's algorithm": "topological-sort",
@@ -60,10 +70,15 @@
     "minimum coins": "coin-change",
     "minimum spanning tree": "kruskal",
     "monotone queue": "monotonic-deque",
+    "monotone stack": "monotonic-stack",
     "moving window": "sliding-window",
     "msd radix sort": "radix-sort",
+    "multiway search tree": "b-tree",
+    "next greater element": "monotonic-stack",
     "partition-exchange sort": "quick-sort",
     "postorder traversal": "binary-tree",
+    "prefix sum": "prefix-sums",
+    "prefix tree": "trie",
     "preorder traversal": "binary-tree",
     "prim minimum spanning tree": "prim",
     "priority queue": "heap",
@@ -72,12 +87,14 @@
     "resizable array": "dynamic-array",
     "ring buffer": "queue",
     "scc": "strongly-connected-components",
+    "segtree": "segment-tree",
     "select sort": "selection-sort",
     "selection algorithm": "quickselect",
     "sequential search": "linear-search",
     "singly linked list": "linked-list",
     "sinking sort": "bubble-sort",
     "straight insertion": "insertion-sort",
+    "symmetric binary b-tree": "red-black-tree",
     "tarjan's scc algorithm": "strongly-connected-components",
     "time complexity": "complexity-analysis",
     "topological ordering": "topological-sort",
@@ -87,9 +104,9 @@
     "upper bound": "binary-search",
     "vector": "dynamic-array"
   },
-  "content_hash": "0fb3f42cf9c33b971363c5629fe056d27f5d42512b61ab059fd77afe76155a24",
+  "content_hash": "266c5215ea5267dd90b0e9ec1fb536b727b17530d33da063f9f8d48718eedd28",
   "counts": {
-    "concepts": 44,
+    "concepts": 54,
     "discussions": 1,
     "problems": 1
   },
@@ -147,6 +164,7 @@
         "required_by": [
           "dynamic-array",
           "hash-table",
+          "monotonic-stack",
           "union-find"
         ],
         "used_by": [],
@@ -202,11 +220,13 @@
           "binary-search",
           "bubble-sort",
           "counting-sort",
+          "fenwick-tree",
           "graph-representation",
           "hash-table",
           "insertion-sort",
           "linear-search",
           "monotonic-deque",
+          "prefix-sums",
           "queue",
           "selection-sort",
           "sliding-window",
@@ -233,6 +253,161 @@
       "type": "data-structure",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/arrays.md",
+      "xrefs": []
+    },
+    "avl-tree": {
+      "aliases": [
+        "height-balanced tree"
+      ],
+      "complexity": {
+        "delete": {
+          "space": "O(log n)",
+          "time": "O(log n)"
+        },
+        "insert": {
+          "space": "O(log n)",
+          "time": "O(log n)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-search-tree"
+        ],
+        "related": [
+          "red-black-tree"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": "binary-search-tree",
+        "variants": []
+      },
+      "path": "concepts/avl-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A binary search tree that keeps the heights of both sides within one of each other, guaranteeing O(log n) operations.",
+      "tags": [
+        "searching",
+        "trees"
+      ],
+      "title": "AVL tree",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/avl-tree.md",
+      "xrefs": []
+    },
+    "b-tree": {
+      "aliases": [
+        "b+ tree",
+        "multiway search tree"
+      ],
+      "complexity": {
+        "delete": {
+          "space": "O(log n)",
+          "time": "O(log n)"
+        },
+        "insert": {
+          "space": "O(log n)",
+          "time": "O(log n)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-search",
+          "binary-search-tree"
+        ],
+        "related": [
+          "red-black-tree"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/b-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Balanced search trees with many keys per node, built to need very few disk reads; the standard database index.",
+      "tags": [
+        "searching",
+        "trees"
+      ],
+      "title": "B-tree and B+ tree",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/b-tree.md",
+      "xrefs": []
+    },
+    "backtracking": {
+      "aliases": [
+        "exhaustive search with pruning"
+      ],
+      "complexity": {
+        "n-queens": {
+          "space": "O(n)",
+          "time": "O(n!)"
+        },
+        "permutations": {
+          "space": "O(n)",
+          "time": "O(n * n!)"
+        },
+        "subsets": {
+          "space": "O(n)",
+          "time": "O(n * 2^n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "depth-first-search",
+          "recursion"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/backtracking.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Builds a solution one choice at a time and undoes the last choice as soon as it cannot lead to a valid answer.",
+      "tags": [
+        "backtracking",
+        "combinatorics",
+        "recursion"
+      ],
+      "title": "Backtracking",
+      "type": "technique",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/backtracking.md",
       "xrefs": []
     },
     "bellman-ford": {
@@ -319,7 +494,9 @@
           "linear-search",
           "two-pointers"
         ],
-        "required_by": [],
+        "required_by": [
+          "b-tree"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -373,10 +550,17 @@
         "related": [
           "binary-search"
         ],
-        "required_by": [],
+        "required_by": [
+          "avl-tree",
+          "b-tree",
+          "red-black-tree"
+        ],
         "used_by": [],
         "variant_of": "binary-tree",
-        "variants": []
+        "variants": [
+          "avl-tree",
+          "red-black-tree"
+        ]
       },
       "path": "concepts/binary-search-tree.md",
       "refs": [],
@@ -432,7 +616,9 @@
           "graph-representation"
         ],
         "required_by": [
-          "heap"
+          "heap",
+          "segment-tree",
+          "trie"
         ],
         "used_by": [],
         "variant_of": null,
@@ -455,6 +641,57 @@
       "type": "data-structure",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/binary-tree.md",
+      "xrefs": []
+    },
+    "bit-manipulation": {
+      "aliases": [
+        "bit tricks",
+        "bitmask",
+        "bitwise operations"
+      ],
+      "complexity": {
+        "all-subsets": {
+          "space": "O(1)",
+          "time": "O(2^n)"
+        },
+        "count-set-bits": {
+          "space": "O(1)",
+          "time": "O(set bits)"
+        },
+        "single-operation": {
+          "space": "O(1)",
+          "time": "O(1)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "complexity-analysis"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/bit-manipulation.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Works directly on the binary digits of integers with AND, OR, XOR and shifts, for compact sets and fast tricks.",
+      "tags": [
+        "bit-manipulation",
+        "math"
+      ],
+      "title": "Bit manipulation",
+      "type": "technique",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/bit-manipulation.md",
       "xrefs": []
     },
     "breadth-first-search": {
@@ -719,9 +956,11 @@
           "amortized-analysis"
         ],
         "required_by": [
+          "bit-manipulation",
           "bubble-sort",
           "counting-sort",
           "divide-and-conquer",
+          "fenwick-tree",
           "insertion-sort",
           "linear-search",
           "linked-list",
@@ -831,6 +1070,7 @@
           "breadth-first-search"
         ],
         "required_by": [
+          "backtracking",
           "bridges-and-articulation-points",
           "strongly-connected-components",
           "topological-sort"
@@ -935,7 +1175,8 @@
         "required_by": [
           "binary-search",
           "merge-sort",
-          "quick-sort"
+          "quick-sort",
+          "segment-tree"
         ],
         "used_by": [],
         "variant_of": null,
@@ -1059,6 +1300,60 @@
       "type": "paradigm",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/dynamic-programming.md",
+      "xrefs": []
+    },
+    "fenwick-tree": {
+      "aliases": [
+        "binary indexed tree"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(n)",
+          "time": "O(n)"
+        },
+        "point-update": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "prefix-sum": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [
+          "prefix-sums",
+          "segment-tree"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/fenwick-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "An array that uses the lowest set bit of each index to give prefix sums and point updates in O(log n) with little code.",
+      "tags": [
+        "bit-manipulation",
+        "prefix-sums",
+        "segment-trees"
+      ],
+      "title": "Fenwick tree",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/fenwick-tree.md",
       "xrefs": []
     },
     "floyd-warshall": {
@@ -1254,7 +1549,9 @@
           "bucket-sort"
         ],
         "required_by": [
-          "graph-representation"
+          "graph-representation",
+          "prefix-sums",
+          "trie"
         ],
         "used_by": [],
         "variant_of": null,
@@ -1312,7 +1609,8 @@
         ],
         "related": [
           "queue",
-          "quickselect"
+          "quickselect",
+          "segment-tree"
         ],
         "required_by": [
           "dijkstra",
@@ -1785,6 +2083,7 @@
           "arrays"
         ],
         "related": [
+          "monotonic-stack",
           "queue"
         ],
         "required_by": [],
@@ -1810,6 +2109,110 @@
       "type": "data-structure",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/monotonic-deque.md",
+      "xrefs": []
+    },
+    "monotonic-stack": {
+      "aliases": [
+        "monotone stack",
+        "next greater element"
+      ],
+      "complexity": {
+        "push": {
+          "space": "O(1)",
+          "time": "O(1) amortized"
+        },
+        "whole-scan": {
+          "space": "O(n)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "amortized-analysis",
+          "stack"
+        ],
+        "related": [
+          "monotonic-deque"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/monotonic-stack.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A stack kept in sorted order that finds the nearest greater or smaller element for every position in O(n) total.",
+      "tags": [
+        "arrays",
+        "stacks-queues"
+      ],
+      "title": "Monotonic stack",
+      "type": "technique",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/monotonic-stack.md",
+      "xrefs": []
+    },
+    "prefix-sums": {
+      "aliases": [
+        "cumulative sums",
+        "difference array",
+        "prefix sum"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(n)",
+          "time": "O(n)"
+        },
+        "difference-range-add": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "range-sum": {
+          "space": "O(1)",
+          "time": "O(1)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "hash-table"
+        ],
+        "related": [
+          "fenwick-tree",
+          "sliding-window"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/prefix-sums.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Precomputes running totals so any range sum takes O(1); the reverse idea applies many range updates in O(1) each.",
+      "tags": [
+        "arrays",
+        "prefix-sums"
+      ],
+      "title": "Prefix sums and difference arrays",
+      "type": "technique",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/prefix-sums.md",
       "xrefs": []
     },
     "prim": {
@@ -2108,6 +2511,7 @@
           "stack"
         ],
         "required_by": [
+          "backtracking",
           "binary-tree",
           "depth-first-search",
           "divide-and-conquer"
@@ -2130,6 +2534,116 @@
       "type": "technique",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/recursion.md",
+      "xrefs": []
+    },
+    "red-black-tree": {
+      "aliases": [
+        "symmetric binary b-tree"
+      ],
+      "complexity": {
+        "delete": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "insert": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-search-tree"
+        ],
+        "related": [
+          "avl-tree",
+          "b-tree"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": "binary-search-tree",
+        "variants": []
+      },
+      "path": "concepts/red-black-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A binary search tree that colours nodes red or black and follows simple colour rules to keep its height O(log n).",
+      "tags": [
+        "searching",
+        "trees"
+      ],
+      "title": "Red-black tree",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/red-black-tree.md",
+      "xrefs": []
+    },
+    "segment-tree": {
+      "aliases": [
+        "segtree"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(n)",
+          "time": "O(n)"
+        },
+        "point-update": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "range-query": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "range-update-lazy": {
+          "space": "O(log n)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-tree",
+          "divide-and-conquer"
+        ],
+        "related": [
+          "fenwick-tree",
+          "heap"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/segment-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A binary tree over array ranges that answers sum, minimum or maximum queries and handles updates in O(log n).",
+      "tags": [
+        "arrays",
+        "segment-trees",
+        "trees"
+      ],
+      "title": "Segment tree",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/segment-tree.md",
       "xrefs": []
     },
     "selection-sort": {
@@ -2204,6 +2718,7 @@
           "arrays"
         ],
         "related": [
+          "prefix-sums",
           "two-pointers"
         ],
         "required_by": [],
@@ -2267,7 +2782,8 @@
           "recursion"
         ],
         "required_by": [
-          "depth-first-search"
+          "depth-first-search",
+          "monotonic-stack"
         ],
         "used_by": [],
         "variant_of": null,
@@ -2382,6 +2898,58 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/topological-sort.md",
       "xrefs": []
     },
+    "trie": {
+      "aliases": [
+        "digital tree",
+        "prefix tree"
+      ],
+      "complexity": {
+        "insert": {
+          "space": "O(L)",
+          "time": "O(L)"
+        },
+        "prefix-search": {
+          "space": "O(1)",
+          "time": "O(L)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(L)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-tree",
+          "hash-table"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/trie.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A tree where each edge is a character, so words with the same beginning share a path and lookups depend only on word length.",
+      "tags": [
+        "strings",
+        "trees",
+        "tries"
+      ],
+      "title": "Trie",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/trie.md",
+      "xrefs": []
+    },
     "two-pointers": {
       "aliases": [
         "two pointer technique"
@@ -2488,11 +3056,24 @@
       "leetcode-0239-sliding-window-maximum",
       "linear-search",
       "monotonic-deque",
+      "monotonic-stack",
+      "prefix-sums",
+      "segment-tree",
       "sliding-window",
       "two-pointers"
     ],
+    "backtracking": [
+      "backtracking"
+    ],
     "binary-search": [
       "binary-search"
+    ],
+    "bit-manipulation": [
+      "bit-manipulation",
+      "fenwick-tree"
+    ],
+    "combinatorics": [
+      "backtracking"
     ],
     "complexity": [
       "amortized-analysis",
@@ -2548,16 +3129,22 @@
       "linked-list"
     ],
     "math": [
+      "bit-manipulation",
       "complexity-analysis"
     ],
     "matrices": [
       "floyd-warshall"
+    ],
+    "prefix-sums": [
+      "fenwick-tree",
+      "prefix-sums"
     ],
     "proofs": [
       "amortized-analysis",
       "greedy"
     ],
     "recursion": [
+      "backtracking",
       "binary-tree",
       "complexity-analysis",
       "depth-first-search",
@@ -2568,12 +3155,19 @@
       "recursion"
     ],
     "searching": [
+      "avl-tree",
+      "b-tree",
       "binary-search",
       "binary-search-tree",
       "breadth-first-search",
       "depth-first-search",
       "linear-search",
-      "quickselect"
+      "quickselect",
+      "red-black-tree"
+    ],
+    "segment-trees": [
+      "fenwick-tree",
+      "segment-tree"
     ],
     "shortest-paths": [
       "bellman-ford",
@@ -2600,16 +3194,26 @@
     ],
     "stacks-queues": [
       "monotonic-deque",
+      "monotonic-stack",
       "queue",
       "stack"
     ],
     "strings": [
-      "sliding-window"
+      "sliding-window",
+      "trie"
     ],
     "trees": [
+      "avl-tree",
+      "b-tree",
       "binary-search-tree",
       "binary-tree",
-      "heap"
+      "heap",
+      "red-black-tree",
+      "segment-tree",
+      "trie"
+    ],
+    "tries": [
+      "trie"
     ],
     "two-pointers": [
       "two-pointers"
