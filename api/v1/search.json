@@ -47,7 +47,7 @@
       "portfolio"
     ],
     "slug": "amortized-analysis",
-    "status": "stub",
+    "status": "draft",
     "summary": "Bounds the average cost per operation over a worst-case sequence, so rare expensive steps are paid for by many cheap ones.",
     "tags": [
       "complexity",
@@ -66,7 +66,7 @@
       "portfolio"
     ],
     "slug": "arrays",
-    "status": "stub",
+    "status": "draft",
     "summary": "A contiguous block of same-sized elements addressed by index in constant time.",
     "tags": [
       "arrays"
@@ -312,7 +312,7 @@
       "portfolio"
     ],
     "slug": "coin-change",
-    "status": "stub",
+    "status": "draft",
     "summary": "Find the fewest coins (or the number of ways) that make a target amount from given denominations.",
     "tags": [
       "dynamic-programming",
@@ -445,7 +445,7 @@
       "portfolio"
     ],
     "slug": "dynamic-programming",
-    "status": "stub",
+    "status": "draft",
     "summary": "Solve a problem by combining answers to overlapping subproblems, each computed once.",
     "tags": [
       "dynamic-programming",
@@ -583,7 +583,7 @@
       "portfolio"
     ],
     "slug": "greedy",
-    "status": "stub",
+    "status": "draft",
     "summary": "Build a solution by repeatedly taking the locally best choice, valid only when that choice is provably safe.",
     "tags": [
       "greedy",
@@ -1264,7 +1264,7 @@
       "portfolio"
     ],
     "slug": "two-pointers",
-    "status": "stub",
+    "status": "draft",
     "summary": "Move two indices through a sequence so each element is visited a bounded number of times.",
     "tags": [
       "arrays",

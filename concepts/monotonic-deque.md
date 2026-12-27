@@ -13,7 +13,7 @@ tags: [arrays, stacks-queues, sliding-window]
 status: draft
 show_on: [portfolio]
 created: 2026-11-18
-updated: 2026-11-24
+updated: 2026-12-27
 ---
 
 ## Intuition
@@ -30,7 +30,32 @@ Each index is pushed once and popped once, so n operations cost O(n) in total: a
 
 ## Implementation
 
-Use `collections.deque` in Python or `std::deque` in C++.
+```python
+"""Window maximums with a monotonic deque."""
+
+from collections import deque
+
+
+def window_maximums(values, size):
+    """Return the maximum of every window of size neighbouring values."""
+    candidates = deque()  # indices; their values decrease from front to back
+    maximums = []
+    for index, value in enumerate(values):
+        while candidates and values[candidates[-1]] <= value:
+            candidates.pop()
+        candidates.append(index)
+        if candidates[0] <= index - size:
+            candidates.popleft()
+        if index >= size - 1:
+            maximums.append(values[candidates[0]])
+    return maximums
+
+
+assert window_maximums([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]
+assert window_maximums([4, 2], 1) == [4, 2]
+```
+
+At most one index expires per step, because the window moves by one, so an `if` is enough for the front.
 
 ## Variants
 

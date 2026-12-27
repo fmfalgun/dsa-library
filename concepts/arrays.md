@@ -10,10 +10,10 @@ complexity:
   insert-middle: {time: "O(n)", space: "O(1)"}
   search-unsorted: {time: "O(n)", space: "O(1)"}
 tags: [arrays]
-status: stub
+status: draft
 show_on: [portfolio]
 created: 2026-11-18
-updated: 2026-11-24
+updated: 2026-12-27
 ---
 
 ## Intuition
@@ -30,11 +30,67 @@ See the complexity table in the front matter.
 
 ## Implementation
 
-Stub: use the language's built-in array or dynamic array.
+The operations that a built-in list hides, on a fixed block of slots:
+
+```python
+"""Insert, delete and rotate on a fixed-size array, moving items by hand."""
+
+
+def insert_at(slots, count, index, value):
+    """Insert value at index among the first count slots; return the new count."""
+    if count == len(slots):
+        raise OverflowError("the array is full")
+    if not 0 <= index <= count:
+        raise IndexError("index out of range")
+    for position in range(count, index, -1):  # from the back, so nothing is overwritten
+        slots[position] = slots[position - 1]
+    slots[index] = value
+    return count + 1
+
+
+def delete_at(slots, count, index):
+    """Delete the item at index among the first count slots; return the new count."""
+    if not 0 <= index < count:
+        raise IndexError("index out of range")
+    for position in range(index, count - 1):
+        slots[position] = slots[position + 1]
+    slots[count - 1] = None
+    return count - 1
+
+
+def rotate_left(values, steps):
+    """Rotate values in place with three reversals: O(n) time and O(1) extra space."""
+    if not values:
+        return
+    steps %= len(values)
+
+    def reverse(low, high):
+        """Reverse values[low..high] in place."""
+        while low < high:
+            values[low], values[high] = values[high], values[low]
+            low, high = low + 1, high - 1
+
+    reverse(0, steps - 1)
+    reverse(steps, len(values) - 1)
+    reverse(0, len(values) - 1)
+
+
+slots = [5, 1, 4, 2, None]
+assert insert_at(slots, 4, 1, 9) == 5 and slots == [5, 9, 1, 4, 2]
+assert delete_at(slots, 5, 0) == 4 and slots == [9, 1, 4, 2, None]
+numbers = [1, 2, 3, 4, 5]
+rotate_left(numbers, 2)
+assert numbers == [3, 4, 5, 1, 2]
+```
 
 ## Variants
 
-Stub: 2D arrays, circular buffers, sparse arrays.
+- **Dynamic array**: grows when full. See dynamic-array.
+- **Two-dimensional array**: stored row by row (C, NumPy by default) or column by column (Fortran).
+- **Jagged array**: an array of rows with different lengths.
+- **Circular buffer**: indices wrap around. See queue.
+- **Sparse array**: stores only the items that are not zero, for example in a hash table.
+- **Bit array**: one bit per item, for compact sets.
 
 ## When to use / signals in a problem
 
@@ -46,7 +102,7 @@ Off-by-one at the ends, mutating while iterating, assuming O(1) insert at the fr
 
 ## Notes
 
-Stub: extend with cache-locality notes.
+Cache behaviour is covered under "Memory and performance" below.
 
 ### 2026-11-24 — Worked example, full operations table, six lenses
 

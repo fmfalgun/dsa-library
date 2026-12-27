@@ -6,10 +6,10 @@ summary: Bounds the average cost per operation over a worst-case sequence, so ra
 type: math
 aliases: [amortised analysis, amortized cost]
 tags: [complexity, proofs]
-status: stub
+status: draft
 show_on: [portfolio]
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-27
 ---
 
 ## Intuition
@@ -42,7 +42,33 @@ Standard amortized bounds:
 
 ## Implementation
 
-Not code: a proof technique. To use it, pick a potential that grows during cheap steps and drops by about the cost of each expensive step.
+It is a proof technique, but the bounds can be checked by counting real work:
+
+```python
+"""Counts the real cost of two structures to confirm their amortized bounds."""
+
+
+def copies_during_appends(count, grow):
+    """Return the items copied by count appends when a full block grows with grow(capacity)."""
+    capacity, copies = 1, 0
+    for size in range(count):
+        if size == capacity:
+            copies += size
+            capacity = grow(capacity)
+    return copies
+
+
+def flips_during_counting(limit):
+    """Return the bits changed by a binary counter that counts from 0 to limit."""
+    return sum((number ^ (number + 1)).bit_count() for number in range(limit))
+
+
+assert copies_during_appends(100_000, lambda capacity: 2 * capacity) < 2 * 100_000
+assert copies_during_appends(10_000, lambda capacity: capacity + 10) > 400 * 10_000  # quadratic
+assert flips_during_counting(100_000) < 2 * 100_000
+```
+
+To prove such a bound with a potential, pick one that grows during cheap steps and drops by about the cost of each expensive step.
 
 ## Variants
 

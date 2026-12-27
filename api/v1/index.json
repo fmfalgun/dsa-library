@@ -134,7 +134,7 @@
     "z-array": "z-algorithm",
     "z-function": "z-algorithm"
   },
-  "content_hash": "0b2ee0769214d49d5140feed1d2e47af8901f89136b77c7b3285dbee90f2333c",
+  "content_hash": "bcb01b792c3c830ee8705dd1f80bc9d18e62781dc2bffc5b8953da9a9a81b52d",
   "counts": {
     "concepts": 67,
     "discussions": 1,
@@ -260,7 +260,7 @@
       "show_on": [
         "portfolio"
       ],
-      "status": "stub",
+      "status": "draft",
       "summary": "Bounds the average cost per operation over a worst-case sequence, so rare expensive steps are paid for by many cheap ones.",
       "tags": [
         "complexity",
@@ -268,7 +268,7 @@
       ],
       "title": "Amortized analysis",
       "type": "math",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/amortized-analysis.md",
       "xrefs": []
     },
@@ -331,14 +331,14 @@
       "show_on": [
         "portfolio"
       ],
-      "status": "stub",
+      "status": "draft",
       "summary": "A contiguous block of same-sized elements addressed by index in constant time.",
       "tags": [
         "arrays"
       ],
       "title": "Arrays",
       "type": "data-structure",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/arrays.md",
       "xrefs": []
     },
@@ -1019,7 +1019,7 @@
       "show_on": [
         "portfolio"
       ],
-      "status": "stub",
+      "status": "draft",
       "summary": "Find the fewest coins (or the number of ways) that make a target amount from given denominations.",
       "tags": [
         "dynamic-programming",
@@ -1027,7 +1027,7 @@
       ],
       "title": "Coin change",
       "type": "algorithm",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/coin-change.md",
       "xrefs": []
     },
@@ -1390,7 +1390,7 @@
       "show_on": [
         "portfolio"
       ],
-      "status": "stub",
+      "status": "draft",
       "summary": "Solve a problem by combining answers to overlapping subproblems, each computed once.",
       "tags": [
         "dynamic-programming",
@@ -1398,7 +1398,7 @@
       ],
       "title": "Dynamic programming",
       "type": "paradigm",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/dynamic-programming.md",
       "xrefs": []
     },
@@ -1755,7 +1755,7 @@
       "show_on": [
         "portfolio"
       ],
-      "status": "stub",
+      "status": "draft",
       "summary": "Build a solution by repeatedly taking the locally best choice, valid only when that choice is provably safe.",
       "tags": [
         "greedy",
@@ -1763,7 +1763,7 @@
       ],
       "title": "Greedy algorithms",
       "type": "paradigm",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/greedy.md",
       "xrefs": []
     },
@@ -2657,7 +2657,7 @@
       ],
       "title": "Monotonic deque",
       "type": "data-structure",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/monotonic-deque.md",
       "xrefs": []
     },
@@ -3398,7 +3398,7 @@
       ],
       "title": "Sliding window",
       "type": "technique",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/sliding-window.md",
       "xrefs": []
     },
@@ -3637,7 +3637,7 @@
       "show_on": [
         "portfolio"
       ],
-      "status": "stub",
+      "status": "draft",
       "summary": "Move two indices through a sequence so each element is visited a bounded number of times.",
       "tags": [
         "arrays",
@@ -3645,7 +3645,7 @@
       ],
       "title": "Two pointers",
       "type": "technique",
-      "updated": "2026-11-24",
+      "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/two-pointers.md",
       "xrefs": []
     },
