@@ -108,6 +108,195 @@ assert [fibonacci(position, 1000) for position in range(10)] == [0, 1, 1, 2, 3, 
 
 In real Python code, use `pow(base, exponent, modulus)`.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdint.h>
+
+/* Returns base^exponent % modulus; the modulus must be below 2^32 so that products fit. */
+uint64_t fast_power(uint64_t base, uint64_t exponent, uint64_t modulus) {
+    uint64_t result = 1 % modulus;
+    for (base %= modulus; exponent > 0; exponent >>= 1) {
+        if (exponent & 1) result = result * base % modulus; /* this bit of the exponent counts */
+        base = base * base % modulus;
+    }
+    return result;
+}
+
+int main(void) {
+    assert(fast_power(3, 13, 1000) == 323 && fast_power(5, 0, 7) == 1 && fast_power(5, 0, 1) == 0);
+    assert(fast_power(2, 1000000006, 1000000007) == 1); /* Fermat's little theorem */
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <array>
+#include <cassert>
+#include <cstdint>
+
+using Matrix = std::array<std::array<std::uint64_t, 2>, 2>;
+
+/// Returns the product of two 2 x 2 matrices modulo modulus (below 2^31).
+Matrix multiply(const Matrix& first, const Matrix& second, std::uint64_t modulus) {
+    Matrix product{};
+    for (int row = 0; row < 2; ++row)
+        for (int column = 0; column < 2; ++column)
+            product[row][column] =
+                (first[row][0] * second[0][column] + first[row][1] * second[1][column]) % modulus;
+    return product;
+}
+
+/// Returns the Fibonacci number modulo modulus in O(log position).
+std::uint64_t fibonacci(std::uint64_t position, std::uint64_t modulus) {
+    Matrix result{{{1, 0}, {0, 1}}}, power{{{1, 1}, {1, 0}}};
+    for (; position > 0; position >>= 1) {
+        if (position & 1) result = multiply(result, power, modulus);
+        power = multiply(power, power, modulus);
+    }
+    return result[0][1] % modulus;
+}
+
+int main() {
+    assert(fibonacci(10, 1'000'000'007) == 55 && fibonacci(0, 1'000'000'007) == 0);
+    assert(fibonacci(100, 1'000'000'007) == 687995182);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(FastPower(3, 13, 1000) == 323 && FastPower(5, 0, 1) == 0);
+Check(System.Numerics.BigInteger.ModPow(3, 13, 1000) == 323); // the library version
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns number^exponent % modulus; the modulus must be below 2^31 so that products fit.
+    public static long FastPower(long number, long exponent, long modulus)
+    {
+        var result = 1 % modulus;
+        for (number %= modulus; exponent > 0; exponent >>= 1)
+        {
+            if ((exponent & 1) == 1) result = result * number % modulus;
+            number = number * number % modulus;
+        }
+        return result;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// fastPower returns base^exponent % modulus; the modulus must be below 2^31 so that products fit.
+func fastPower(base, exponent, modulus int) int {
+	result := 1 % modulus
+	for base %= modulus; exponent > 0; exponent >>= 1 {
+		if exponent&1 == 1 {
+			result = result * base % modulus
+		}
+		base = base * base % modulus
+	}
+	return result
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(fastPower(3, 13, 1000) == 323 && fastPower(5, 0, 1) == 0)
+	check(fastPower(2, 1_000_000_006, 1_000_000_007) == 1)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns base^exponent % modulus; the modulus must be below 2^31 so that products fit. */
+    static long fastPower(long base, long exponent, long modulus) {
+        long result = 1 % modulus;
+        for (base %= modulus; exponent > 0; exponent >>= 1) {
+            if ((exponent & 1) == 1) result = result * base % modulus;
+            base = base * base % modulus;
+        }
+        return result;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(fastPower(3, 13, 1000) == 323 && fastPower(5, 0, 1) == 0);
+        check(fastPower(2, 1_000_000_006, 1_000_000_007) == 1);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns base^exponent % modulus for BigInts, which never overflow. */
+function fastPower(base, exponent, modulus) {
+  let result = 1n % modulus;
+  base %= modulus;
+  for (; exponent > 0n; exponent >>= 1n) {
+    if (exponent & 1n) result = (result * base) % modulus;
+    base = (base * base) % modulus;
+  }
+  return result;
+}
+
+assert.equal(fastPower(3n, 13n, 1000n), 323n);
+assert.equal(fastPower(2n, 1_000_000_006n, 1_000_000_007n), 1n);
+```
+
+### Rust
+
+```rust
+/// Returns base^exponent % modulus; the u128 products cannot overflow.
+fn fast_power(base: u64, mut exponent: u64, modulus: u64) -> u64 {
+    let modulus = u128::from(modulus);
+    let (mut base, mut result) = (u128::from(base) % modulus, 1 % modulus);
+    while exponent > 0 {
+        if exponent & 1 == 1 {
+            result = result * base % modulus;
+        }
+        base = base * base % modulus;
+        exponent >>= 1;
+    }
+    result as u64 // below modulus, so it fits
+}
+
+fn main() {
+    assert_eq!((fast_power(3, 13, 1000), fast_power(5, 0, 1)), (323, 0));
+    assert_eq!(fast_power(2, 1_000_000_006, 1_000_000_007), 1);
+}
+```
+
 ## Variants
 
 - **Recursive**: `x^n = (x^(n/2))^2`, times x if n is odd. Needs O(log n) stack space.

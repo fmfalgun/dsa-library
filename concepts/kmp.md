@@ -107,6 +107,313 @@ assert find_all("aaaa", "aa") == [0, 1, 2]
 assert smallest_period("abcabcabc") == 3 and smallest_period("abcab") == 5
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Fills border[i] with the longest proper prefix of pattern[0..i] that is also its suffix. */
+void border_lengths(const char *pattern, size_t length, size_t *border) {
+    border[0] = 0;
+    for (size_t index = 1, matched = 0; index < length; index++) {
+        while (matched > 0 && pattern[index] != pattern[matched]) matched = border[matched - 1];
+        if (pattern[index] == pattern[matched]) matched++;
+        border[index] = matched;
+    }
+}
+
+/* Returns the first position of a non-empty pattern in text, or -1. Aborts when out of memory. */
+long find_first(const char *text, const char *pattern) {
+    size_t length = strlen(pattern), matched = 0;
+    size_t *border = malloc(length * sizeof *border);
+    if (border == NULL) abort();
+    border_lengths(pattern, length, border);
+    long found = -1;
+    for (size_t index = 0; text[index] != '\0' && found < 0; index++) {
+        while (matched > 0 && text[index] != pattern[matched]) matched = border[matched - 1];
+        if (text[index] == pattern[matched]) matched++;
+        if (matched == length) found = (long)(index + 1 - length);
+    }
+    free(border);
+    return found;
+}
+
+int main(void) {
+    size_t border[7], expected[] = {0, 0, 1, 2, 3, 0, 1};
+    border_lengths("ababaca", 7, border);
+    assert(memcmp(border, expected, sizeof border) == 0);
+    assert(find_first("abababaca", "ababaca") == 2 && find_first("aaaa", "ab") == -1);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <string>
+#include <vector>
+
+/// Returns, for each prefix, the longest proper prefix that is also its suffix.
+std::vector<std::size_t> border_lengths(const std::string& pattern) {
+    std::vector<std::size_t> border(pattern.size());
+    for (std::size_t index = 1, matched = 0; index < pattern.size(); ++index) {
+        while (matched > 0 && pattern[index] != pattern[matched]) matched = border[matched - 1];
+        if (pattern[index] == pattern[matched]) ++matched;
+        border[index] = matched;
+    }
+    return border;
+}
+
+/// Returns every position of a non-empty pattern in text, overlaps included.
+std::vector<std::size_t> find_all(const std::string& text, const std::string& pattern) {
+    const auto border = border_lengths(pattern);
+    std::vector<std::size_t> found;
+    std::size_t matched = 0;
+    for (std::size_t index = 0; index < text.size(); ++index) {
+        while (matched > 0 && (matched == pattern.size() || text[index] != pattern[matched]))
+            matched = border[matched - 1];
+        if (text[index] == pattern[matched]) ++matched;
+        if (matched == pattern.size()) found.push_back(index + 1 - matched);
+    }
+    return found;
+}
+
+int main() {
+    assert((border_lengths("ababaca") == std::vector<std::size_t>{0, 0, 1, 2, 3, 0, 1}));
+    assert((find_all("abababa", "aba") == std::vector<std::size_t>{0, 2, 4}));
+    assert((find_all("aaa", "a") == std::vector<std::size_t>{0, 1, 2}));
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(BorderLengths("ababaca").SequenceEqual([0, 0, 1, 2, 3, 0, 1]));
+Check(FindAll("abababa", "aba").SequenceEqual([0, 2, 4]) && !FindAll("aaaa", "ab").Any());
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns, for each prefix, the longest proper prefix that is also its suffix.
+    public static int[] BorderLengths(string pattern)
+    {
+        var border = new int[pattern.Length];
+        for (int index = 1, matched = 0; index < pattern.Length; index++)
+        {
+            while (matched > 0 && pattern[index] != pattern[matched]) matched = border[matched - 1];
+            if (pattern[index] == pattern[matched]) matched++;
+            border[index] = matched;
+        }
+        return border;
+    }
+
+    // Yields every position of a non-empty pattern in text, overlaps included.
+    public static IEnumerable<int> FindAll(string text, string pattern)
+    {
+        var border = BorderLengths(pattern);
+        var matched = 0;
+        for (var index = 0; index < text.Length; index++)
+        {
+            while (matched > 0 && text[index] != pattern[matched]) matched = border[matched - 1];
+            if (text[index] == pattern[matched]) matched++;
+            if (matched < pattern.Length) continue;
+            yield return index + 1 - matched;
+            matched = border[matched - 1]; // go on with the longest border
+        }
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// borderLengths returns, for each prefix, the longest proper prefix that is also its suffix.
+func borderLengths(pattern string) []int {
+	border := make([]int, len(pattern))
+	matched := 0
+	for index := 1; index < len(pattern); index++ {
+		for matched > 0 && pattern[index] != pattern[matched] {
+			matched = border[matched-1]
+		}
+		if pattern[index] == pattern[matched] {
+			matched++
+		}
+		border[index] = matched
+	}
+	return border
+}
+
+// findAll returns every position of a non-empty pattern in text, overlaps included.
+func findAll(text, pattern string) []int {
+	var found []int
+	border, matched := borderLengths(pattern), 0
+	for index := range len(text) {
+		for matched > 0 && text[index] != pattern[matched] {
+			matched = border[matched-1]
+		}
+		if text[index] == pattern[matched] {
+			matched++
+		}
+		if matched == len(pattern) {
+			found = append(found, index+1-matched)
+			matched = border[matched-1] // go on with the longest border
+		}
+	}
+	return found
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(slices.Equal(borderLengths("ababaca"), []int{0, 0, 1, 2, 3, 0, 1}))
+	check(slices.Equal(findAll("abababa", "aba"), []int{0, 2, 4}))
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    /** Returns, for each prefix, the longest proper prefix that is also its suffix. */
+    static int[] borderLengths(String pattern) {
+        int[] border = new int[pattern.length()];
+        for (int index = 1, matched = 0; index < pattern.length(); index++) {
+            while (matched > 0 && pattern.charAt(index) != pattern.charAt(matched)) matched = border[matched - 1];
+            if (pattern.charAt(index) == pattern.charAt(matched)) matched++;
+            border[index] = matched;
+        }
+        return border;
+    }
+
+    /** Returns every position of a non-empty pattern in text, overlaps included. */
+    static List<Integer> findAll(String text, String pattern) {
+        int[] border = borderLengths(pattern);
+        List<Integer> found = new ArrayList<>();
+        int matched = 0;
+        for (int index = 0; index < text.length(); index++) {
+            while (matched > 0 && text.charAt(index) != pattern.charAt(matched)) matched = border[matched - 1];
+            if (text.charAt(index) == pattern.charAt(matched)) matched++;
+            if (matched < pattern.length()) continue;
+            found.add(index + 1 - matched);
+            matched = border[matched - 1]; // go on with the longest border
+        }
+        return found;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(Arrays.equals(borderLengths("ababaca"), new int[] {0, 0, 1, 2, 3, 0, 1}));
+        check(findAll("abababa", "aba").equals(List.of(0, 2, 4)) && findAll("aaaa", "ab").isEmpty());
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns, for each prefix, the longest proper prefix that is also its suffix. */
+function borderLengths(pattern) {
+  const border = [0];
+  let matched = 0;
+  for (let index = 1; index < pattern.length; index += 1) {
+    while (matched > 0 && pattern[index] !== pattern[matched]) matched = border[matched - 1];
+    if (pattern[index] === pattern[matched]) matched += 1;
+    border.push(matched);
+  }
+  return border;
+}
+
+/** Returns every position of a non-empty pattern in text, overlaps included. */
+function findAll(text, pattern) {
+  const border = borderLengths(pattern);
+  const found = [];
+  let matched = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    while (matched > 0 && text[index] !== pattern[matched]) matched = border[matched - 1];
+    if (text[index] === pattern[matched]) matched += 1;
+    if (matched === pattern.length) {
+      found.push(index + 1 - matched);
+      matched = border[matched - 1]; // go on with the longest border
+    }
+  }
+  return found;
+}
+
+assert.deepEqual(borderLengths('ababaca'), [0, 0, 1, 2, 3, 0, 1]);
+assert.deepEqual(findAll('abababa', 'aba'), [0, 2, 4]);
+assert.deepEqual(findAll('aaaa', 'ab'), []);
+```
+
+### Rust
+
+```rust
+/// Returns, for each prefix, the longest proper prefix that is also its suffix.
+fn border_lengths(pattern: &[u8]) -> Vec<usize> {
+    let mut border = vec![0; pattern.len()];
+    let mut matched = 0;
+    for index in 1..pattern.len() {
+        while matched > 0 && pattern[index] != pattern[matched] {
+            matched = border[matched - 1];
+        }
+        matched += usize::from(pattern[index] == pattern[matched]);
+        border[index] = matched;
+    }
+    border
+}
+
+/// Returns every position of a non-empty pattern in text, overlaps included.
+fn find_all(text: &str, pattern: &str) -> Vec<usize> {
+    let pattern = pattern.as_bytes();
+    let border = border_lengths(pattern);
+    let (mut found, mut matched) = (Vec::new(), 0);
+    for (index, &letter) in text.as_bytes().iter().enumerate() {
+        while matched > 0 && letter != pattern[matched] {
+            matched = border[matched - 1];
+        }
+        matched += usize::from(letter == pattern[matched]);
+        if matched == pattern.len() {
+            found.push(index + 1 - matched);
+            matched = border[matched - 1]; // go on with the longest border
+        }
+    }
+    found
+}
+
+fn main() {
+    assert_eq!(border_lengths(b"ababaca"), [0, 0, 1, 2, 3, 0, 1]);
+    assert_eq!(find_all("abababa", "aba"), [0, 2, 4]);
+}
+```
+
 ## Variants
 
 - **Automaton**: a table with the next state for every state and character. Exactly one step per character.

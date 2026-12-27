@@ -144,6 +144,368 @@ assert words.delete("care") and not words.delete("care")
 assert words.with_prefix("") == ["car", "cat", "do"]
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    struct Node *children[26]; /* one slot per letter a..z */
+    bool ends_word;
+} Node;
+
+/* Returns an empty node. Aborts when out of memory. */
+Node *new_node(void) {
+    Node *node = calloc(1, sizeof *node);
+    if (node == NULL) abort();
+    return node;
+}
+
+/* Adds a word of the letters a..z. */
+void insert(Node *root, const char *word) {
+    for (; *word != '\0'; word++) {
+        Node **child = &root->children[*word - 'a'];
+        if (*child == NULL) *child = new_node();
+        root = *child;
+    }
+    root->ends_word = true;
+}
+
+/* Returns the node reached by text, or NULL. */
+const Node *follow(const Node *root, const char *text) {
+    for (; root != NULL && *text != '\0'; text++) root = root->children[*text - 'a'];
+    return root;
+}
+
+/* Returns whether the word itself was inserted. */
+bool contains(const Node *root, const char *word) {
+    const Node *node = follow(root, word);
+    return node != NULL && node->ends_word;
+}
+
+/* Frees a whole trie. */
+void free_trie(Node *root) {
+    if (root == NULL) return;
+    for (int letter = 0; letter < 26; letter++) free_trie(root->children[letter]);
+    free(root);
+}
+
+int main(void) {
+    Node *root = new_node();
+    insert(root, "car");
+    insert(root, "cart");
+    assert(contains(root, "car") && !contains(root, "ca") && !contains(root, "dog"));
+    assert(follow(root, "ca") != NULL); /* a prefix, but not a word */
+    free_trie(root);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <map>
+#include <memory>
+#include <string>
+#include <vector>
+
+class Trie {
+public:
+    /// Adds a word.
+    void insert(const std::string& word) {
+        Node* node = &root_;
+        for (char letter : word) {
+            auto& child = node->children[letter];
+            if (!child) child = std::make_unique<Node>();
+            node = child.get();
+        }
+        node->ends_word = true;
+    }
+
+    /// Returns all words that start with prefix, in alphabetical order.
+    std::vector<std::string> with_prefix(const std::string& prefix) const {
+        const Node* node = &root_;
+        for (char letter : prefix) {
+            auto child = node->children.find(letter);
+            if (child == node->children.end()) return {};
+            node = child->second.get();
+        }
+        std::vector<std::string> words;
+        collect(*node, prefix, words);
+        return words;
+    }
+
+private:
+    struct Node {
+        std::map<char, std::unique_ptr<Node>> children;
+        bool ends_word = false;
+    };
+
+    /// Adds every word at or below node.
+    static void collect(const Node& node, const std::string& text, std::vector<std::string>& words) {
+        if (node.ends_word) words.push_back(text);
+        for (const auto& [letter, child] : node.children) collect(*child, text + letter, words);
+    }
+
+    Node root_;
+};
+
+int main() {
+    Trie trie;
+    for (const char* word : {"cat", "car", "cart", "dog"}) trie.insert(word);
+    assert((trie.with_prefix("car") == std::vector<std::string>{"car", "cart"}));
+    assert(trie.with_prefix("").size() == 4 && trie.with_prefix("x").empty());
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+var root = new TrieNode();
+foreach (var word in new[] { "cat", "car", "cart", "dog" }) root.Insert(word);
+Check(Follow(root, "car")!.Words("car").SequenceEqual(["car", "cart"]));
+Check(Follow(root, "ca") is { EndsWord: false } && Follow(root, "x") == null);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the node reached by text, or null.
+    public static TrieNode? Follow(TrieNode root, string text)
+    {
+        TrieNode? node = root;
+        foreach (var letter in text) node = node?.Children.GetValueOrDefault(letter);
+        return node;
+    }
+}
+
+class TrieNode
+{
+    public SortedDictionary<char, TrieNode> Children { get; } = [];
+    public bool EndsWord { get; set; }
+
+    // Adds a word below this node.
+    public void Insert(string word)
+    {
+        var node = this;
+        foreach (var letter in word)
+        {
+            if (!node.Children.TryGetValue(letter, out var child)) node.Children[letter] = child = new TrieNode();
+            node = child;
+        }
+        node.EndsWord = true;
+    }
+
+    // Yields every word at or below this node; text is the way to it.
+    public IEnumerable<string> Words(string text)
+    {
+        if (EndsWord) yield return text;
+        foreach (var (letter, child) in Children)
+            foreach (var word in child.Words(text + letter)) yield return word;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+type trie struct {
+	children map[rune]*trie
+	endsWord bool
+}
+
+// newTrie returns an empty trie.
+func newTrie() *trie { return &trie{children: map[rune]*trie{}} }
+
+// insert adds a word.
+func (t *trie) insert(word string) {
+	for _, letter := range word {
+		if t.children[letter] == nil {
+			t.children[letter] = newTrie()
+		}
+		t = t.children[letter]
+	}
+	t.endsWord = true
+}
+
+// follow returns the node reached by text, or nil.
+func (t *trie) follow(text string) *trie {
+	for _, letter := range text {
+		if t = t.children[letter]; t == nil {
+			return nil
+		}
+	}
+	return t
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	root := newTrie()
+	for _, word := range []string{"cat", "car", "cart"} {
+		root.insert(word)
+	}
+	check(root.follow("car").endsWord && !root.follow("ca").endsWord)
+	check(root.follow("dog") == nil)
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    private final Map<Character, Main> children = new TreeMap<>(); // each object is one node
+    private boolean endsWord = false;
+
+    /** Adds a word below this node. */
+    void insert(String word) {
+        Main node = this;
+        for (char letter : word.toCharArray()) {
+            node = node.children.computeIfAbsent(letter, key -> new Main());
+        }
+        node.endsWord = true;
+    }
+
+    /** Returns all words that start with prefix, in alphabetical order. */
+    List<String> withPrefix(String prefix) {
+        Main node = this;
+        for (char letter : prefix.toCharArray()) {
+            node = node.children.get(letter);
+            if (node == null) return List.of();
+        }
+        List<String> words = new ArrayList<>();
+        node.collect(prefix, words);
+        return words;
+    }
+
+    /** Adds every word at or below this node; text is the way to it. */
+    private void collect(String text, List<String> words) {
+        if (endsWord) words.add(text);
+        children.forEach((letter, child) -> child.collect(text + letter, words));
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        Main trie = new Main();
+        for (String word : List.of("cat", "car", "cart", "dog")) trie.insert(word);
+        check(trie.withPrefix("car").equals(List.of("car", "cart")));
+        check(trie.withPrefix("").size() == 4 && trie.withPrefix("x").isEmpty());
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+class Trie {
+  #children = new Map();
+  #endsWord = false;
+
+  /** Adds a word below this node. */
+  insert(word) {
+    let node = this;
+    for (const letter of word) {
+      if (!node.#children.has(letter)) node.#children.set(letter, new Trie());
+      node = node.#children.get(letter);
+    }
+    node.#endsWord = true;
+  }
+
+  /** Returns all words that start with prefix, in order of insertion. */
+  withPrefix(prefix) {
+    let node = this;
+    for (const letter of prefix) node = node?.#children.get(letter);
+    return node ? [...node.#words(prefix)] : [];
+  }
+
+  /** Yields every word at or below this node; text is the way to it. */
+  * #words(text) {
+    if (this.#endsWord) yield text;
+    for (const [letter, child] of this.#children) yield* child.#words(text + letter);
+  }
+}
+
+const trie = new Trie();
+for (const word of ['cat', 'car', 'cart', 'dog']) trie.insert(word);
+assert.deepEqual(trie.withPrefix('car'), ['car', 'cart']);
+assert.deepEqual(trie.withPrefix('x'), []);
+```
+
+### Rust
+
+```rust
+use std::collections::BTreeMap;
+
+#[derive(Default)]
+struct Trie {
+    children: BTreeMap<char, Trie>,
+    ends_word: bool,
+}
+
+impl Trie {
+    /// Adds a word below this node.
+    fn insert(&mut self, word: &str) {
+        let mut node = self;
+        for letter in word.chars() {
+            node = node.children.entry(letter).or_default();
+        }
+        node.ends_word = true;
+    }
+
+    /// Returns the node reached by text.
+    fn follow(&self, text: &str) -> Option<&Trie> {
+        text.chars().try_fold(self, |node, letter| node.children.get(&letter))
+    }
+
+    /// Adds every word at or below this node; text is the way to it.
+    fn collect(&self, text: &str, words: &mut Vec<String>) {
+        if self.ends_word {
+            words.push(text.to_string());
+        }
+        for (letter, child) in &self.children {
+            child.collect(&format!("{text}{letter}"), words);
+        }
+    }
+}
+
+fn main() {
+    let mut trie = Trie::default();
+    for word in ["cat", "car", "cart", "dog"] {
+        trie.insert(word);
+    }
+    let mut words = Vec::new();
+    trie.follow("car").expect("the prefix exists").collect("car", &mut words);
+    assert_eq!(words, ["car", "cart"]);
+    assert!(trie.follow("x").is_none() && trie.follow("ca").is_some_and(|node| !node.ends_word));
+}
+```
+
 ## Variants
 
 - **Compressed trie (radix tree)**: joins chains with only one child into one edge. Linux uses radix trees, and IP routing uses them for the longest matching prefix.

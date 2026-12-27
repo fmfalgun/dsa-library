@@ -109,6 +109,296 @@ assert tree.range_sum(3, 5) == 22 and tree.prefix_sum(2) == 3
 assert count_inversions([5, 2, 4, 6, 1]) == 6
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+enum { SIZE = 6 };
+
+/* Adds amount to the value at position (1..SIZE); tree has SIZE + 1 slots, slot 0 unused. */
+void add(long *tree, int position, long amount) {
+    for (; position <= SIZE; position += position & -position) tree[position] += amount;
+}
+
+/* Returns the sum of the values 1..position. */
+long prefix_sum(const long *tree, int position) {
+    long sum = 0;
+    for (; position > 0; position -= position & -position) sum += tree[position];
+    return sum;
+}
+
+int main(void) {
+    int values[] = {3, 2, -1, 6, 5, 4};
+    long tree[SIZE + 1] = {0};
+    for (int index = 0; index < SIZE; index++) add(tree, index + 1, values[index]);
+    assert(prefix_sum(tree, 4) == 10 && prefix_sum(tree, 6) - prefix_sum(tree, 2) == 14);
+    add(tree, 3, 10);
+    assert(prefix_sum(tree, 4) == 20 && prefix_sum(tree, 2) == 5);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <vector>
+
+class FenwickTree {
+public:
+    explicit FenwickTree(int size) : tree_(size + 1) {}
+
+    /// Adds amount to the value at position (from 1).
+    void add(int position, long long amount) {
+        for (; position < static_cast<int>(tree_.size()); position += position & -position) tree_[position] += amount;
+    }
+
+    /// Returns the sum of the values 1..position.
+    long long prefix_sum(int position) const {
+        long long sum = 0;
+        for (; position > 0; position -= position & -position) sum += tree_[position];
+        return sum;
+    }
+
+private:
+    std::vector<long long> tree_;
+};
+
+/// Counts the pairs that stand in the wrong order; the values must be in 1..values.size().
+long long count_inversions(const std::vector<int>& values) {
+    FenwickTree seen(static_cast<int>(values.size()));
+    long long inversions = 0, count = 0;
+    for (int value : values) {
+        inversions += count++ - seen.prefix_sum(value);  // earlier values that are larger
+        seen.add(value, 1);
+    }
+    return inversions;
+}
+
+int main() {
+    FenwickTree tree(4);
+    tree.add(1, 3);
+    tree.add(4, 6);
+    assert(tree.prefix_sum(3) == 3 && tree.prefix_sum(4) == 9);
+    assert(count_inversions({3, 1, 2}) == 2 && count_inversions({4, 3, 2, 1}) == 6);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+var tree = new FenwickTree(4);
+tree.Add(1, 3);
+tree.Add(4, 6);
+Check(tree.PrefixSum(3) == 3 && tree.PrefixSum(4) == 9);
+Check(CountInversions([3, 1, 2]) == 2 && CountInversions([4, 3, 2, 1]) == 6);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Counts the pairs that stand in the wrong order; the values must be in 1..values.Length.
+    public static long CountInversions(int[] values)
+    {
+        var seen = new FenwickTree(values.Length);
+        long inversions = 0;
+        for (var index = 0; index < values.Length; index++)
+        {
+            inversions += index - seen.PrefixSum(values[index]); // earlier values that are larger
+            seen.Add(values[index], 1);
+        }
+        return inversions;
+    }
+}
+
+class FenwickTree(int size)
+{
+    private readonly long[] tree = new long[size + 1];
+
+    // Adds amount to the value at position (from 1).
+    public void Add(int position, long amount)
+    {
+        for (; position < tree.Length; position += position & -position) tree[position] += amount;
+    }
+
+    // Returns the sum of the values 1..position.
+    public long PrefixSum(int position)
+    {
+        long sum = 0;
+        for (; position > 0; position -= position & -position) sum += tree[position];
+        return sum;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// fenwickTree stores sums of ranges; index 0 is unused.
+type fenwickTree []int
+
+// add adds amount to the value at position (from 1).
+func (t fenwickTree) add(position, amount int) {
+	for ; position < len(t); position += position & -position {
+		t[position] += amount
+	}
+}
+
+// prefixSum returns the sum of the values 1..position.
+func (t fenwickTree) prefixSum(position int) int {
+	sum := 0
+	for ; position > 0; position -= position & -position {
+		sum += t[position]
+	}
+	return sum
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	values := []int{3, 2, -1, 6, 5, 4}
+	tree := make(fenwickTree, len(values)+1)
+	for index, value := range values {
+		tree.add(index+1, value)
+	}
+	check(tree.prefixSum(4) == 10 && tree.prefixSum(6)-tree.prefixSum(2) == 14)
+	tree.add(3, 10)
+	check(tree.prefixSum(4) == 20)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    private final long[] tree;
+
+    /** Creates size zeros. */
+    Main(int size) {
+        tree = new long[size + 1]; // index 0 is unused
+    }
+
+    /** Adds amount to the value at position (from 1). */
+    void add(int position, long amount) {
+        for (; position < tree.length; position += position & -position) tree[position] += amount;
+    }
+
+    /** Returns the sum of the values 1..position. */
+    long prefixSum(int position) {
+        long sum = 0;
+        for (; position > 0; position -= position & -position) sum += tree[position];
+        return sum;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        int[] values = {3, 2, -1, 6, 5, 4};
+        Main tree = new Main(values.length);
+        for (int index = 0; index < values.length; index++) tree.add(index + 1, values[index]);
+        check(tree.prefixSum(4) == 10 && tree.prefixSum(6) - tree.prefixSum(2) == 14);
+        tree.add(3, 10);
+        check(tree.prefixSum(4) == 20);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+class FenwickTree {
+  #tree;
+
+  /** Creates size zeros. */
+  constructor(size) {
+    this.#tree = new Array(size + 1).fill(0); // index 0 is unused
+  }
+
+  /** Adds amount to the value at position (from 1). */
+  add(position, amount) {
+    for (let index = position; index < this.#tree.length; index += index & -index) this.#tree[index] += amount;
+  }
+
+  /** Returns the sum of the values 1..position. */
+  prefixSum(position) {
+    let sum = 0;
+    for (let index = position; index > 0; index -= index & -index) sum += this.#tree[index];
+    return sum;
+  }
+}
+
+const tree = new FenwickTree(6);
+[3, 2, -1, 6, 5, 4].forEach((value, index) => tree.add(index + 1, value));
+assert.equal(tree.prefixSum(4), 10);
+assert.equal(tree.prefixSum(6) - tree.prefixSum(2), 14);
+tree.add(3, 10);
+assert.equal(tree.prefixSum(4), 20);
+```
+
+### Rust
+
+```rust
+struct FenwickTree {
+    tree: Vec<i64>, // index 0 is unused
+}
+
+impl FenwickTree {
+    /// Creates size zeros.
+    fn new(size: usize) -> Self {
+        FenwickTree { tree: vec![0; size + 1] }
+    }
+
+    /// Adds amount to the value at position (from 1).
+    fn add(&mut self, mut position: usize, amount: i64) {
+        while position < self.tree.len() {
+            self.tree[position] += amount;
+            position += position & position.wrapping_neg(); // the lowest set bit
+        }
+    }
+
+    /// Returns the sum of the values 1..=position.
+    fn prefix_sum(&self, mut position: usize) -> i64 {
+        let mut sum = 0;
+        while position > 0 {
+            sum += self.tree[position];
+            position &= position - 1; // removes the lowest set bit
+        }
+        sum
+    }
+}
+
+fn main() {
+    let mut tree = FenwickTree::new(6);
+    for (index, value) in [3, 2, -1, 6, 5, 4].into_iter().enumerate() {
+        tree.add(index + 1, value);
+    }
+    assert_eq!((tree.prefix_sum(4), tree.prefix_sum(6) - tree.prefix_sum(2)), (10, 14));
+    tree.add(3, 10);
+    assert_eq!(tree.prefix_sum(4), 20);
+}
+```
+
 ## Variants
 
 - **Range add, point read**: store differences. Add x at l and -x at r + 1, and read an item as a prefix sum.
