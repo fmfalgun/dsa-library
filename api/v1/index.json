@@ -134,9 +134,9 @@
     "z-array": "z-algorithm",
     "z-function": "z-algorithm"
   },
-  "content_hash": "81d1423fd9dc37298a218b531d60b92e3885d625ca6ef867ab7cb0793e195f5a",
+  "content_hash": "c31761943fd8eefc48e00eabf9f26d272c15425453ce86c5d4a23f09a313ba2b",
   "counts": {
-    "concepts": 82,
+    "concepts": 91,
     "discussions": 1,
     "problems": 41
   },
@@ -2001,6 +2001,108 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/floyd-warshall.md",
       "xrefs": []
     },
+    "go-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "go-features",
+          "go-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/go-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Types, conditions, the single loop keyword, functions, slices, maps, strings and errors in Go.",
+      "tags": [
+        "go",
+        "language-basics"
+      ],
+      "title": "Go basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/go-basics.md",
+      "xrefs": []
+    },
+    "go-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "go-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/go-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Goroutines, channels, select, defer, closures, generics and custom iterators in Go.",
+      "tags": [
+        "go"
+      ],
+      "title": "Go language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/go-features.md",
+      "xrefs": []
+    },
+    "go-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "go-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/go-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Structs, methods, interfaces, embedding and composition: how Go does without classes and inheritance.",
+      "tags": [
+        "go",
+        "oop"
+      ],
+      "title": "Object-oriented style in Go",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/go-oop.md",
+      "xrefs": []
+    },
     "graph-representation": {
       "aliases": [
         "adjacency list",
@@ -2518,6 +2620,108 @@
       "type": "language",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/java-oop.md",
+      "xrefs": []
+    },
+    "javascript-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "javascript-features",
+          "javascript-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/javascript-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Values, conditions, loops, functions, strings, arrays, objects, maps and errors in JavaScript.",
+      "tags": [
+        "javascript",
+        "language-basics"
+      ],
+      "title": "JavaScript basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/javascript-basics.md",
+      "xrefs": []
+    },
+    "javascript-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "javascript-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/javascript-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Closures, this, call and apply and bind, callbacks, promises, async and await, generators and the event loop.",
+      "tags": [
+        "javascript"
+      ],
+      "title": "JavaScript language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/javascript-features.md",
+      "xrefs": []
+    },
+    "javascript-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "javascript-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/javascript-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Classes, private fields, getters, inheritance, prototypes and mixins in JavaScript.",
+      "tags": [
+        "javascript",
+        "oop"
+      ],
+      "title": "Object-oriented JavaScript",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/javascript-oop.md",
       "xrefs": []
     },
     "kmp": {
@@ -5325,6 +5529,108 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/red-black-tree.md",
       "xrefs": []
     },
+    "rust-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "rust-features",
+          "rust-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/rust-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Variables, ownership, borrowing, conditions, loops, strings, vectors, Option and Result in Rust.",
+      "tags": [
+        "language-basics",
+        "rust"
+      ],
+      "title": "Rust basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/rust-basics.md",
+      "xrefs": []
+    },
+    "rust-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "rust-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/rust-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Enums with data, pattern matching, closures, iterators, generics, lifetimes, smart pointers and threads in Rust.",
+      "tags": [
+        "rust"
+      ],
+      "title": "Rust language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/rust-features.md",
+      "xrefs": []
+    },
+    "rust-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "rust-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/rust-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Structs, methods, traits, trait objects, operator overloading and composition: Rust without inheritance.",
+      "tags": [
+        "oop",
+        "rust"
+      ],
+      "title": "Object-oriented style in Rust",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/rust-oop.md",
+      "xrefs": []
+    },
     "segment-tree": {
       "aliases": [
         "segtree"
@@ -6000,6 +6306,11 @@
       "longest-increasing-subsequence",
       "matrix-chain-multiplication"
     ],
+    "go": [
+      "go-basics",
+      "go-features",
+      "go-oop"
+    ],
     "graphs": [
       "bellman-ford",
       "breadth-first-search",
@@ -6066,12 +6377,20 @@
       "java-features",
       "java-oop"
     ],
+    "javascript": [
+      "javascript-basics",
+      "javascript-features",
+      "javascript-oop"
+    ],
     "language-basics": [
       "c-basics",
       "cpp-basics",
       "csharp-basics",
+      "go-basics",
       "java-basics",
-      "python-basics"
+      "javascript-basics",
+      "python-basics",
+      "rust-basics"
     ],
     "linked-lists": [
       "leetcode-0021-merge-two-sorted-lists",
@@ -6104,8 +6423,11 @@
       "c-oop",
       "cpp-oop",
       "csharp-oop",
+      "go-oop",
       "java-oop",
-      "python-oop"
+      "javascript-oop",
+      "python-oop",
+      "rust-oop"
     ],
     "prefix-sums": [
       "fenwick-tree",
@@ -6134,6 +6456,11 @@
       "merge-sort",
       "quick-sort",
       "recursion"
+    ],
+    "rust": [
+      "rust-basics",
+      "rust-features",
+      "rust-oop"
     ],
     "searching": [
       "avl-tree",

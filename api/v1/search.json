@@ -694,6 +694,53 @@
     "title": "Floyd-Warshall algorithm"
   },
   {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/go-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "go-basics",
+    "status": "draft",
+    "summary": "Types, conditions, the single loop keyword, functions, slices, maps, strings and errors in Go.",
+    "tags": [
+      "go",
+      "language-basics"
+    ],
+    "title": "Go basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/go-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "go-features",
+    "status": "draft",
+    "summary": "Goroutines, channels, select, defer, closures, generics and custom iterators in Go.",
+    "tags": [
+      "go"
+    ],
+    "title": "Go language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/go-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "go-oop",
+    "status": "draft",
+    "summary": "Structs, methods, interfaces, embedding and composition: how Go does without classes and inheritance.",
+    "tags": [
+      "go",
+      "oop"
+    ],
+    "title": "Object-oriented style in Go"
+  },
+  {
     "aliases": [
       "adjacency list",
       "adjacency matrix",
@@ -872,6 +919,53 @@
       "oop"
     ],
     "title": "Object-oriented Java"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/javascript-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "javascript-basics",
+    "status": "draft",
+    "summary": "Values, conditions, loops, functions, strings, arrays, objects, maps and errors in JavaScript.",
+    "tags": [
+      "javascript",
+      "language-basics"
+    ],
+    "title": "JavaScript basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/javascript-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "javascript-features",
+    "status": "draft",
+    "summary": "Closures, this, call and apply and bind, callbacks, promises, async and await, generators and the event loop.",
+    "tags": [
+      "javascript"
+    ],
+    "title": "JavaScript language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/javascript-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "javascript-oop",
+    "status": "draft",
+    "summary": "Classes, private fields, getters, inheritance, prototypes and mixins in JavaScript.",
+    "tags": [
+      "javascript",
+      "oop"
+    ],
+    "title": "Object-oriented JavaScript"
   },
   {
     "aliases": [
@@ -1981,6 +2075,53 @@
       "trees"
     ],
     "title": "Red-black tree"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/rust-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "rust-basics",
+    "status": "draft",
+    "summary": "Variables, ownership, borrowing, conditions, loops, strings, vectors, Option and Result in Rust.",
+    "tags": [
+      "language-basics",
+      "rust"
+    ],
+    "title": "Rust basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/rust-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "rust-features",
+    "status": "draft",
+    "summary": "Enums with data, pattern matching, closures, iterators, generics, lifetimes, smart pointers and threads in Rust.",
+    "tags": [
+      "rust"
+    ],
+    "title": "Rust language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/rust-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "rust-oop",
+    "status": "draft",
+    "summary": "Structs, methods, traits, trait objects, operator overloading and composition: Rust without inheritance.",
+    "tags": [
+      "oop",
+      "rust"
+    ],
+    "title": "Object-oriented style in Rust"
   },
   {
     "aliases": [
