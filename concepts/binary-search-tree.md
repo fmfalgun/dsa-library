@@ -155,6 +155,511 @@ root.left.right.key = 65  # larger than its parent 30, but in the left subtree o
 assert not is_search_tree(root)
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int key;
+    struct Node *left, *right;
+} Node;
+
+/* Returns the link that points to key's node, or the empty link where key belongs. */
+Node **find_link(Node **link, int key) {
+    while (*link != NULL && (*link)->key != key) link = key < (*link)->key ? &(*link)->left : &(*link)->right;
+    return link;
+}
+
+/* Inserts key; returns false if it was present. Aborts when out of memory. */
+bool insert(Node **root, int key) {
+    Node **link = find_link(root, key);
+    if (*link != NULL) return false;
+    *link = calloc(1, sizeof **link);
+    if (*link == NULL) abort();
+    (*link)->key = key;
+    return true;
+}
+
+/* Deletes key; returns whether it was present. */
+bool delete_key(Node **root, int key) {
+    Node **link = find_link(root, key), *found = *link;
+    if (found == NULL) return false;
+    if (found->left != NULL && found->right != NULL) {
+        link = &found->right; /* go to the smallest key of the right subtree */
+        while ((*link)->left != NULL) link = &(*link)->left;
+        found->key = (*link)->key;
+        found = *link;
+    }
+    *link = found->left != NULL ? found->left : found->right;
+    free(found);
+    return true;
+}
+
+/* Writes the keys in sorted order at out; returns the position after the last one. */
+int *in_order(const Node *node, int *out) {
+    if (node == NULL) return out;
+    out = in_order(node->left, out);
+    *out++ = node->key;
+    return in_order(node->right, out);
+}
+
+int main(void) {
+    int keys[] = {50, 30, 70, 20, 40, 60, 80}, sorted[7], expected[] = {30, 40, 60, 70, 80};
+    Node *root = NULL;
+    for (int index = 0; index < 7; index++) assert(insert(&root, keys[index]));
+    assert(!insert(&root, 60) && *find_link(&root, 65) == NULL);
+    assert(delete_key(&root, 50) && root->key == 60 && delete_key(&root, 20));
+    assert(in_order(root, sorted) == sorted + 5);
+    for (int index = 0; index < 5; index++) assert(sorted[index] == expected[index]);
+    while (root != NULL) delete_key(&root, root->key);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <memory>
+#include <vector>
+
+/// Ordered set of keys. In real code, use std::set, which stays balanced.
+class SearchTree {
+public:
+    /// Inserts key; returns false if it was present.
+    bool insert(int key) {
+        Link& link = find(key);
+        if (link) return false;
+        link = std::make_unique<Node>(Node{key, nullptr, nullptr});
+        return true;
+    }
+
+    bool contains(int key) { return find(key) != nullptr; }
+
+    /// Deletes key; returns whether it was present.
+    bool erase(int key) {
+        Link* link = &find(key);
+        if (!*link) return false;
+        if ((*link)->left && (*link)->right) {
+            Link* successor = &(*link)->right;
+            while ((*successor)->left) successor = &(*successor)->left;
+            (*link)->key = (*successor)->key;
+            link = successor;
+        }
+        Link child = std::move((*link)->left ? (*link)->left : (*link)->right);
+        *link = std::move(child);
+        return true;
+    }
+
+    /// Returns all keys in sorted order.
+    std::vector<int> keys() const {
+        std::vector<int> result;
+        collect(root_.get(), result);
+        return result;
+    }
+
+private:
+    struct Node;
+    using Link = std::unique_ptr<Node>;
+    struct Node {
+        int key;
+        Link left, right;
+    };
+
+    /// Returns the link to key's node, or the empty link where key belongs.
+    Link& find(int key) {
+        Link* link = &root_;
+        while (*link && (*link)->key != key) link = key < (*link)->key ? &(*link)->left : &(*link)->right;
+        return *link;
+    }
+
+    /// Appends the keys below node in sorted order.
+    static void collect(const Node* node, std::vector<int>& result) {
+        if (!node) return;
+        collect(node->left.get(), result);
+        result.push_back(node->key);
+        collect(node->right.get(), result);
+    }
+
+    Link root_;
+};
+
+int main() {
+    SearchTree tree;
+    for (int key : {50, 30, 70, 20, 40, 60, 80}) assert(tree.insert(key));
+    assert(!tree.insert(60) && tree.contains(60) && !tree.contains(65));
+    assert(tree.erase(50) && tree.erase(20) && !tree.erase(20));
+    assert((tree.keys() == std::vector{30, 40, 60, 70, 80}));
+}
+```
+
+### C#
+
+```csharp
+Node? root = null;
+foreach (var key in new[] { 50, 30, 70, 20, 40, 60, 80 }) root = SearchTree.Insert(root, key);
+Check(SearchTree.Contains(root, 60) && !SearchTree.Contains(root, 65));
+root = SearchTree.Delete(SearchTree.Delete(root, 50), 20);
+Check(root!.Key == 60);
+Check(SearchTree.Keys(root).SequenceEqual([30, 40, 60, 70, 80]));
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+class Node(int key)
+{
+    public int Key = key;
+    public Node? Left, Right;
+}
+
+// Functions on a binary search tree. In real code, use SortedSet<T>, which stays balanced.
+static class SearchTree
+{
+    // Returns whether key is in the tree.
+    public static bool Contains(Node? node, int key)
+    {
+        while (node != null && node.Key != key) node = key < node.Key ? node.Left : node.Right;
+        return node != null;
+    }
+
+    // Inserts key (ignored if present) and returns the root of this subtree.
+    public static Node Insert(Node? node, int key)
+    {
+        if (node == null) return new Node(key);
+        if (key < node.Key) node.Left = Insert(node.Left, key);
+        else if (key > node.Key) node.Right = Insert(node.Right, key);
+        return node;
+    }
+
+    // Deletes key if present and returns the root of this subtree.
+    public static Node? Delete(Node? node, int key)
+    {
+        if (node == null) return null;
+        if (key < node.Key) node.Left = Delete(node.Left, key);
+        else if (key > node.Key) node.Right = Delete(node.Right, key);
+        else if (node.Left == null || node.Right == null) return node.Left ?? node.Right;
+        else
+        {
+            node.Key = Keys(node.Right).First(); // the inorder successor
+            node.Right = Delete(node.Right, node.Key);
+        }
+        return node;
+    }
+
+    // Yields the keys in sorted order.
+    public static IEnumerable<int> Keys(Node? node)
+    {
+        if (node == null) yield break;
+        foreach (var key in Keys(node.Left)) yield return key;
+        yield return node.Key;
+        foreach (var key in Keys(node.Right)) yield return key;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+type node struct {
+	key         int
+	left, right *node
+}
+
+// find returns the link to key's node, or the empty link where key belongs.
+func find(link **node, key int) **node {
+	for *link != nil && (*link).key != key {
+		if key < (*link).key {
+			link = &(*link).left
+		} else {
+			link = &(*link).right
+		}
+	}
+	return link
+}
+
+// insert adds key and reports false if it was present.
+func insert(root **node, key int) bool {
+	link := find(root, key)
+	if *link != nil {
+		return false
+	}
+	*link = &node{key: key}
+	return true
+}
+
+// remove deletes key and reports whether it was present.
+func remove(root **node, key int) bool {
+	link := find(root, key)
+	found := *link
+	if found == nil {
+		return false
+	}
+	if found.left != nil && found.right != nil {
+		link = &found.right // go to the smallest key of the right subtree
+		for (*link).left != nil {
+			link = &(*link).left
+		}
+		found.key = (*link).key
+	}
+	if (*link).left != nil {
+		*link = (*link).left
+	} else {
+		*link = (*link).right
+	}
+	return true
+}
+
+// keys returns the keys in sorted order.
+func (n *node) keys() []int {
+	if n == nil {
+		return nil
+	}
+	return append(append(n.left.keys(), n.key), n.right.keys()...)
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	var root *node
+	for _, key := range []int{50, 30, 70, 20, 40, 60, 80} {
+		check(insert(&root, key))
+	}
+	check(!insert(&root, 60) && *find(&root, 65) == nil)
+	check(remove(&root, 50) && root.key == 60)
+	check(remove(&root, 20) && !remove(&root, 20))
+	check(slices.Equal(root.keys(), []int{30, 40, 60, 70, 80}))
+}
+```
+
+### Java
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+/** Functions on a binary search tree. In real code, use TreeSet, which stays balanced. */
+public class Main {
+    static class Node {
+        int key;
+        Node left;
+        Node right;
+
+        Node(int key) {
+            this.key = key;
+        }
+    }
+
+    /** Returns whether key is in the tree. */
+    static boolean contains(Node node, int key) {
+        while (node != null && node.key != key) node = key < node.key ? node.left : node.right;
+        return node != null;
+    }
+
+    /** Inserts key (ignored if present) and returns the root of this subtree. */
+    static Node insert(Node node, int key) {
+        if (node == null) return new Node(key);
+        if (key < node.key) node.left = insert(node.left, key);
+        else if (key > node.key) node.right = insert(node.right, key);
+        return node;
+    }
+
+    /** Deletes key if present and returns the root of this subtree. */
+    static Node delete(Node node, int key) {
+        if (node == null) return null;
+        if (key < node.key) {
+            node.left = delete(node.left, key);
+        } else if (key > node.key) {
+            node.right = delete(node.right, key);
+        } else if (node.left == null || node.right == null) {
+            return node.left != null ? node.left : node.right;
+        } else {
+            Node successor = node.right;
+            while (successor.left != null) successor = successor.left;
+            node.key = successor.key;
+            node.right = delete(node.right, successor.key);
+        }
+        return node;
+    }
+
+    /** Adds the keys in sorted order to out. */
+    static void inorder(Node node, List<Integer> out) {
+        if (node == null) return;
+        inorder(node.left, out);
+        out.add(node.key);
+        inorder(node.right, out);
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        Node root = null;
+        for (int key : new int[] {50, 30, 70, 20, 40, 60, 80}) root = insert(root, key);
+        check(contains(root, 60) && !contains(root, 65));
+        root = delete(delete(root, 50), 20);
+        check(root.key == 60);
+        List<Integer> keys = new ArrayList<>();
+        inorder(root, keys);
+        check(keys.equals(List.of(30, 40, 60, 70, 80)));
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns whether key is in the tree. */
+function contains(node, key) {
+  while (node && node.key !== key) node = key < node.key ? node.left : node.right;
+  return node !== null;
+}
+
+/** Inserts key (ignored if present) and returns the root of this subtree. */
+function insert(node, key) {
+  if (!node) return { key, left: null, right: null };
+  if (key < node.key) node.left = insert(node.left, key);
+  else if (key > node.key) node.right = insert(node.right, key);
+  return node;
+}
+
+/** Deletes key if present and returns the root of this subtree. */
+function remove(node, key) {
+  if (!node) return null;
+  if (key < node.key) node.left = remove(node.left, key);
+  else if (key > node.key) node.right = remove(node.right, key);
+  else if (!node.left || !node.right) return node.left ?? node.right;
+  else {
+    let successor = node.right;
+    while (successor.left) successor = successor.left;
+    node.key = successor.key;
+    node.right = remove(node.right, successor.key);
+  }
+  return node;
+}
+
+/** Yields the keys in sorted order. */
+function* keys(node) {
+  if (!node) return;
+  yield* keys(node.left);
+  yield node.key;
+  yield* keys(node.right);
+}
+
+let root = null;
+for (const key of [50, 30, 70, 20, 40, 60, 80]) root = insert(root, key);
+assert.ok(contains(root, 60) && !contains(root, 65));
+root = remove(remove(root, 50), 20);
+assert.equal(root.key, 60);
+assert.deepEqual([...keys(root)], [30, 40, 60, 70, 80]);
+```
+
+### Rust
+
+```rust
+type Link = Option<Box<Node>>;
+
+struct Node {
+    key: i32,
+    left: Link,
+    right: Link,
+}
+
+/// Returns whether key is in the tree.
+fn contains(mut link: &Link, key: i32) -> bool {
+    while let Some(node) = link {
+        if key == node.key {
+            return true;
+        }
+        link = if key < node.key { &node.left } else { &node.right };
+    }
+    false
+}
+
+/// Inserts key; returns false if it was present.
+fn insert(link: &mut Link, key: i32) -> bool {
+    match link {
+        None => {
+            *link = Some(Box::new(Node { key, left: None, right: None }));
+            true
+        }
+        Some(node) if key < node.key => insert(&mut node.left, key),
+        Some(node) if key > node.key => insert(&mut node.right, key),
+        Some(_) => false,
+    }
+}
+
+/// Removes and returns the smallest key of a subtree, or None when it is empty.
+fn take_smallest(link: &mut Link) -> Option<i32> {
+    if link.as_ref()?.left.is_some() {
+        return take_smallest(&mut link.as_mut()?.left);
+    }
+    let node = link.take()?;
+    *link = node.right;
+    Some(node.key)
+}
+
+/// Deletes key if present and returns what is left of this subtree.
+fn delete(link: Link, key: i32) -> Link {
+    let mut node = link?;
+    if key < node.key {
+        node.left = delete(node.left.take(), key);
+    } else if key > node.key {
+        node.right = delete(node.right.take(), key);
+    } else if node.left.is_none() {
+        return node.right;
+    } else {
+        match take_smallest(&mut node.right) {
+            Some(successor) => node.key = successor,
+            None => return node.left,
+        }
+    }
+    Some(node)
+}
+
+/// Appends the keys in sorted order.
+fn in_order(link: &Link, out: &mut Vec<i32>) {
+    if let Some(node) = link {
+        in_order(&node.left, out);
+        out.push(node.key);
+        in_order(&node.right, out);
+    }
+}
+
+fn main() {
+    let mut root = None;
+    for key in [50, 30, 70, 20, 40, 60, 80] {
+        assert!(insert(&mut root, key));
+    }
+    assert!(!insert(&mut root, 60) && contains(&root, 60) && !contains(&root, 65));
+    root = delete(delete(root, 50), 20);
+    assert_eq!(root.as_ref().unwrap().key, 60);
+    let mut keys = Vec::new();
+    in_order(&root, &mut keys);
+    assert_eq!(keys, [30, 40, 60, 70, 80]);
+}
+```
+
 ## Variants
 
 - **AVL tree**: strictly balanced, so lookups are fast.

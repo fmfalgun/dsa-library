@@ -141,6 +141,487 @@ assert len(heap) == 0
 
 In real Python code, use `heapq`. It works on a plain list: `heappush`, `heappop`, `heapify`, `nsmallest`.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+enum { CAPACITY = 64 };
+
+typedef struct {
+    int items[CAPACITY];
+    size_t size;
+} MinHeap;
+
+/* Swaps two items. */
+static void swap(int *first, int *second) {
+    int saved = *first;
+    *first = *second;
+    *second = saved;
+}
+
+/* Adds value; returns false when the heap is full. */
+bool push(MinHeap *heap, int value) {
+    if (heap->size == CAPACITY) return false;
+    size_t index = heap->size++;
+    heap->items[index] = value;
+    while (index > 0 && heap->items[index] < heap->items[(index - 1) / 2]) {
+        swap(&heap->items[index], &heap->items[(index - 1) / 2]);
+        index = (index - 1) / 2;
+    }
+    return true;
+}
+
+/* Moves the item at index down until no child is smaller. */
+void sift_down(MinHeap *heap, size_t index) {
+    for (;;) {
+        size_t smallest = index;
+        for (size_t child = 2 * index + 1; child <= 2 * index + 2 && child < heap->size; child++)
+            if (heap->items[child] < heap->items[smallest]) smallest = child;
+        if (smallest == index) return;
+        swap(&heap->items[index], &heap->items[smallest]);
+        index = smallest;
+    }
+}
+
+/* Removes the smallest item into *value; returns false when the heap is empty. */
+bool pop(MinHeap *heap, int *value) {
+    if (heap->size == 0) return false;
+    *value = heap->items[0];
+    heap->items[0] = heap->items[--heap->size];
+    sift_down(heap, 0);
+    return true;
+}
+
+int main(void) {
+    MinHeap heap = {0};
+    int values[] = {9, 5, 4, 2, 1}, expected[] = {1, 2, 4, 5, 9}, smallest;
+    for (int index = 0; index < 5; index++) assert(push(&heap, values[index]));
+    for (int index = 0; index < 5; index++) assert(pop(&heap, &smallest) && smallest == expected[index]);
+    assert(!pop(&heap, &smallest));
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <functional>
+#include <queue>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+class MinHeap {
+public:
+    /// Builds a heap from items in O(n).
+    explicit MinHeap(std::vector<int> items = {}) : items_(std::move(items)) {
+        for (std::size_t index = items_.size() / 2; index-- > 0;) sift_down(index);
+    }
+
+    bool empty() const { return items_.empty(); }
+
+    /// Adds value in O(log n).
+    void push(int value) {
+        items_.push_back(value);
+        for (std::size_t index = items_.size() - 1; index > 0 && items_[index] < items_[(index - 1) / 2];) {
+            std::swap(items_[index], items_[(index - 1) / 2]);
+            index = (index - 1) / 2;
+        }
+    }
+
+    /// Removes and returns the smallest item; throws std::out_of_range when empty.
+    int pop() {
+        if (empty()) throw std::out_of_range("pop from an empty heap");
+        int smallest = items_.front();
+        items_.front() = items_.back();
+        items_.pop_back();
+        sift_down(0);
+        return smallest;
+    }
+
+private:
+    /// Moves the item at index down until no child is smaller.
+    void sift_down(std::size_t index) {
+        while (true) {
+            std::size_t smallest = index;
+            for (std::size_t child : {2 * index + 1, 2 * index + 2})
+                if (child < items_.size() && items_[child] < items_[smallest]) smallest = child;
+            if (smallest == index) return;
+            std::swap(items_[index], items_[smallest]);
+            index = smallest;
+        }
+    }
+
+    std::vector<int> items_;
+};
+
+int main() {
+    MinHeap heap({9, 5, 4, 2});
+    heap.push(1);
+    for (int expected : {1, 2, 4, 5, 9}) assert(heap.pop() == expected);
+    assert(heap.empty());
+
+    // In real code: std::priority_queue is a max-heap unless you pass std::greater.
+    std::priority_queue<int, std::vector<int>, std::greater<>> standard;
+    for (int value : {3, 1, 2}) standard.push(value);
+    assert(standard.top() == 1);
+}
+```
+
+### C#
+
+```csharp
+var heap = new MinHeap([9, 5, 4, 2]);
+heap.Push(1);
+foreach (var expected in new[] { 1, 2, 4, 5, 9 }) Check(heap.Pop() == expected);
+Check(heap.Count == 0);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+// Binary min-heap. In real code, use PriorityQueue<TElement, TPriority>.
+class MinHeap
+{
+    private readonly List<int> items;
+
+    // Builds a heap from the given values in O(n).
+    public MinHeap(IEnumerable<int> values)
+    {
+        items = values.ToList();
+        for (var index = items.Count / 2 - 1; index >= 0; index--) SiftDown(index);
+    }
+
+    public int Count => items.Count;
+
+    // Adds value in O(log n).
+    public void Push(int value)
+    {
+        items.Add(value);
+        var index = items.Count - 1;
+        while (index > 0 && items[index] < items[(index - 1) / 2])
+        {
+            Swap(index, (index - 1) / 2);
+            index = (index - 1) / 2;
+        }
+    }
+
+    // Removes and returns the smallest item; throws when empty.
+    public int Pop()
+    {
+        if (Count == 0) throw new InvalidOperationException("pop from an empty heap");
+        var smallest = items[0];
+        items[0] = items[^1];
+        items.RemoveAt(Count - 1);
+        SiftDown(0);
+        return smallest;
+    }
+
+    // Moves the item at index down until no child is smaller.
+    private void SiftDown(int index)
+    {
+        while (true)
+        {
+            var smallest = index;
+            for (var child = 2 * index + 1; child <= 2 * index + 2 && child < Count; child++)
+                if (items[child] < items[smallest]) smallest = child;
+            if (smallest == index) return;
+            Swap(index, smallest);
+            index = smallest;
+        }
+    }
+
+    // Exchanges two items.
+    private void Swap(int first, int second) => (items[first], items[second]) = (items[second], items[first]);
+}
+```
+
+### Go
+
+```go
+package main
+
+// minHeap is a binary heap. In real code, use container/heap.
+type minHeap struct{ items []int }
+
+// newMinHeap builds a heap from items in O(n) and takes over the slice.
+func newMinHeap(items ...int) *minHeap {
+	heap := &minHeap{items}
+	for index := len(items)/2 - 1; index >= 0; index-- {
+		heap.siftDown(index)
+	}
+	return heap
+}
+
+// push adds value in O(log n).
+func (h *minHeap) push(value int) {
+	h.items = append(h.items, value)
+	for index := len(h.items) - 1; index > 0; {
+		parent := (index - 1) / 2
+		if h.items[parent] <= h.items[index] {
+			return
+		}
+		h.items[parent], h.items[index] = h.items[index], h.items[parent]
+		index = parent
+	}
+}
+
+// pop removes and returns the smallest item; ok is false when the heap is empty.
+func (h *minHeap) pop() (smallest int, ok bool) {
+	if len(h.items) == 0 {
+		return 0, false
+	}
+	smallest = h.items[0]
+	last := len(h.items) - 1
+	h.items[0] = h.items[last]
+	h.items = h.items[:last]
+	h.siftDown(0)
+	return smallest, true
+}
+
+// siftDown moves the item at index down until no child is smaller.
+func (h *minHeap) siftDown(index int) {
+	for {
+		smallest := index
+		for child := 2*index + 1; child <= 2*index+2 && child < len(h.items); child++ {
+			if h.items[child] < h.items[smallest] {
+				smallest = child
+			}
+		}
+		if smallest == index {
+			return
+		}
+		h.items[index], h.items[smallest] = h.items[smallest], h.items[index]
+		index = smallest
+	}
+}
+
+func main() {
+	heap := newMinHeap(9, 5, 4, 2)
+	heap.push(1)
+	for _, expected := range []int{1, 2, 4, 5, 9} {
+		if smallest, ok := heap.pop(); !ok || smallest != expected {
+			panic("check failed")
+		}
+	}
+	if _, ok := heap.pop(); ok {
+		panic("the heap should be empty")
+	}
+}
+```
+
+### Java
+
+```java
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+/** Binary min-heap. In real code, use PriorityQueue. */
+public class Main {
+    private final List<Integer> items;
+
+    /** Builds a heap from the given values in O(n). */
+    Main(List<Integer> values) {
+        items = new ArrayList<>(values);
+        for (int index = items.size() / 2 - 1; index >= 0; index--) siftDown(index);
+    }
+
+    /** Returns whether the item at first is smaller than the one at second. */
+    private boolean isSmaller(int first, int second) {
+        return items.get(first) < items.get(second);
+    }
+
+    /** Adds value in O(log n). */
+    void push(int value) {
+        items.add(value);
+        int index = items.size() - 1;
+        while (index > 0 && isSmaller(index, (index - 1) / 2)) {
+            Collections.swap(items, index, (index - 1) / 2);
+            index = (index - 1) / 2;
+        }
+    }
+
+    /** Removes and returns the smallest item; throws when empty. */
+    int pop() {
+        if (items.isEmpty()) throw new NoSuchElementException("pop from an empty heap");
+        int smallest = items.get(0);
+        int last = items.remove(items.size() - 1);
+        if (!items.isEmpty()) {
+            items.set(0, last);
+            siftDown(0);
+        }
+        return smallest;
+    }
+
+    /** Moves the item at index down until no child is smaller. */
+    private void siftDown(int index) {
+        while (true) {
+            int smallest = index;
+            for (int child = 2 * index + 1; child <= 2 * index + 2 && child < items.size(); child++) {
+                if (isSmaller(child, smallest)) smallest = child;
+            }
+            if (smallest == index) return;
+            Collections.swap(items, index, smallest);
+            index = smallest;
+        }
+    }
+
+    public static void main(String[] args) {
+        Main heap = new Main(List.of(9, 5, 4, 2));
+        heap.push(1);
+        for (int expected : new int[] {1, 2, 4, 5, 9}) {
+            if (heap.pop() != expected) throw new AssertionError("check failed");
+        }
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Binary min-heap. JavaScript has no built-in one, so this is worth knowing by heart. */
+class MinHeap {
+  #items;
+
+  /** Builds a heap from the given values in O(n). */
+  constructor(values = []) {
+    this.#items = [...values];
+    for (let index = (this.#items.length >> 1) - 1; index >= 0; index -= 1) this.#siftDown(index);
+  }
+
+  get size() {
+    return this.#items.length;
+  }
+
+  /** Adds value in O(log n). */
+  push(value) {
+    const items = this.#items;
+    let index = items.push(value) - 1;
+    while (index > 0) {
+      const parent = (index - 1) >> 1;
+      if (items[parent] <= items[index]) return;
+      [items[parent], items[index]] = [items[index], items[parent]];
+      index = parent;
+    }
+  }
+
+  /** Removes and returns the smallest item, or undefined when empty. */
+  pop() {
+    const smallest = this.#items[0];
+    const last = this.#items.pop();
+    if (this.size > 0) {
+      this.#items[0] = last;
+      this.#siftDown(0);
+    }
+    return smallest;
+  }
+
+  /** Moves the item at index down until no child is smaller. */
+  #siftDown(index) {
+    const items = this.#items;
+    while (true) {
+      let smallest = index;
+      for (const child of [2 * index + 1, 2 * index + 2]) {
+        if (child < items.length && items[child] < items[smallest]) smallest = child;
+      }
+      if (smallest === index) return;
+      [items[index], items[smallest]] = [items[smallest], items[index]];
+      index = smallest;
+    }
+  }
+}
+
+const heap = new MinHeap([9, 5, 4, 2]);
+heap.push(1);
+for (const expected of [1, 2, 4, 5, 9]) assert.equal(heap.pop(), expected);
+assert.equal(heap.pop(), undefined);
+```
+
+### Rust
+
+```rust
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+/// Binary min-heap.
+struct MinHeap<T> {
+    items: Vec<T>,
+}
+
+impl<T: Ord> MinHeap<T> {
+    /// Builds a heap from items in O(n).
+    fn new(items: Vec<T>) -> Self {
+        let mut heap = MinHeap { items };
+        for index in (0..heap.items.len() / 2).rev() {
+            heap.sift_down(index);
+        }
+        heap
+    }
+
+    /// Adds value in O(log n).
+    fn push(&mut self, value: T) {
+        self.items.push(value);
+        let mut index = self.items.len() - 1;
+        while index > 0 && self.items[index] < self.items[(index - 1) / 2] {
+            self.items.swap(index, (index - 1) / 2);
+            index = (index - 1) / 2;
+        }
+    }
+
+    /// Removes and returns the smallest item, or None when empty.
+    fn pop(&mut self) -> Option<T> {
+        if self.items.is_empty() {
+            return None;
+        }
+        let smallest = self.items.swap_remove(0); // the last item takes the root's place
+        self.sift_down(0);
+        Some(smallest)
+    }
+
+    /// Moves the item at index down until no child is smaller.
+    fn sift_down(&mut self, mut index: usize) {
+        loop {
+            let mut smallest = index;
+            for child in [2 * index + 1, 2 * index + 2] {
+                if child < self.items.len() && self.items[child] < self.items[smallest] {
+                    smallest = child;
+                }
+            }
+            if smallest == index {
+                return;
+            }
+            self.items.swap(index, smallest);
+            index = smallest;
+        }
+    }
+}
+
+fn main() {
+    let mut heap = MinHeap::new(vec![9, 5, 4, 2]);
+    heap.push(1);
+    for expected in [1, 2, 4, 5, 9] {
+        assert_eq!(heap.pop(), Some(expected));
+    }
+    assert_eq!(heap.pop(), None);
+
+    // In real code: BinaryHeap is a max-heap, and Reverse turns it round.
+    let mut standard = BinaryHeap::from([Reverse(3), Reverse(1), Reverse(2)]);
+    assert_eq!(standard.pop(), Some(Reverse(1)));
+}
+```
+
 ## Variants
 
 - **Max-heap**: flip the comparison. With numbers in `heapq`, you can push negated values.

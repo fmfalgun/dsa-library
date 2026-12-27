@@ -102,6 +102,279 @@ for sample in ([7, 2, 9, 4, 5], [], [1], [3, 3, 3, 3], list(range(5000)), [2, 1]
     assert sample == expected
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Swaps two items. */
+static void swap(int *first, int *second) {
+    int saved = *first;
+    *first = *second;
+    *second = saved;
+}
+
+/* Quick sort with a random pivot and three-way partitioning. */
+void quick_sort(int *values, size_t count) {
+    if (count < 2) return;
+    int pivot = values[(size_t)rand() % count];
+    size_t smaller = 0, index = 0, larger = count; /* [smaller, index) equals the pivot */
+    while (index < larger) {
+        if (values[index] < pivot) swap(&values[smaller++], &values[index++]);
+        else if (values[index] > pivot) swap(&values[index], &values[--larger]);
+        else index++;
+    }
+    quick_sort(values, smaller);
+    quick_sort(values + larger, count - larger);
+}
+
+/* Orders two ints for qsort. */
+static int compare(const void *first, const void *second) {
+    int left = *(const int *)first, right = *(const int *)second;
+    return (left > right) - (left < right);
+}
+
+int main(void) {
+    int values[300], expected[300];
+    for (int index = 0; index < 300; index++) values[index] = expected[index] = index * 37 % 101;
+    qsort(expected, 300, sizeof(int), compare);
+    quick_sort(values, 300);
+    assert(memcmp(values, expected, sizeof values) == 0);
+    quick_sort(values, 0); /* an empty array must be fine too */
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+using Position = std::vector<int>::iterator;
+
+/// Sorts [begin, end) around the middle item as pivot, in three groups.
+void sort_range(Position begin, Position end) {
+    if (end - begin < 2) return;
+    int pivot = begin[(end - begin) / 2];
+    auto equal = std::partition(begin, end, [pivot](int value) { return value < pivot; });
+    auto larger = std::partition(equal, end, [pivot](int value) { return value == pivot; });
+    sort_range(begin, equal);
+    sort_range(larger, end);
+}
+
+/// Quick sort. Choose the pivot at random if the input may be hostile.
+void quick_sort(std::vector<int>& values) {
+    sort_range(values.begin(), values.end());
+}
+
+int main() {
+    std::vector<int> values, empty;
+    for (int index = 0; index < 300; ++index) values.push_back(index * 37 % 101);
+    auto expected = values;
+    std::sort(expected.begin(), expected.end());
+    quick_sort(values);
+    quick_sort(empty);
+    assert(values == expected && empty.empty());
+}
+```
+
+### C#
+
+```csharp
+var values = Enumerable.Range(0, 300).Select(index => index * 37 % 101).ToArray();
+var expected = values.Order().ToArray();
+Sorter.QuickSort(values);
+Sorter.QuickSort([]);
+if (!values.SequenceEqual(expected)) throw new Exception("check failed");
+
+static class Sorter
+{
+    // Quick sort with a random pivot and three-way partitioning.
+    public static void QuickSort(Span<int> values)
+    {
+        if (values.Length < 2) return;
+        var pivot = values[Random.Shared.Next(values.Length)];
+        int smaller = 0, index = 0, larger = values.Length; // [smaller, index) equals the pivot
+        while (index < larger)
+        {
+            if (values[index] < pivot) Swap(values, smaller++, index++);
+            else if (values[index] > pivot) Swap(values, index, --larger);
+            else index++;
+        }
+        QuickSort(values[..smaller]);
+        QuickSort(values[larger..]);
+    }
+
+    // Exchanges two items.
+    private static void Swap(Span<int> values, int first, int second) =>
+        (values[first], values[second]) = (values[second], values[first]);
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// quickSort uses the middle item as pivot and three-way partitioning.
+func quickSort(values []int) {
+	if len(values) < 2 {
+		return
+	}
+	pivot := values[len(values)/2]
+	smaller, index, larger := 0, 0, len(values) // [smaller, index) equals the pivot
+	for index < larger {
+		switch {
+		case values[index] < pivot:
+			values[smaller], values[index] = values[index], values[smaller]
+			smaller++
+			index++
+		case values[index] > pivot:
+			larger--
+			values[index], values[larger] = values[larger], values[index]
+		default:
+			index++
+		}
+	}
+	quickSort(values[:smaller])
+	quickSort(values[larger:])
+}
+
+func main() {
+	var values []int
+	for index := range 300 {
+		values = append(values, index*37%101)
+	}
+	expected := slices.Sorted(slices.Values(values))
+	quickSort(values)
+	quickSort(nil)
+	if !slices.Equal(values, expected) {
+		panic("check failed")
+	}
+}
+```
+
+### Java
+
+```java
+import java.util.Arrays;
+import java.util.stream.IntStream;
+
+public class Main {
+    /** Sorts the whole array with quick sort. */
+    static void quickSort(int[] values) {
+        sortRange(values, 0, values.length);
+    }
+
+    /** Sorts values[low..high) around the middle item, with three-way partitioning. */
+    private static void sortRange(int[] values, int low, int high) {
+        if (high - low < 2) return;
+        int pivot = values[(low + high) >>> 1];
+        int smaller = low;
+        int index = low;
+        int larger = high; // [smaller, index) equals the pivot
+        while (index < larger) {
+            if (values[index] < pivot) swap(values, smaller++, index++);
+            else if (values[index] > pivot) swap(values, index, --larger);
+            else index++;
+        }
+        sortRange(values, low, smaller);
+        sortRange(values, larger, high);
+    }
+
+    /** Exchanges two items. */
+    private static void swap(int[] values, int first, int second) {
+        int saved = values[first];
+        values[first] = values[second];
+        values[second] = saved;
+    }
+
+    public static void main(String[] args) {
+        int[] values = IntStream.range(0, 300).map(index -> index * 37 % 101).toArray();
+        int[] expected = values.clone();
+        Arrays.sort(expected);
+        quickSort(values);
+        quickSort(new int[0]);
+        if (!Arrays.equals(values, expected)) throw new AssertionError("check failed");
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Quick sort of values[low..high) around the middle item, with three-way partitioning. */
+function quickSort(values, low = 0, high = values.length) {
+  if (high - low < 2) return;
+  const pivot = values[(low + high) >> 1];
+  const swap = (first, second) => {
+    [values[first], values[second]] = [values[second], values[first]];
+  };
+  let smaller = low;
+  let index = low;
+  let larger = high; // [smaller, index) equals the pivot
+  while (index < larger) {
+    if (values[index] < pivot) swap(smaller++, index++);
+    else if (values[index] > pivot) swap(index, --larger);
+    else index += 1;
+  }
+  quickSort(values, low, smaller);
+  quickSort(values, larger, high);
+}
+
+const values = Array.from({ length: 300 }, (_, index) => (index * 37) % 101);
+const expected = values.toSorted((first, second) => first - second);
+quickSort(values);
+quickSort([]);
+assert.deepEqual(values, expected);
+```
+
+### Rust
+
+```rust
+/// Quick sort around the middle item, with three-way partitioning.
+fn quick_sort(values: &mut [i32]) {
+    if values.len() < 2 {
+        return;
+    }
+    let pivot = values[values.len() / 2];
+    let (mut smaller, mut index, mut larger) = (0, 0, values.len()); // [smaller, index) equals the pivot
+    while index < larger {
+        if values[index] < pivot {
+            values.swap(smaller, index);
+            smaller += 1;
+            index += 1;
+        } else if values[index] > pivot {
+            larger -= 1;
+            values.swap(index, larger);
+        } else {
+            index += 1;
+        }
+    }
+    quick_sort(&mut values[..smaller]);
+    quick_sort(&mut values[larger..]);
+}
+
+fn main() {
+    let mut values: Vec<i32> = (0..300).map(|index| index * 37 % 101).collect();
+    let mut expected = values.clone();
+    expected.sort();
+    quick_sort(&mut values);
+    quick_sort(&mut []);
+    assert_eq!(values, expected);
+}
+```
+
 ## Variants
 
 - **Median of three**: the pivot is the median of the first, middle and last items. Handles sorted input well.
