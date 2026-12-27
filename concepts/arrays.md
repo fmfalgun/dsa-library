@@ -83,6 +83,247 @@ rotate_left(numbers, 2)
 assert numbers == [3, 4, 5, 1, 2]
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <string.h>
+
+/* Inserts value at index, shifting later items right. Returns false if the array is full. */
+bool insert_at(int *slots, size_t capacity, size_t *count, size_t index, int value) {
+    if (*count == capacity || index > *count) return false;
+    memmove(&slots[index + 1], &slots[index], (*count - index) * sizeof *slots);
+    slots[index] = value;
+    ++*count;
+    return true;
+}
+
+/* Reverses values[low..high). */
+static void reverse(int *values, size_t low, size_t high) {
+    while (low + 1 < high) {
+        int saved = values[low];
+        values[low++] = values[--high];
+        values[high] = saved;
+    }
+}
+
+/* Rotates left by steps with three reversals and O(1) extra space. */
+void rotate_left(int *values, size_t count, size_t steps) {
+    if (count == 0) return;
+    steps %= count;
+    reverse(values, 0, steps);
+    reverse(values, steps, count);
+    reverse(values, 0, count);
+}
+
+int main(void) {
+    int slots[5] = {1, 2, 4, 5}, inserted[] = {1, 2, 3, 4, 5}, rotated[] = {3, 4, 5, 1, 2};
+    size_t count = 4;
+    assert(insert_at(slots, 5, &count, 2, 3) && memcmp(slots, inserted, sizeof slots) == 0);
+    assert(!insert_at(slots, 5, &count, 0, 9)); /* full */
+    rotate_left(slots, 5, 2);
+    assert(memcmp(slots, rotated, sizeof slots) == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <vector>
+
+/// Rotates left by steps with three reversals and O(1) extra space.
+void rotate_left(std::vector<int>& values, std::size_t steps) {
+    if (values.empty()) return;
+    auto middle = values.begin() + steps % values.size();
+    std::reverse(values.begin(), middle);
+    std::reverse(middle, values.end());
+    std::reverse(values.begin(), values.end());  // the library version is std::rotate
+}
+
+int main() {
+    std::array<int, 3> fixed{7, 8, 9};  // the size is part of the type
+    assert(fixed.size() == 3 && fixed[1] == 8);
+    std::vector<int> values{1, 2, 4, 5};
+    values.insert(values.begin() + 2, 3);  // O(n): later items shift
+    rotate_left(values, 2);
+    assert((values == std::vector{3, 4, 5, 1, 2}));
+    values.erase(values.begin());  // O(n) as well
+    assert((values == std::vector{4, 5, 1, 2}));
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+int[] values = [1, 2, 3, 4, 5];
+RotateLeft(values, 2);
+Check(values.SequenceEqual([3, 4, 5, 1, 2]) && values[^1] == 2);
+Check(values[1..3].SequenceEqual([4, 5])); // a range makes a copy
+var grid = new int[2, 3]; // one block with two dimensions
+grid[1, 2] = 7;
+Check(grid.Length == 6 && grid.GetLength(1) == 3);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Rotates left by steps with three reversals and O(1) extra space.
+    public static void RotateLeft(int[] values, int steps)
+    {
+        if (values.Length == 0) return;
+        steps %= values.Length;
+        Array.Reverse(values, 0, steps);
+        Array.Reverse(values, steps, values.Length - steps);
+        Array.Reverse(values);
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// rotateLeft rotates by steps with three reversals and O(1) extra space.
+func rotateLeft(values []int, steps int) {
+	if len(values) == 0 {
+		return
+	}
+	steps %= len(values)
+	slices.Reverse(values[:steps])
+	slices.Reverse(values[steps:])
+	slices.Reverse(values)
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	fixed := [3]int{7, 8, 9}
+	copied := fixed // an array is a value: this copies it
+	copied[0] = 0
+	check(fixed[0] == 7)
+	values := []int{1, 2, 4, 5}
+	values = slices.Insert(values, 2, 3) // O(n): later items shift
+	rotateLeft(values, 2)
+	check(slices.Equal(values, []int{3, 4, 5, 1, 2}))
+	part := values[:2] // a slice shares the memory
+	part[0] = 9
+	check(values[0] == 9)
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    /** Reverses values[low..high). */
+    private static void reverse(int[] values, int low, int high) {
+        for (high--; low < high; low++, high--) {
+            int saved = values[low];
+            values[low] = values[high];
+            values[high] = saved;
+        }
+    }
+
+    /** Rotates left by steps with three reversals and O(1) extra space. */
+    static void rotateLeft(int[] values, int steps) {
+        if (values.length == 0) return;
+        steps %= values.length;
+        reverse(values, 0, steps);
+        reverse(values, steps, values.length);
+        reverse(values, 0, values.length);
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        int[] values = {1, 2, 3, 4, 5};
+        rotateLeft(values, 2);
+        check(Arrays.equals(values, new int[] {3, 4, 5, 1, 2}));
+        int[] same = values; // copies the reference, not the array
+        same[0] = 9;
+        check(values[0] == 9 && values.clone() != values);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Rotates left by steps with three reversals. */
+function rotateLeft(values, steps) {
+  const cut = values.length === 0 ? 0 : steps % values.length;
+  const reverse = (low, high) => {
+    for (high -= 1; low < high; low += 1, high -= 1) [values[low], values[high]] = [values[high], values[low]];
+  };
+  reverse(0, cut);
+  reverse(cut, values.length);
+  reverse(0, values.length);
+}
+
+const values = [1, 2, 4, 5];
+values.splice(2, 0, 3); // insert: O(n)
+assert.deepEqual(values, [1, 2, 3, 4, 5]);
+rotateLeft(values, 2);
+assert.deepEqual(values, [3, 4, 5, 1, 2]);
+values.splice(0, 1); // delete: O(n)
+assert.deepEqual(values, [4, 5, 1, 2]);
+const fixed = new Int32Array(3); // a true fixed-size array of 32-bit ints
+assert.equal(fixed.length, 3);
+```
+
+### Rust
+
+```rust
+/// Rotates left by steps with three reversals and O(1) extra space.
+fn rotate_left(values: &mut [i32], steps: usize) {
+    if values.is_empty() {
+        return;
+    }
+    let cut = steps % values.len();
+    values[..cut].reverse();
+    values[cut..].reverse();
+    values.reverse(); // the library version is values.rotate_left(cut)
+}
+
+fn main() {
+    let fixed: [i32; 3] = [7, 8, 9]; // the size is part of the type
+    assert_eq!(fixed.get(3), None); // get checks the index; fixed[3] would not compile
+    let mut values = vec![1, 2, 4, 5];
+    values.insert(2, 3); // O(n): later items shift
+    rotate_left(&mut values, 2);
+    assert_eq!(values, [3, 4, 5, 1, 2]);
+    assert_eq!(values.remove(0), 3); // O(n) as well
+}
+```
+
 ## Variants
 
 - **Dynamic array**: grows when full. See dynamic-array.

@@ -114,6 +114,272 @@ assert repeated == [1, 2, 3]
 assert most_water([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+/* Finds two positions in sorted values that add up to target; returns whether they exist. */
+bool pair_with_sum(const int *values, size_t count, int target, size_t *low, size_t *high) {
+    if (count < 2) return false;
+    *low = 0;
+    *high = count - 1;
+    while (*low < *high) {
+        int sum = values[*low] + values[*high];
+        if (sum == target) return true;
+        if (sum < target) ++*low;
+        else --*high;
+    }
+    return false;
+}
+
+/* Keeps one of each value in a sorted array; returns the new length. */
+size_t remove_duplicates(int *values, size_t count) {
+    size_t kept = 0;
+    for (size_t index = 0; index < count; index++)
+        if (kept == 0 || values[index] != values[kept - 1]) values[kept++] = values[index];
+    return kept;
+}
+
+int main(void) {
+    int values[] = {1, 3, 4, 6, 9}, repeated[] = {1, 1, 2, 3, 3};
+    size_t low, high;
+    assert(pair_with_sum(values, 5, 10, &low, &high) && low == 0 && high == 4);
+    assert(!pair_with_sum(values, 5, 6, &low, &high));
+    assert(remove_duplicates(repeated, 5) == 3 && repeated[1] == 2 && repeated[2] == 3);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <vector>
+
+/// Returns all different triples that add up to target.
+std::vector<std::array<int, 3>> triples_with_sum(std::vector<int> values, int target) {
+    std::sort(values.begin(), values.end());
+    std::vector<std::array<int, 3>> found;
+    for (std::size_t first = 0; first + 2 < values.size(); ++first) {
+        if (first > 0 && values[first] == values[first - 1]) continue;  // skip equal starts
+        std::size_t low = first + 1, high = values.size() - 1;
+        while (low < high) {
+            int sum = values[first] + values[low] + values[high];
+            if (sum == target) {
+                found.push_back({values[first], values[low], values[high]});
+                do ++low; while (low < high && values[low] == values[low - 1]);
+            } else if (sum < target) ++low;
+            else --high;
+        }
+    }
+    return found;
+}
+
+int main() {
+    auto found = triples_with_sum({-1, 0, 1, 2, -1, -4}, 0);
+    assert((found == std::vector<std::array<int, 3>>{{-1, -1, 2}, {-1, 0, 1}}));
+    assert(triples_with_sum({0, 0, 0, 0}, 0).size() == 1);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(PairWithSum([1, 3, 4, 6, 9], 10) == (0, 4) && PairWithSum([1, 3, 4, 6, 9], 6) == null);
+Check(MostWater([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the positions of two sorted values that add up to target, or null.
+    public static (int Low, int High)? PairWithSum(int[] values, int target)
+    {
+        int low = 0, high = values.Length - 1;
+        while (low < high)
+        {
+            var sum = values[low] + values[high];
+            if (sum == target) return (low, high);
+            if (sum < target) low++;
+            else high--;
+        }
+        return null;
+    }
+
+    // Returns the most water that two of the walls can hold between them.
+    public static int MostWater(int[] heights)
+    {
+        int low = 0, high = heights.Length - 1, most = 0;
+        while (low < high)
+        {
+            most = Math.Max(most, (high - low) * Math.Min(heights[low], heights[high]));
+            if (heights[low] < heights[high]) low++; // only moving the lower wall can help
+            else high--;
+        }
+        return most;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// pairWithSum returns the positions of two sorted values that add up to target.
+func pairWithSum(values []int, target int) (low, high int, found bool) {
+	low, high = 0, len(values)-1
+	for low < high {
+		switch sum := values[low] + values[high]; {
+		case sum == target:
+			return low, high, true
+		case sum < target:
+			low++
+		default:
+			high--
+		}
+	}
+	return 0, 0, false
+}
+
+// removeDuplicates keeps one of each value in a sorted slice, like slices.Compact.
+func removeDuplicates(values []int) []int {
+	kept := 0
+	for _, value := range values {
+		if kept == 0 || value != values[kept-1] {
+			values[kept] = value
+			kept++
+		}
+	}
+	return values[:kept]
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	low, high, found := pairWithSum([]int{1, 3, 4, 6, 9}, 10)
+	check(found && low == 0 && high == 4)
+	check(slices.Equal(removeDuplicates([]int{1, 1, 2, 3, 3}), []int{1, 2, 3}))
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the most water that two of the walls can hold between them. */
+    static int mostWater(int[] heights) {
+        int low = 0;
+        int high = heights.length - 1;
+        int most = 0;
+        while (low < high) {
+            most = Math.max(most, (high - low) * Math.min(heights[low], heights[high]));
+            if (heights[low] < heights[high]) low++; // only moving the lower wall can help
+            else high--;
+        }
+        return most;
+    }
+
+    /** Returns whether text reads the same in both directions. */
+    static boolean isPalindrome(String text) {
+        for (int low = 0, high = text.length() - 1; low < high; low++, high--) {
+            if (text.charAt(low) != text.charAt(high)) return false;
+        }
+        return true;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(mostWater(new int[] {1, 8, 6, 2, 5, 4, 8, 3, 7}) == 49);
+        check(isPalindrome("level") && isPalindrome("") && !isPalindrome("ab"));
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the positions of two sorted values that add up to target, or null. */
+function pairWithSum(values, target) {
+  let low = 0;
+  let high = values.length - 1;
+  while (low < high) {
+    const sum = values[low] + values[high];
+    if (sum === target) return [low, high];
+    if (sum < target) low += 1;
+    else high -= 1;
+  }
+  return null;
+}
+
+/** Keeps one of each value in a sorted array, in place. */
+function removeDuplicates(values) {
+  let kept = 0;
+  for (const value of values) {
+    if (kept === 0 || value !== values[kept - 1]) values[kept++] = value;
+  }
+  values.length = kept;
+}
+
+assert.deepEqual(pairWithSum([1, 3, 4, 6, 9], 10), [0, 4]);
+assert.equal(pairWithSum([1, 3, 4, 6, 9], 6), null);
+const repeated = [1, 1, 2, 3, 3];
+removeDuplicates(repeated);
+assert.deepEqual(repeated, [1, 2, 3]);
+```
+
+### Rust
+
+```rust
+/// Returns the positions of two sorted values that add up to target.
+fn pair_with_sum(values: &[i32], target: i32) -> Option<(usize, usize)> {
+    let (mut low, mut high) = (0, values.len().checked_sub(1)?);
+    while low < high {
+        match (values[low] + values[high]).cmp(&target) {
+            std::cmp::Ordering::Equal => return Some((low, high)),
+            std::cmp::Ordering::Less => low += 1,
+            std::cmp::Ordering::Greater => high -= 1,
+        }
+    }
+    None
+}
+
+fn main() {
+    assert_eq!(pair_with_sum(&[1, 3, 4, 6, 9], 10), Some((0, 4)));
+    assert_eq!(pair_with_sum(&[1, 3, 4, 6, 9], 6), None);
+    assert_eq!(pair_with_sum(&[], 6), None);
+    let mut repeated = vec![1, 1, 2, 3, 3];
+    repeated.dedup(); // the library version of removing duplicates from sorted values
+    assert_eq!(repeated, [1, 2, 3]);
+}
+```
+
 ## Variants
 
 - **Slow and fast**: one index moves twice as fast, to find a cycle or the middle of a linked list.

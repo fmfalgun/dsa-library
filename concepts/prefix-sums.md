@@ -114,6 +114,223 @@ grid = build_grid_prefix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
 assert rectangle_sum(grid, (1, 1), (2, 2)) == 5 + 6 + 8 + 9
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+/* Fills prefix (count + 1 items) so that prefix[i] is the sum of the first i values. */
+void build_prefix(const int *values, size_t count, long *prefix) {
+    prefix[0] = 0;
+    for (size_t index = 0; index < count; index++) prefix[index + 1] = prefix[index] + values[index];
+}
+
+/* Returns the sum of values[left..right). */
+long range_sum(const long *prefix, size_t left, size_t right) { return prefix[right] - prefix[left]; }
+
+int main(void) {
+    int values[] = {3, 1, 4, 1, 5};
+    long prefix[6];
+    build_prefix(values, 5, prefix);
+    assert(range_sum(prefix, 1, 4) == 6 && range_sum(prefix, 0, 5) == 14 && range_sum(prefix, 2, 2) == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <vector>
+
+/// Sums of any rectangle of a grid in O(1) after O(rows * columns) preparation.
+class GridSums {
+public:
+    explicit GridSums(const std::vector<std::vector<int>>& grid)
+        : prefix_(grid.size() + 1, std::vector<long long>(grid[0].size() + 1)) {
+        for (std::size_t row = 0; row < grid.size(); ++row)
+            for (std::size_t column = 0; column < grid[row].size(); ++column)
+                prefix_[row + 1][column + 1] =
+                    grid[row][column] + prefix_[row][column + 1] + prefix_[row + 1][column] - prefix_[row][column];
+    }
+
+    /// Returns the sum of the rows [top, bottom) and columns [left, right).
+    long long sum(int top, int left, int bottom, int right) const {
+        return prefix_[bottom][right] - prefix_[top][right] - prefix_[bottom][left] + prefix_[top][left];
+    }
+
+private:
+    std::vector<std::vector<long long>> prefix_;
+};
+
+int main() {
+    GridSums sums({{1, 2, 3}, {4, 5, 6}, {7, 8, 9}});
+    assert(sums.sum(1, 1, 3, 3) == 28 && sums.sum(0, 0, 3, 3) == 45 && sums.sum(0, 2, 1, 3) == 3);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(CountRangesWithSum([1, 1, 1], 2) == 2);
+Check(CountRangesWithSum([3, 4, -7, 1, 3, 3, 1, -4], 7) == 4);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns how many non-empty ranges add up to target; the values may be negative.
+    public static int CountRangesWithSum(int[] values, int target)
+    {
+        var seen = new Dictionary<int, int> { [0] = 1 }; // how often each prefix sum occurred
+        int sum = 0, found = 0;
+        foreach (var value in values)
+        {
+            sum += value;
+            found += seen.GetValueOrDefault(sum - target);
+            seen[sum] = seen.GetValueOrDefault(sum) + 1;
+        }
+        return found;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// buildPrefix returns sums in which prefix[i] is the sum of the first i values.
+func buildPrefix(values []int) []int {
+	prefix := make([]int, len(values)+1)
+	for index, value := range values {
+		prefix[index+1] = prefix[index] + value
+	}
+	return prefix
+}
+
+// countRangesWithSum returns how many non-empty ranges add up to target.
+func countRangesWithSum(values []int, target int) int {
+	seen, found := map[int]int{}, 0
+	for _, sum := range buildPrefix(values) {
+		found += seen[sum-target] // a missing key counts as 0
+		seen[sum]++
+	}
+	return found
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	prefix := buildPrefix([]int{3, 1, 4, 1, 5})
+	check(prefix[4]-prefix[1] == 6)
+	check(countRangesWithSum([]int{3, 4, -7, 1, 3, 3, 1, -4}, 7) == 4)
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    /** Adds amount to each [first, last) range and returns the final values, in O(size + ranges). */
+    static int[] applyRangeAdditions(int size, int[][] additions) {
+        int[] values = new int[size + 1]; // first holds the differences between neighbours
+        for (int[] addition : additions) {
+            values[addition[0]] += addition[2];
+            values[addition[1]] -= addition[2];
+        }
+        Arrays.parallelPrefix(values, Integer::sum); // running sums turn differences into values
+        return Arrays.copyOf(values, size);
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        int[] values = applyRangeAdditions(5, new int[][] {{1, 4, 2}, {2, 5, 3}});
+        check(Arrays.equals(values, new int[] {0, 2, 5, 5, 3}));
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns sums in which entry i is the sum of the first i values. */
+function buildPrefix(values) {
+  const prefix = [0];
+  for (const value of values) prefix.push(prefix.at(-1) + value);
+  return prefix;
+}
+
+/** Returns how many non-empty ranges add up to target. */
+function countRangesWithSum(values, target) {
+  const seen = new Map();
+  let found = 0;
+  for (const sum of buildPrefix(values)) {
+    found += seen.get(sum - target) ?? 0;
+    seen.set(sum, (seen.get(sum) ?? 0) + 1);
+  }
+  return found;
+}
+
+const prefix = buildPrefix([3, 1, 4, 1, 5]);
+assert.equal(prefix[4] - prefix[1], 6);
+assert.equal(countRangesWithSum([3, 4, -7, 1, 3, 3, 1, -4], 7), 4);
+```
+
+### Rust
+
+```rust
+use std::collections::HashMap;
+
+/// Returns sums in which prefix[i] is the sum of the first i values.
+fn build_prefix(values: &[i32]) -> Vec<i32> {
+    let mut prefix = vec![0];
+    for value in values {
+        prefix.push(prefix[prefix.len() - 1] + value);
+    }
+    prefix
+}
+
+/// Returns how many non-empty ranges add up to target.
+fn count_ranges_with_sum(values: &[i32], target: i32) -> u32 {
+    let mut seen: HashMap<i32, u32> = HashMap::new();
+    let mut found = 0;
+    for sum in build_prefix(values) {
+        found += seen.get(&(sum - target)).copied().unwrap_or(0);
+        *seen.entry(sum).or_default() += 1;
+    }
+    found
+}
+
+fn main() {
+    let prefix = build_prefix(&[3, 1, 4, 1, 5]);
+    assert_eq!(prefix[4] - prefix[1], 6);
+    assert_eq!(count_ranges_with_sum(&[3, 4, -7, 1, 3, 3, 1, -4], 7), 4);
+}
+```
+
 ## Variants
 
 - **Prefix XOR**: works the same way, because XOR undoes itself.

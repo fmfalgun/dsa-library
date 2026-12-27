@@ -91,6 +91,205 @@ assert largest_rectangle([]) == 0 and largest_rectangle([4]) == 4
 
 In the histogram, a bar is closed by the first lower bar to its right. The bar below it on the stack is the first lower bar to its left. Together they give the full width.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+enum { MAX_COUNT = 100 };
+
+/* Fills answer with the next larger value to the right of each item, or -1. */
+void next_greater(const int *values, int count, int *answer) {
+    int waiting[MAX_COUNT], size = 0; /* positions without an answer; their values never rise */
+    for (int index = 0; index < count; index++) {
+        while (size > 0 && values[waiting[size - 1]] < values[index]) answer[waiting[--size]] = values[index];
+        waiting[size++] = index;
+    }
+    while (size > 0) answer[waiting[--size]] = -1;
+}
+
+int main(void) {
+    int values[] = {2, 1, 2, 4, 3}, expected[] = {4, 2, 4, -1, -1}, answer[5];
+    next_greater(values, 5, answer);
+    for (int index = 0; index < 5; index++) assert(answer[index] == expected[index]);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+/// Returns the area of the largest rectangle under a histogram.
+long long largest_rectangle(std::vector<int> heights) {
+    heights.push_back(0);  // forces every bar off the stack at the end
+    std::vector<std::size_t> rising;  // positions of bars with increasing heights
+    long long largest = 0;
+    for (std::size_t index = 0; index < heights.size(); ++index) {
+        while (!rising.empty() && heights[rising.back()] >= heights[index]) {
+            const long long height = heights[rising.back()];
+            rising.pop_back();
+            const std::size_t left = rising.empty() ? 0 : rising.back() + 1;
+            largest = std::max(largest, height * static_cast<long long>(index - left));
+        }
+        rising.push_back(index);
+    }
+    return largest;
+}
+
+int main() {
+    assert(largest_rectangle({2, 1, 5, 6, 2, 3}) == 10);
+    assert(largest_rectangle({2, 2, 2}) == 6 && largest_rectangle({}) == 0);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(NextGreater([2, 1, 2, 4, 3]).SequenceEqual([4, 2, 4, null, null]));
+Check(NextGreater([]).Length == 0);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the next larger value to the right of each item, or null.
+    public static int?[] NextGreater(int[] values)
+    {
+        var answer = new int?[values.Length];
+        var waiting = new Stack<int>(); // positions without an answer; their values never rise
+        for (var index = 0; index < values.Length; index++)
+        {
+            while (waiting.TryPeek(out var top) && values[top] < values[index]) answer[waiting.Pop()] = values[index];
+            waiting.Push(index);
+        }
+        return answer;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// daysUntilWarmer returns the wait for a warmer day after each day, or 0.
+func daysUntilWarmer(temperatures []int) []int {
+	wait := make([]int, len(temperatures))
+	var waiting []int // days without an answer; their temperatures never rise
+	for day, temperature := range temperatures {
+		for len(waiting) > 0 && temperatures[waiting[len(waiting)-1]] < temperature {
+			colder := waiting[len(waiting)-1]
+			waiting = waiting[:len(waiting)-1]
+			wait[colder] = day - colder
+		}
+		waiting = append(waiting, day)
+	}
+	return wait
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	wait := daysUntilWarmer([]int{73, 74, 75, 71, 69, 72, 76, 73})
+	check(slices.Equal(wait, []int{1, 1, 4, 2, 1, 1, 0, 0}))
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    /** Returns the area of the largest rectangle under a histogram. */
+    static int largestRectangle(int[] heights) {
+        Deque<Integer> rising = new ArrayDeque<>(); // positions of bars with increasing heights
+        int largest = 0;
+        for (int index = 0; index <= heights.length; index++) {
+            int height = index == heights.length ? 0 : heights[index]; // the final 0 empties the stack
+            while (!rising.isEmpty() && heights[rising.peek()] >= height) {
+                int top = heights[rising.pop()];
+                int left = rising.isEmpty() ? 0 : rising.peek() + 1;
+                largest = Math.max(largest, top * (index - left));
+            }
+            rising.push(index);
+        }
+        return largest;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(largestRectangle(new int[] {2, 1, 5, 6, 2, 3}) == 10);
+        check(largestRectangle(new int[] {2, 2, 2}) == 6 && largestRectangle(new int[0]) == 0);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the next larger value to the right of each item, or null. */
+function nextGreater(values) {
+  const answer = new Array(values.length).fill(null);
+  const waiting = []; // positions without an answer; their values never rise
+  for (const [index, value] of values.entries()) {
+    while (waiting.length > 0 && values[waiting.at(-1)] < value) answer[waiting.pop()] = value;
+    waiting.push(index);
+  }
+  return answer;
+}
+
+assert.deepEqual(nextGreater([2, 1, 2, 4, 3]), [4, 2, 4, null, null]);
+assert.deepEqual(nextGreater([]), []);
+```
+
+### Rust
+
+```rust
+/// Returns the next larger value to the right of each item.
+fn next_greater(values: &[i32]) -> Vec<Option<i32>> {
+    let mut answer = vec![None; values.len()];
+    let mut waiting: Vec<usize> = Vec::new(); // positions without an answer; their values never rise
+    for (index, &value) in values.iter().enumerate() {
+        while let Some(top) = waiting.pop_if(|top| values[*top] < value) {
+            answer[top] = Some(value);
+        }
+        waiting.push(index);
+    }
+    answer
+}
+
+fn main() {
+    assert_eq!(next_greater(&[2, 1, 2, 4, 3]), [Some(4), Some(2), Some(4), None, None]);
+    assert_eq!(next_greater(&[]), []);
+}
+```
+
 ## Variants
 
 - **Circular array**: scan twice, using `index % n`.

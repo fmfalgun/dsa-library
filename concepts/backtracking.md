@@ -137,6 +137,236 @@ assert len(queens(6)) == 4 and len(queens(8)) == 92
 
 Python's `itertools` has `combinations` and `permutations` when no pruning is needed.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+/* Counts the ways to place queens from row on; the bit masks mark attacked columns. */
+static int place(int size, int row, unsigned columns, unsigned falling, unsigned rising) {
+    if (row == size) return 1;
+    int solutions = 0;
+    for (int column = 0; column < size; column++) {
+        unsigned bit = 1u << column;
+        if ((columns | falling | rising) & bit) continue;
+        /* The masks are passed by value, so nothing has to be undone. */
+        solutions += place(size, row + 1, columns | bit, (falling | bit) << 1, (rising | bit) >> 1);
+    }
+    return solutions;
+}
+
+/* Returns in how many ways size queens fit on the board without attacking each other. */
+int count_queens(int size) { return place(size, 0, 0, 0, 0); }
+
+int main(void) {
+    assert(count_queens(4) == 2 && count_queens(8) == 92 && count_queens(3) == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <vector>
+
+/// Adds every subset of items[start..] joined to chosen.
+void extend(const std::vector<int>& items, std::size_t start, std::vector<int>& chosen,
+            std::vector<std::vector<int>>& found) {
+    found.push_back(chosen);
+    for (std::size_t index = start; index < items.size(); ++index) {
+        chosen.push_back(items[index]);           // choose
+        extend(items, index + 1, chosen, found);  // explore
+        chosen.pop_back();                        // undo
+    }
+}
+
+/// Returns all subsets of items.
+std::vector<std::vector<int>> subsets(const std::vector<int>& items) {
+    std::vector<std::vector<int>> found;
+    std::vector<int> chosen;
+    extend(items, 0, chosen, found);
+    return found;
+}
+
+int main() {
+    auto found = subsets({1, 2, 3});
+    assert(found.size() == 8);
+    assert((found[2] == std::vector{1, 2}) && (found[3] == std::vector{1, 2, 3}));
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+var found = Permutations([1, 2, 3]).Select(order => string.Join("", order));
+Check(found.SequenceEqual(["123", "132", "213", "231", "312", "321"]));
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Yields every order of items.
+    public static IEnumerable<int[]> Permutations(int[] items)
+    {
+        var used = new bool[items.Length];
+        var chosen = new Stack<int>();
+
+        // Yields all ways to complete the chosen items.
+        IEnumerable<int[]> Extend()
+        {
+            if (chosen.Count == items.Length) yield return chosen.Reverse().ToArray();
+            for (var index = 0; index < items.Length; index++)
+            {
+                if (used[index]) continue;
+                used[index] = true; // choose
+                chosen.Push(items[index]);
+                foreach (var complete in Extend()) yield return complete; // explore
+                chosen.Pop(); // undo
+                used[index] = false;
+            }
+        }
+
+        return Extend();
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// subsets returns all subsets of items.
+func subsets(items []int) [][]int {
+	var found [][]int
+	var chosen []int
+	var extend func(start int)
+	extend = func(start int) {
+		found = append(found, slices.Clone(chosen)) // without Clone, later changes would show
+		for index := start; index < len(items); index++ {
+			chosen = append(chosen, items[index]) // choose
+			extend(index + 1)                     // explore
+			chosen = chosen[:len(chosen)-1]       // undo
+		}
+	}
+	extend(0)
+	return found
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	found := subsets([]int{1, 2, 3})
+	check(len(found) == 8 && slices.Equal(found[2], []int{1, 2}) && slices.Equal(found[7], []int{3}))
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    /** Adds to found every order that starts with chosen. */
+    private static void extend(List<Integer> items, List<Integer> chosen, List<List<Integer>> found) {
+        if (chosen.size() == items.size()) {
+            found.add(List.copyOf(chosen));
+            return;
+        }
+        for (Integer item : items) {
+            if (chosen.contains(item)) continue;
+            chosen.add(item);              // choose
+            extend(items, chosen, found);  // explore
+            chosen.removeLast();           // undo
+        }
+    }
+
+    /** Returns every order of the distinct items. */
+    static List<List<Integer>> permutations(List<Integer> items) {
+        List<List<Integer>> found = new ArrayList<>();
+        extend(items, new ArrayList<>(), found);
+        return found;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        List<List<Integer>> found = permutations(List.of(1, 2, 3));
+        check(found.size() == 6 && found.get(1).equals(List.of(1, 3, 2)));
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Yields every way to place queens, as the column used in each row. */
+function* queens(size, columns = []) {
+  const row = columns.length;
+  if (row === size) yield [...columns];
+  else {
+    for (let column = 0; column < size; column += 1) {
+      const attacked = columns.some((other, above) => other === column || Math.abs(other - column) === row - above);
+      if (attacked) continue; // prune
+      columns.push(column); // choose
+      yield* queens(size, columns); // explore
+      columns.pop(); // undo
+    }
+  }
+}
+
+assert.deepEqual([...queens(4)], [[1, 3, 0, 2], [2, 0, 3, 1]]);
+assert.equal([...queens(6)].length, 4);
+```
+
+### Rust
+
+```rust
+/// Adds every subset of items joined to chosen.
+fn extend(items: &[i32], chosen: &mut Vec<i32>, found: &mut Vec<Vec<i32>>) {
+    found.push(chosen.clone());
+    for (index, &item) in items.iter().enumerate() {
+        chosen.push(item); // choose
+        extend(&items[index + 1..], chosen, found); // explore
+        chosen.pop(); // undo
+    }
+}
+
+/// Returns all subsets of items.
+fn subsets(items: &[i32]) -> Vec<Vec<i32>> {
+    let mut found = Vec::new();
+    extend(items, &mut Vec::new(), &mut found);
+    found
+}
+
+fn main() {
+    let found = subsets(&[1, 2, 3]);
+    assert_eq!(found.len(), 8);
+    assert_eq!(found[2], [1, 2]);
+}
+```
+
 ## Variants
 
 - **Find one**: return true as soon as a solution is found, to stop the whole search.

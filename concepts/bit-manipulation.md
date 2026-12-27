@@ -118,6 +118,233 @@ assert list(submasks(0b101)) == [0b101, 0b100, 0b001, 0b000]
 assert (12 & 10, 12 | 10, 12 ^ 10, ~12) == (8, 14, 6, -13)
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+/* Counts the set bits; each round removes the lowest one. */
+int count_set_bits(unsigned number) {
+    int count = 0;
+    for (; number != 0; number &= number - 1) count++;
+    return count;
+}
+
+/* Returns whether exactly one bit is set. */
+bool is_power_of_two(unsigned number) { return number != 0 && (number & (number - 1)) == 0; }
+
+/* Returns the only item without a partner: pairs cancel out under XOR. */
+int find_single(const int *numbers, size_t count) {
+    int left = 0;
+    for (size_t index = 0; index < count; index++) left ^= numbers[index];
+    return left;
+}
+
+int main(void) {
+    int numbers[] = {4, 1, 2, 1, 2};
+    assert(count_set_bits(13) == 3 && is_power_of_two(64) && !is_power_of_two(0) && !is_power_of_two(6));
+    assert(find_single(numbers, 5) == 4);
+    unsigned flags = 0;
+    flags |= 1u << 3;  /* set bit 3 */
+    flags ^= 1u << 0;  /* toggle bit 0 */
+    flags &= ~(1u << 3); /* clear bit 3 */
+    assert(flags == 1);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <bit>
+#include <cassert>
+#include <utility>
+#include <vector>
+
+/// Returns the two items without a partner.
+std::pair<int, int> find_two_singles(const std::vector<int>& numbers) {
+    unsigned both = 0, first = 0;
+    for (int number : numbers) both ^= static_cast<unsigned>(number);
+    const unsigned differing = both & -both;  // the lowest bit in which the two differ
+    for (int number : numbers)
+        if (static_cast<unsigned>(number) & differing) first ^= static_cast<unsigned>(number);
+    return {static_cast<int>(first), static_cast<int>(both ^ first)};
+}
+
+/// Returns all submasks of mask, from mask down to 0.
+std::vector<unsigned> submasks(unsigned mask) {
+    std::vector<unsigned> found{mask};
+    while (found.back() != 0) found.push_back((found.back() - 1) & mask);
+    return found;
+}
+
+int main() {
+    auto [first, second] = find_two_singles({1, 2, 1, 3, 2, 5});
+    assert(std::min(first, second) == 3 && std::max(first, second) == 5);
+    assert((submasks(0b101) == std::vector<unsigned>{0b101, 0b100, 0b001, 0}));
+    assert(std::popcount(13u) == 3);  // the library version of counting bits
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(CountSetBits(13) == 3 && IsPowerOfTwo(64) && !IsPowerOfTwo(0) && !IsPowerOfTwo(6));
+Check(FindSingle([4, 1, 2, 1, 2]) == 4);
+Check((13 & -13) == 1 && (-8 >> 1) == -4 && (-8 >>> 28) == 15); // >>> fills with zeros
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Counts the set bits; each round removes the lowest one.
+    public static int CountSetBits(uint number)
+    {
+        var count = 0;
+        for (; number != 0; number &= number - 1) count++;
+        return count;
+    }
+
+    // Returns whether exactly one bit is set.
+    public static bool IsPowerOfTwo(int number) => number > 0 && (number & (number - 1)) == 0;
+
+    // Returns the only item without a partner: pairs cancel out under XOR.
+    public static int FindSingle(int[] numbers) => numbers.Aggregate(0, (left, number) => left ^ number);
+}
+```
+
+### Go
+
+```go
+package main
+
+import "math/bits"
+
+// countSetBits removes the lowest set bit in each round.
+func countSetBits(number uint) int {
+	count := 0
+	for ; number != 0; number &= number - 1 {
+		count++
+	}
+	return count
+}
+
+// findSingle returns the only item without a partner: pairs cancel out under XOR.
+func findSingle(numbers []int) int {
+	left := 0
+	for _, number := range numbers {
+		left ^= number
+	}
+	return left
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(countSetBits(13) == 3 && bits.OnesCount(13) == 3)
+	check(findSingle([]int{4, 1, 2, 1, 2}) == 4)
+	flags := 0b1111
+	flags &^= 0b0100 // "and not" clears bits; Go has its own operator for it
+	check(flags == 0b1011)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Counts the set bits; each round removes the lowest one. */
+    static int countSetBits(int number) {
+        int count = 0;
+        for (; number != 0; number &= number - 1) count++;
+        return count;
+    }
+
+    /** Returns the only item without a partner: pairs cancel out under XOR. */
+    static int findSingle(int[] numbers) {
+        int left = 0;
+        for (int number : numbers) left ^= number;
+        return left;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(countSetBits(13) == 3 && countSetBits(-1) == 32 && Integer.bitCount(13) == 3);
+        check(findSingle(new int[] {4, 1, 2, 1, 2}) == 4);
+        check(-8 >> 1 == -4 && -8 >>> 28 == 15); // >>> fills with zeros
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Counts the set bits of a 32-bit number; each round removes the lowest one. */
+function countSetBits(number) {
+  let count = 0;
+  for (let left = number; left !== 0; left &= left - 1) count += 1;
+  return count;
+}
+
+/** Returns the only item without a partner: pairs cancel out under XOR. */
+const findSingle = (numbers) => numbers.reduce((left, number) => left ^ number, 0);
+
+assert.equal(countSetBits(13), 3);
+assert.equal(countSetBits(-1), 32);
+assert.equal(findSingle([4, 1, 2, 1, 2]), 4);
+assert.equal(1 << 31, -2147483648); // bit operators work on signed 32-bit numbers
+assert.equal((1 << 31) >>> 0, 2147483648); // >>> 0 gives the unsigned value
+assert.equal(1n << 40n, 1099511627776n); // BigInt has no such limit
+```
+
+### Rust
+
+```rust
+/// Counts the set bits; each round removes the lowest one.
+fn count_set_bits(mut number: u32) -> u32 {
+    let mut count = 0;
+    while number != 0 {
+        number &= number - 1;
+        count += 1;
+    }
+    count
+}
+
+/// Returns the only item without a partner: pairs cancel out under XOR.
+fn find_single(numbers: &[i32]) -> i32 {
+    numbers.iter().fold(0, |left, number| left ^ number)
+}
+
+fn main() {
+    assert_eq!(count_set_bits(13), 13u32.count_ones());
+    assert_eq!(find_single(&[4, 1, 2, 1, 2]), 4);
+    assert!(64u32.is_power_of_two() && !6u32.is_power_of_two());
+    assert_eq!(!0b1010u8, 0b1111_0101); // "not" is written ! and not ~
+}
+```
+
 ## Variants
 
 - **Bitmask DP**: the state is a set of used items, as in the travelling salesman problem, O(n^2 * 2^n).

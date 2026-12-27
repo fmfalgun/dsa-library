@@ -94,6 +94,232 @@ assert hanoi(2, "A", "C", "B") == [("A", "B"), ("A", "C"), ("B", "C")]
 assert len(hanoi(10, "A", "C", "B")) == 2**10 - 1
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+/* Returns number! for 0 <= number <= 20. */
+long long factorial(int number) {
+    if (number <= 1) return 1; /* base case */
+    return number * factorial(number - 1);
+}
+
+/* Moves disks from source to target and returns the number of moves. */
+long hanoi(int disks, int *source, int *target, int *spare) {
+    if (disks == 0) return 0;
+    long moves = hanoi(disks - 1, source, spare, target);
+    --*source;
+    ++*target;
+    return moves + 1 + hanoi(disks - 1, spare, target, source);
+}
+
+int main(void) {
+    assert(factorial(5) == 120 && factorial(0) == 1);
+    int left = 4, right = 0, middle = 0; /* the number of disks on each peg */
+    assert(hanoi(4, &left, &right, &middle) == 15);
+    assert(left == 0 && right == 4 && middle == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+/// Returns the Fibonacci number, remembering earlier answers.
+long long fibonacci(int position, std::unordered_map<int, long long>& known) {
+    if (position < 2) return position;
+    if (auto found = known.find(position); found != known.end()) return found->second;
+    long long answer = fibonacci(position - 1, known) + fibonacci(position - 2, known);
+    return known[position] = answer;
+}
+
+/// Writes the moves "disk 1: A->C" that solve the towers of Hanoi.
+void hanoi(int disks, char source, char target, char spare, std::vector<std::string>& moves) {
+    if (disks == 0) return;
+    hanoi(disks - 1, source, spare, target, moves);
+    moves.push_back("disk " + std::to_string(disks) + ": " + source + "->" + target);
+    hanoi(disks - 1, spare, target, source, moves);
+}
+
+int main() {
+    std::unordered_map<int, long long> known;
+    assert(fibonacci(50, known) == 12586269025);
+    std::vector<std::string> moves;
+    hanoi(2, 'A', 'C', 'B', moves);
+    assert((moves == std::vector<std::string>{"disk 1: A->B", "disk 2: A->C", "disk 1: B->C"}));
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(Factorial(5) == 120 && Factorial(30).ToString() == "265252859812191058636308480000000");
+Check(Hanoi(2, 'A', 'C', 'B').SequenceEqual([('A', 'B'), ('A', 'C'), ('B', 'C')]));
+Check(Hanoi(10, 'A', 'C', 'B').Count() == 1023);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns number!, as a number without a size limit.
+    public static System.Numerics.BigInteger Factorial(int number) =>
+        number <= 1 ? 1 : number * Factorial(number - 1);
+
+    // Yields the moves that solve the towers of Hanoi.
+    public static IEnumerable<(char From, char To)> Hanoi(int disks, char source, char target, char spare)
+    {
+        if (disks == 0) yield break;
+        foreach (var move in Hanoi(disks - 1, source, spare, target)) yield return move;
+        yield return (source, target);
+        foreach (var move in Hanoi(disks - 1, spare, target, source)) yield return move;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// factorial returns number! for 0 <= number <= 20.
+func factorial(number int) int {
+	if number <= 1 { // base case
+		return 1
+	}
+	return number * factorial(number-1)
+}
+
+// hanoi returns the moves, such as "AC", that solve the towers of Hanoi.
+func hanoi(disks int, source, target, spare string) []string {
+	if disks == 0 {
+		return nil
+	}
+	moves := append(hanoi(disks-1, source, spare, target), source+target)
+	return append(moves, hanoi(disks-1, spare, target, source)...)
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(factorial(5) == 120 && factorial(0) == 1)
+	check(slices.Equal(hanoi(2, "A", "C", "B"), []string{"AB", "AC", "BC"}))
+	check(len(hanoi(10, "A", "C", "B")) == 1023)
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    /** Returns number! for 0 <= number <= 20. */
+    static long factorial(int number) {
+        return number <= 1 ? 1 : number * factorial(number - 1);
+    }
+
+    /** Adds the moves, such as "AC", that solve the towers of Hanoi. */
+    static void hanoi(int disks, String source, String target, String spare, List<String> moves) {
+        if (disks == 0) return;
+        hanoi(disks - 1, source, spare, target, moves);
+        moves.add(source + target);
+        hanoi(disks - 1, spare, target, source, moves);
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(factorial(5) == 120 && factorial(0) == 1);
+        List<String> moves = new ArrayList<>();
+        hanoi(2, "A", "C", "B", moves);
+        check(moves.equals(List.of("AB", "AC", "BC")));
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns number! as a BigInt. */
+function factorial(number) {
+  return number <= 1 ? 1n : BigInt(number) * factorial(number - 1);
+}
+
+/** Yields every value of a nested array, however deep: recursion fits nested data well. */
+function* flatten(nested) {
+  for (const item of nested) {
+    if (Array.isArray(item)) yield* flatten(item);
+    else yield item;
+  }
+}
+
+/** Returns the moves, such as 'AC', that solve the towers of Hanoi. */
+function hanoi(disks, source, target, spare) {
+  if (disks === 0) return [];
+  return [...hanoi(disks - 1, source, spare, target), source + target, ...hanoi(disks - 1, spare, target, source)];
+}
+
+assert.equal(factorial(25), 15511210043330985984000000n);
+assert.deepEqual([...flatten([1, [2, [3, []], 4]])], [1, 2, 3, 4]);
+assert.deepEqual(hanoi(2, 'A', 'C', 'B'), ['AB', 'AC', 'BC']);
+```
+
+### Rust
+
+```rust
+/// Returns number!, or None when it does not fit into 64 bits.
+fn factorial(number: u64) -> Option<u64> {
+    if number <= 1 {
+        return Some(1); // base case
+    }
+    factorial(number - 1)?.checked_mul(number)
+}
+
+/// Adds the moves (from, to) that solve the towers of Hanoi.
+fn hanoi(disks: u32, source: char, target: char, spare: char, moves: &mut Vec<(char, char)>) {
+    if disks == 0 {
+        return;
+    }
+    hanoi(disks - 1, source, spare, target, moves);
+    moves.push((source, target));
+    hanoi(disks - 1, spare, target, source, moves);
+}
+
+fn main() {
+    assert_eq!(factorial(5), Some(120));
+    assert_eq!(factorial(21), None);
+    let mut moves = Vec::new();
+    hanoi(2, 'A', 'C', 'B', &mut moves);
+    assert_eq!(moves, [('A', 'B'), ('A', 'C'), ('B', 'C')]);
+}
+```
+
 ## Variants
 
 - **Tail recursion**: the recursive call is the last action, so a compiler can reuse the frame. C and C++ compilers often do this when optimising. CPython never does.

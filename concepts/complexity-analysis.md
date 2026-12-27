@@ -126,6 +126,245 @@ assert count_dependent_pairs(100) == 100 * 99 // 2
 assert count_dependent_pairs(200) == 200 * 199 // 2  # doubling n: about 4 times
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+/* O(log n): the loop halves size each time. */
+int count_halvings(int size) {
+    int steps = 0;
+    for (; size > 1; size /= 2) steps++;
+    return steps;
+}
+
+/* O(n^2): 0 + 1 + ... + (n - 1) = n(n - 1) / 2 steps. */
+long count_pairs(int size) {
+    long steps = 0;
+    for (int first = 0; first < size; first++)
+        for (int second = 0; second < first; second++) steps++;
+    return steps;
+}
+
+/* O(n), not O(n log n): n/1 + n/2 + n/4 + ... stays below 2n. */
+long count_shrinking_work(int size) {
+    long steps = 0;
+    for (; size > 0; size /= 2)
+        for (int index = 0; index < size; index++) steps++;
+    return steps;
+}
+
+int main(void) {
+    assert(count_halvings(1024) == 10 && count_halvings(1000) == 9);
+    assert(count_pairs(100) == 4950);
+    assert(count_shrinking_work(1024) == 2047);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <cassert>
+
+/// O(n log n): log n rounds with n steps each.
+long long count_levels_of_work(int size) {
+    long long steps = 0;
+    for (int width = 1; width < size; width *= 2)
+        for (int index = 0; index < size; ++index) ++steps;
+    return steps;
+}
+
+/// O(sqrt n): the loop stops when divisor * divisor passes number.
+int count_divisor_checks(int number) {
+    int steps = 0;
+    for (int divisor = 1; divisor * divisor <= number; ++divisor) ++steps;
+    return steps;
+}
+
+/// O(2^n): every call makes two more.
+long long count_calls(int depth) {
+    return depth == 0 ? 1 : 1 + count_calls(depth - 1) + count_calls(depth - 1);
+}
+
+int main() {
+    assert(count_levels_of_work(1024) == 10 * 1024);
+    assert(count_divisor_checks(10'000) == 100);
+    assert(count_calls(10) == 2047);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(CountPairs(100) == 4950);
+Check(Math.Abs(GrowthWhenDoubling(CountPass, 1000) - 2) < 0.01);
+Check(Math.Abs(GrowthWhenDoubling(CountPairs, 1000) - 4) < 0.01);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns how the steps grow when the size doubles: about 1, 2 or 4 for O(1), O(n) or O(n^2).
+    public static double GrowthWhenDoubling(Func<int, long> countSteps, int size) =>
+        (double)countSteps(2 * size) / countSteps(size);
+
+    // O(n^2): 0 + 1 + ... + (n - 1) = n(n - 1) / 2 steps.
+    public static long CountPairs(int size)
+    {
+        long steps = 0;
+        for (var first = 0; first < size; first++)
+            for (var second = 0; second < first; second++) steps++;
+        return steps;
+    }
+
+    // O(n): one pass.
+    public static long CountPass(int size)
+    {
+        long steps = 0;
+        for (var index = 0; index < size; index++) steps++;
+        return steps;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// countHalvings is O(log n): the loop halves size each time.
+func countHalvings(size int) int {
+	steps := 0
+	for ; size > 1; size /= 2 {
+		steps++
+	}
+	return steps
+}
+
+// countPairs is O(n^2): it makes n(n-1)/2 steps.
+func countPairs(size int) int {
+	steps := 0
+	for first := range size {
+		for range first {
+			steps++
+		}
+	}
+	return steps
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(countHalvings(1024) == 10 && countHalvings(1_000_000) == 19)
+	check(countPairs(100) == 4950)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** O(log n): the loop halves size each time. */
+    static int countHalvings(int size) {
+        int steps = 0;
+        for (; size > 1; size /= 2) steps++;
+        return steps;
+    }
+
+    /** O(n^2): n(n - 1) / 2 steps. */
+    static long countPairs(int size) {
+        long steps = 0;
+        for (int first = 0; first < size; first++) {
+            for (int second = 0; second < first; second++) steps++;
+        }
+        return steps;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(countHalvings(1024) == 10 && countHalvings(1_000_000) == 19);
+        check(countPairs(100) == 4950);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** O(n^2) although only one loop is visible: includes is a loop too. */
+function hasDuplicateSlow(values) {
+  return values.some((value, index) => values.slice(0, index).includes(value));
+}
+
+/** O(n) time, paid for with O(n) space. */
+function hasDuplicateFast(values) {
+  return new Set(values).size < values.length;
+}
+
+/** O(log n): the loop halves size each time. */
+function countHalvings(size) {
+  let steps = 0;
+  for (; size > 1; size = Math.floor(size / 2)) steps += 1;
+  return steps;
+}
+
+for (const hasDuplicate of [hasDuplicateSlow, hasDuplicateFast]) {
+  assert.equal(hasDuplicate([3, 1, 4, 1]), true);
+  assert.equal(hasDuplicate([3, 1, 4]), false);
+}
+assert.equal(countHalvings(1024), 10);
+```
+
+### Rust
+
+```rust
+/// O(log n): the loop halves size each time.
+fn count_halvings(mut size: u32) -> u32 {
+    let mut steps = 0;
+    while size > 1 {
+        size /= 2;
+        steps += 1;
+    }
+    steps
+}
+
+/// O(n^2): n(n - 1) / 2 steps.
+fn count_pairs(size: u32) -> u32 {
+    let mut steps = 0;
+    for first in 0..size {
+        for _ in 0..first {
+            steps += 1;
+        }
+    }
+    steps
+}
+
+fn main() {
+    assert_eq!((count_halvings(1024), count_halvings(1_000_000)), (10, 19));
+    assert_eq!(count_pairs(100), 4950);
+}
+```
+
 ## Variants
 
 - **Space complexity**: memory as a function of n. Auxiliary space leaves out the input itself. Recursion depth counts, because each active call holds a stack frame.
