@@ -100,6 +100,273 @@ assert count_combinations([1, 2], 3) == 2 and count_sequences([1, 2], 3) == 3
 assert count_combinations([1, 2, 5], 5) == 4
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <limits.h>
+
+enum { MAX_AMOUNT = 1000 };
+
+/* Returns the fewest coins that add up to amount, or -1 if impossible. */
+int fewest_coins(const int *coins, int coin_count, int amount) {
+    int fewest[MAX_AMOUNT + 1] = {0};
+    for (int target = 1; target <= amount; target++) {
+        fewest[target] = INT_MAX;
+        for (int index = 0; index < coin_count; index++) {
+            if (coins[index] > target || fewest[target - coins[index]] == INT_MAX) continue;
+            int candidate = fewest[target - coins[index]] + 1;
+            if (candidate < fewest[target]) fewest[target] = candidate;
+        }
+    }
+    return fewest[amount] == INT_MAX ? -1 : fewest[amount];
+}
+
+/* Returns the number of ways to pay amount when the order of coins does not matter. */
+long long count_combinations(const int *coins, int coin_count, int amount) {
+    long long ways[MAX_AMOUNT + 1] = {1};
+    for (int index = 0; index < coin_count; index++) /* coins outside: each set counts once */
+        for (int target = coins[index]; target <= amount; target++) ways[target] += ways[target - coins[index]];
+    return ways[amount];
+}
+
+int main(void) {
+    int coins[] = {1, 3, 4}, twos[] = {2}, change[] = {1, 2, 5};
+    assert(fewest_coins(coins, 3, 6) == 2 && fewest_coins(twos, 1, 3) == -1);
+    assert(count_combinations(change, 3, 5) == 4);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <optional>
+#include <vector>
+
+/// Returns the fewest coins that add up to amount, or nothing if impossible.
+std::optional<int> fewest_coins(const std::vector<int>& coins, int amount) {
+    const int impossible = amount + 1;
+    std::vector<int> fewest(amount + 1, impossible);
+    fewest[0] = 0;
+    for (int target = 1; target <= amount; ++target)
+        for (int coin : coins)
+            if (coin <= target) fewest[target] = std::min(fewest[target], fewest[target - coin] + 1);
+    if (fewest[amount] == impossible) return std::nullopt;
+    return fewest[amount];
+}
+
+/// Returns the number of ways to pay amount when the order of coins does not matter.
+long long count_combinations(const std::vector<int>& coins, int amount) {
+    std::vector<long long> ways(amount + 1);
+    ways[0] = 1;
+    for (int coin : coins)  // coins outside: each set counts once
+        for (int target = coin; target <= amount; ++target) ways[target] += ways[target - coin];
+    return ways[amount];
+}
+
+int main() {
+    assert(fewest_coins({1, 3, 4}, 6) == 2 && !fewest_coins({2}, 3));
+    assert(count_combinations({1, 2, 5}, 5) == 4);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(FewestCoins([1, 3, 4], 6) == 2 && FewestCoins([2], 3) == null && FewestCoins([2], 0) == 0);
+Check(CountCombinations([1, 2, 5], 5) == 4);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the fewest coins that add up to amount, or null if impossible.
+    public static int? FewestCoins(int[] coins, int amount)
+    {
+        var fewest = new int[amount + 1];
+        for (var target = 1; target <= amount; target++)
+        {
+            fewest[target] = amount + 1; // stands for impossible
+            foreach (var coin in coins.Where(coin => coin <= target))
+                fewest[target] = Math.Min(fewest[target], fewest[target - coin] + 1);
+        }
+        return fewest[amount] > amount ? null : fewest[amount];
+    }
+
+    // Returns the number of ways to pay amount when the order of coins does not matter.
+    public static long CountCombinations(int[] coins, int amount)
+    {
+        var ways = new long[amount + 1];
+        ways[0] = 1;
+        foreach (var coin in coins) // coins outside: each set counts once
+            for (var target = coin; target <= amount; target++) ways[target] += ways[target - coin];
+        return ways[amount];
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// fewestCoins returns the fewest coins that add up to amount, or -1 if impossible.
+func fewestCoins(coins []int, amount int) int {
+	fewest := make([]int, amount+1)
+	for target := 1; target <= amount; target++ {
+		fewest[target] = amount + 1 // stands for impossible
+		for _, coin := range coins {
+			if coin <= target {
+				fewest[target] = min(fewest[target], fewest[target-coin]+1)
+			}
+		}
+	}
+	if fewest[amount] > amount {
+		return -1
+	}
+	return fewest[amount]
+}
+
+// countCombinations returns the number of ways to pay amount, ignoring the order of coins.
+func countCombinations(coins []int, amount int) int {
+	ways := make([]int, amount+1)
+	ways[0] = 1
+	for _, coin := range coins { // coins outside: each set counts once
+		for target := coin; target <= amount; target++ {
+			ways[target] += ways[target-coin]
+		}
+	}
+	return ways[amount]
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(fewestCoins([]int{1, 3, 4}, 6) == 2 && fewestCoins([]int{2}, 3) == -1)
+	check(countCombinations([]int{1, 2, 5}, 5) == 4)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the fewest coins that add up to amount, or -1 if impossible. */
+    static int fewestCoins(int[] coins, int amount) {
+        int[] fewest = new int[amount + 1];
+        for (int target = 1; target <= amount; target++) {
+            fewest[target] = amount + 1; // stands for impossible
+            for (int coin : coins) {
+                if (coin <= target) fewest[target] = Math.min(fewest[target], fewest[target - coin] + 1);
+            }
+        }
+        return fewest[amount] > amount ? -1 : fewest[amount];
+    }
+
+    /** Returns the number of ways to pay amount when the order of coins does not matter. */
+    static long countCombinations(int[] coins, int amount) {
+        long[] ways = new long[amount + 1];
+        ways[0] = 1;
+        for (int coin : coins) { // coins outside: each set counts once
+            for (int target = coin; target <= amount; target++) ways[target] += ways[target - coin];
+        }
+        return ways[amount];
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(fewestCoins(new int[] {1, 3, 4}, 6) == 2 && fewestCoins(new int[] {2}, 3) == -1);
+        check(countCombinations(new int[] {1, 2, 5}, 5) == 4);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the fewest coins that add up to amount, or Infinity if impossible. */
+function fewestCoins(coins, amount) {
+  const fewest = [0];
+  for (let target = 1; target <= amount; target += 1) {
+    const options = coins.filter((coin) => coin <= target).map((coin) => fewest[target - coin] + 1);
+    fewest[target] = Math.min(...options); // Math.min() without options is Infinity
+  }
+  return fewest[amount];
+}
+
+/** Returns the number of ways to pay amount when the order of coins does not matter. */
+function countCombinations(coins, amount) {
+  const ways = [1, ...new Array(amount).fill(0)];
+  for (const coin of coins) { // coins outside: each set counts once
+    for (let target = coin; target <= amount; target += 1) ways[target] += ways[target - coin];
+  }
+  return ways[amount];
+}
+
+assert.equal(fewestCoins([1, 3, 4], 6), 2);
+assert.equal(fewestCoins([2], 3), Infinity);
+assert.equal(countCombinations([1, 2, 5], 5), 4);
+```
+
+### Rust
+
+```rust
+/// Returns the fewest coins that add up to amount, or None if impossible.
+fn fewest_coins(coins: &[usize], amount: usize) -> Option<u32> {
+    let mut fewest = vec![None; amount + 1];
+    fewest[0] = Some(0);
+    for target in 1..=amount {
+        fewest[target] = coins
+            .iter()
+            .filter(|&&coin| coin <= target)
+            .filter_map(|&coin| fewest[target - coin])
+            .min()
+            .map(|count: u32| count + 1);
+    }
+    fewest[amount]
+}
+
+/// Returns the number of ways to pay amount when the order of coins does not matter.
+fn count_combinations(coins: &[usize], amount: usize) -> u64 {
+    let mut ways = vec![0; amount + 1];
+    ways[0] = 1;
+    for &coin in coins {
+        for target in coin..=amount {
+            ways[target] += ways[target - coin];
+        }
+    }
+    ways[amount]
+}
+
+fn main() {
+    assert_eq!(fewest_coins(&[1, 3, 4], 6), Some(2));
+    assert_eq!(fewest_coins(&[2], 3), None);
+    assert_eq!(count_combinations(&[1, 2, 5], 5), 4);
+}
+```
+
 ## Variants
 
 - **Each coin once**: this is 0/1 knapsack. Go through the amounts from high to low.

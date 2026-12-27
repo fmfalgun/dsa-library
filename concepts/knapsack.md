@@ -117,6 +117,221 @@ assert fractional_knapsack([(10, 60), (20, 100), (30, 120)], 50) == 240
 assert knapsack([(10, 60), (20, 100), (30, 120)], 50) == 220
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+enum { MAX_LIMIT = 1000 };
+
+typedef struct {
+    int weight, value;
+} Item;
+
+/* Returns the best total value within limit; each item is used at most once. */
+int knapsack(const Item *items, size_t count, int limit) {
+    int best[MAX_LIMIT + 1] = {0};
+    for (size_t index = 0; index < count; index++) {
+        for (int room = limit; room >= items[index].weight; room--) { /* downwards: no reuse */
+            int with_item = best[room - items[index].weight] + items[index].value;
+            if (with_item > best[room]) best[room] = with_item;
+        }
+    }
+    return best[limit];
+}
+
+int main(void) {
+    Item items[] = {{1, 1}, {3, 4}, {4, 5}, {5, 7}};
+    assert(knapsack(items, 4, 7) == 9);
+    assert(knapsack(items, 4, 0) == 0);
+    assert(knapsack(items, 1, 7) == 1); /* the single item is not reused */
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+struct Item {
+    int weight, value;
+};
+
+/// Returns the best total value within limit; each item is used at most once.
+int knapsack(const std::vector<Item>& items, int limit) {
+    std::vector<int> best(limit + 1);
+    for (auto [weight, value] : items)
+        for (int room = limit; room >= weight; --room)  // downwards: no reuse
+            best[room] = std::max(best[room], best[room - weight] + value);
+    return best[limit];
+}
+
+/// The same, but every item may be used any number of times.
+int unbounded_knapsack(const std::vector<Item>& items, int limit) {
+    std::vector<int> best(limit + 1);
+    for (auto [weight, value] : items)
+        for (int room = weight; room <= limit; ++room)  // upwards: reuse is allowed
+            best[room] = std::max(best[room], best[room - weight] + value);
+    return best[limit];
+}
+
+int main() {
+    assert(knapsack({{1, 1}, {3, 4}, {4, 5}, {5, 7}}, 7) == 9);
+    assert(knapsack({{1, 1}}, 7) == 1 && unbounded_knapsack({{1, 1}}, 7) == 7);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(Knapsack([(1, 1), (3, 4), (4, 5), (5, 7)], 7) == 9 && Knapsack([(1, 1)], 7) == 1);
+Check(Math.Abs(FractionalKnapsack([(10, 60), (20, 100), (30, 120)], 50) - 240) < 1e-9);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the best total value within limit; each item is used at most once.
+    public static int Knapsack((int Weight, int Value)[] items, int limit)
+    {
+        var best = new int[limit + 1];
+        foreach (var (weight, value) in items)
+            for (var room = limit; room >= weight; room--) // downwards: no reuse
+                best[room] = Math.Max(best[room], best[room - weight] + value);
+        return best[limit];
+    }
+
+    // Returns the best value when fractions of items are allowed (greedy by value per weight).
+    public static double FractionalKnapsack((int Weight, int Value)[] items, double limit)
+    {
+        var total = 0.0;
+        foreach (var (weight, value) in items.OrderByDescending(item => (double)item.Value / item.Weight))
+        {
+            var taken = Math.Min(weight, limit);
+            total += value * taken / weight;
+            limit -= taken;
+        }
+        return total;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+type item struct{ weight, value int }
+
+// knapsack returns the best total value within limit; each item is used at most once.
+func knapsack(items []item, limit int) int {
+	best := make([]int, limit+1)
+	for _, it := range items {
+		for room := limit; room >= it.weight; room-- { // downwards: no reuse
+			best[room] = max(best[room], best[room-it.weight]+it.value)
+		}
+	}
+	return best[limit]
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(knapsack([]item{{1, 1}, {3, 4}, {4, 5}, {5, 7}}, 7) == 9)
+	check(knapsack([]item{{1, 1}}, 7) == 1)
+}
+```
+
+### Java
+
+```java
+import java.util.*;
+
+public class Main {
+    record Item(int weight, int value) {}
+
+    /** Returns the best total value within limit; each item is used at most once. */
+    static int knapsack(List<Item> items, int limit) {
+        int[] best = new int[limit + 1];
+        for (Item item : items) {
+            for (int room = limit; room >= item.weight(); room--) { // downwards: no reuse
+                best[room] = Math.max(best[room], best[room - item.weight()] + item.value());
+            }
+        }
+        return best[limit];
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(knapsack(List.of(new Item(1, 1), new Item(3, 4), new Item(4, 5), new Item(5, 7)), 7) == 9);
+        check(knapsack(List.of(new Item(1, 1)), 7) == 1);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the best total value within limit; each item is used at most once. */
+function knapsack(items, limit) {
+  const best = new Array(limit + 1).fill(0);
+  for (const { weight, value } of items) {
+    for (let room = limit; room >= weight; room -= 1) { // downwards: no reuse
+      best[room] = Math.max(best[room], best[room - weight] + value);
+    }
+  }
+  return best[limit];
+}
+
+const items = [{ weight: 1, value: 1 }, { weight: 3, value: 4 }, { weight: 4, value: 5 }, { weight: 5, value: 7 }];
+assert.equal(knapsack(items, 7), 9);
+assert.equal(knapsack(items.slice(0, 1), 7), 1);
+```
+
+### Rust
+
+```rust
+/// Returns the best total value within limit; each (weight, value) is used at most once.
+fn knapsack(items: &[(usize, u32)], limit: usize) -> u32 {
+    let mut best = vec![0; limit + 1];
+    for &(weight, value) in items {
+        for room in (weight..=limit).rev() {
+            // downwards: no reuse
+            best[room] = best[room].max(best[room - weight] + value);
+        }
+    }
+    best[limit]
+}
+
+fn main() {
+    assert_eq!(knapsack(&[(1, 1), (3, 4), (4, 5), (5, 7)], 7), 9);
+    assert_eq!(knapsack(&[(1, 1)], 7), 1);
+}
+```
+
 ## Variants
 
 - **Subset sum**: is there a subset with sum exactly S? Store true or false. A bit set makes it very fast.

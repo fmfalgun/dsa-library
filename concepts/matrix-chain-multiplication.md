@@ -94,6 +94,232 @@ assert matrix_chain([30, 35, 15, 5, 10, 20, 25]) == (15125, "((A(BC))((DE)F))")
 assert matrix_chain([4, 7]) == (0, "A")
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <limits.h>
+
+enum { MAX_MATRICES = 50 };
+
+/* Returns the fewest multiplications; matrix i has sizes[i] rows and sizes[i + 1] columns. */
+long matrix_chain(const int *sizes, int matrix_count) {
+    long cost[MAX_MATRICES][MAX_MATRICES] = {0};
+    for (int length = 2; length <= matrix_count; length++) {
+        for (int first = 0; first + length <= matrix_count; first++) {
+            int last = first + length - 1;
+            cost[first][last] = LONG_MAX;
+            for (int split = first; split < last; split++) {
+                long joined = (long)sizes[first] * sizes[split + 1] * sizes[last + 1];
+                long total = cost[first][split] + cost[split + 1][last] + joined;
+                if (total < cost[first][last]) cost[first][last] = total;
+            }
+        }
+    }
+    return cost[0][matrix_count - 1];
+}
+
+int main(void) {
+    int three[] = {10, 30, 5, 60}, four[] = {40, 20, 30, 10, 30};
+    assert(matrix_chain(three, 3) == 4500 && matrix_chain(four, 4) == 26000);
+    assert(matrix_chain(three, 1) == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <limits>
+#include <vector>
+
+/// Returns the fewest multiplications; matrix i has sizes[i] rows and sizes[i + 1] columns.
+long long matrix_chain(const std::vector<long long>& sizes) {
+    const std::size_t count = sizes.size() - 1;
+    std::vector cost(count, std::vector<long long>(count));
+    for (std::size_t length = 2; length <= count; ++length) {
+        for (std::size_t first = 0; first + length <= count; ++first) {
+            const std::size_t last = first + length - 1;
+            cost[first][last] = std::numeric_limits<long long>::max();
+            for (std::size_t split = first; split < last; ++split)
+                cost[first][last] = std::min(cost[first][last], cost[first][split] + cost[split + 1][last] +
+                                                                    sizes[first] * sizes[split + 1] * sizes[last + 1]);
+        }
+    }
+    return cost[0][count - 1];
+}
+
+int main() {
+    assert(matrix_chain({10, 30, 5, 60}) == 4500);
+    assert(matrix_chain({40, 20, 30, 10, 30}) == 26000 && matrix_chain({3, 4}) == 0);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(MatrixChain([10, 30, 5, 60]) == 4500);
+Check(MatrixChain([40, 20, 30, 10, 30]) == 26000 && MatrixChain([3, 4]) == 0);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the fewest multiplications; matrix i has sizes[i] rows and sizes[i + 1] columns.
+    public static long MatrixChain(long[] sizes)
+    {
+        var known = new Dictionary<(int, int), long>();
+
+        // Returns the cheapest cost of multiplying the matrices first..last.
+        long Cost(int first, int last)
+        {
+            if (first == last) return 0;
+            if (known.TryGetValue((first, last), out var cost)) return cost;
+            return known[(first, last)] = Enumerable.Range(first, last - first).Min(split =>
+                Cost(first, split) + Cost(split + 1, last) + sizes[first] * sizes[split + 1] * sizes[last + 1]);
+        }
+
+        return Cost(0, sizes.Length - 2);
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "math"
+
+// matrixChain returns the fewest multiplications; matrix i is sizes[i] by sizes[i+1].
+func matrixChain(sizes []int) int {
+	count := len(sizes) - 1
+	cost := make([][]int, count)
+	for first := range cost {
+		cost[first] = make([]int, count)
+	}
+	for length := 2; length <= count; length++ {
+		for first := 0; first+length <= count; first++ {
+			last := first + length - 1
+			cost[first][last] = math.MaxInt
+			for split := first; split < last; split++ {
+				joined := sizes[first] * sizes[split+1] * sizes[last+1]
+				cost[first][last] = min(cost[first][last], cost[first][split]+cost[split+1][last]+joined)
+			}
+		}
+	}
+	return cost[0][count-1]
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(matrixChain([]int{10, 30, 5, 60}) == 4500)
+	check(matrixChain([]int{40, 20, 30, 10, 30}) == 26000 && matrixChain([]int{3, 4}) == 0)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the fewest multiplications; matrix i has sizes[i] rows and sizes[i + 1] columns. */
+    static long matrixChain(int... sizes) {
+        int count = sizes.length - 1;
+        long[][] cost = new long[count][count];
+        for (int length = 2; length <= count; length++) {
+            for (int first = 0; first + length <= count; first++) {
+                int last = first + length - 1;
+                cost[first][last] = Long.MAX_VALUE;
+                for (int split = first; split < last; split++) {
+                    long joined = (long) sizes[first] * sizes[split + 1] * sizes[last + 1];
+                    cost[first][last] = Math.min(cost[first][last], cost[first][split] + cost[split + 1][last] + joined);
+                }
+            }
+        }
+        return cost[0][count - 1];
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(matrixChain(10, 30, 5, 60) == 4500);
+        check(matrixChain(40, 20, 30, 10, 30) == 26000 && matrixChain(3, 4) == 0);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the cheapest { cost, order }; matrix i has sizes[i] rows and sizes[i + 1] columns. */
+function matrixChain(sizes, first = 0, last = sizes.length - 2, known = new Map()) {
+  if (first === last) return { cost: 0, order: `M${first}` };
+  const key = `${first},${last}`;
+  if (known.has(key)) return known.get(key);
+  let best = { cost: Infinity, order: '' };
+  for (let split = first; split < last; split += 1) {
+    const left = matrixChain(sizes, first, split, known);
+    const right = matrixChain(sizes, split + 1, last, known);
+    const cost = left.cost + right.cost + sizes[first] * sizes[split + 1] * sizes[last + 1];
+    if (cost < best.cost) best = { cost, order: `(${left.order} ${right.order})` };
+  }
+  known.set(key, best);
+  return best;
+}
+
+assert.deepEqual(matrixChain([10, 30, 5, 60]), { cost: 4500, order: '((M0 M1) M2)' });
+assert.equal(matrixChain([40, 20, 30, 10, 30]).cost, 26000);
+```
+
+### Rust
+
+```rust
+/// Returns the fewest multiplications; matrix i has sizes[i] rows and sizes[i + 1] columns.
+fn matrix_chain(sizes: &[u64]) -> u64 {
+    let count = sizes.len() - 1;
+    let mut cost = vec![vec![0; count]; count];
+    for length in 2..=count {
+        for first in 0..=count - length {
+            let last = first + length - 1;
+            cost[first][last] = (first..last)
+                .map(|split| {
+                    let joined = sizes[first] * sizes[split + 1] * sizes[last + 1];
+                    cost[first][split] + cost[split + 1][last] + joined
+                })
+                .min()
+                .unwrap_or(0);
+        }
+    }
+    cost[0][count - 1]
+}
+
+fn main() {
+    assert_eq!(matrix_chain(&[10, 30, 5, 60]), 4500);
+    assert_eq!(matrix_chain(&[40, 20, 30, 10, 30]), 26000);
+}
+```
+
 ## Variants
 
 The same pattern, "solve every interval by trying every split", solves:

@@ -95,6 +95,201 @@ assert children_content([1, 2, 3], [1, 1]) == 1
 
 Comparing with a slow but certain solution on small inputs, as done here, is the quickest way to find out that a greedy rule is wrong.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+/* Returns the fewest jumps to the last place, or -1 if it cannot be reached. */
+int fewest_jumps(const int *longest_jumps, int count) {
+    int jumps = 0, reach = 0, farthest = 0; /* reach: the limit with the jumps so far */
+    for (int place = 0; place < count - 1; place++) {
+        if (place + longest_jumps[place] > farthest) farthest = place + longest_jumps[place];
+        if (place < reach) continue;
+        if (farthest == place) return -1;
+        jumps++;
+        reach = farthest;
+    }
+    return jumps;
+}
+
+int main(void) {
+    int jumps[] = {2, 3, 1, 1, 4}, stuck[] = {1, 0, 2};
+    assert(fewest_jumps(jumps, 5) == 2 && fewest_jumps(jumps, 1) == 0);
+    assert(fewest_jumps(stuck, 3) == -1);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+/// Returns how many children get a cookie at least as large as they need.
+std::size_t children_content(std::vector<int> needs, std::vector<int> cookies) {
+    std::sort(needs.begin(), needs.end());
+    std::sort(cookies.begin(), cookies.end());
+    std::size_t content = 0;
+    for (int cookie : cookies)  // each cookie goes to the least demanding child left
+        if (content < needs.size() && cookie >= needs[content]) ++content;
+    return content;
+}
+
+int main() {
+    assert(children_content({1, 2, 3}, {1, 1}) == 1);
+    assert(children_content({2, 1}, {3, 1, 2}) == 2 && children_content({5}, {}) == 0);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(FewestJumps([2, 3, 1, 1, 4]) == 2 && FewestJumps([0]) == 0);
+Check(FewestJumps([1, 0, 2]) == null);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the fewest jumps to the last place, or null if it cannot be reached.
+    public static int? FewestJumps(int[] longestJumps)
+    {
+        int jumps = 0, reach = 0, farthest = 0; // reach: the limit with the jumps so far
+        for (var place = 0; place < longestJumps.Length - 1; place++)
+        {
+            farthest = Math.Max(farthest, place + longestJumps[place]);
+            if (place < reach) continue;
+            if (farthest == place) return null;
+            jumps++;
+            reach = farthest;
+        }
+        return jumps;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// childrenContent returns how many children get a cookie at least as large as they need.
+func childrenContent(needs, cookies []int) int {
+	needs, cookies = slices.Sorted(slices.Values(needs)), slices.Sorted(slices.Values(cookies))
+	content := 0
+	for _, cookie := range cookies { // each cookie goes to the least demanding child left
+		if content < len(needs) && cookie >= needs[content] {
+			content++
+		}
+	}
+	return content
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(childrenContent([]int{1, 2, 3}, []int{1, 1}) == 1)
+	check(childrenContent([]int{2, 1}, []int{3, 1, 2}) == 2)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the fewest jumps to the last place, or -1 if it cannot be reached. */
+    static int fewestJumps(int[] longestJumps) {
+        int jumps = 0;
+        int reach = 0; // the limit with the jumps so far
+        int farthest = 0;
+        for (int place = 0; place < longestJumps.length - 1; place++) {
+            farthest = Math.max(farthest, place + longestJumps[place]);
+            if (place < reach) continue;
+            if (farthest == place) return -1;
+            jumps++;
+            reach = farthest;
+        }
+        return jumps;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(fewestJumps(new int[] {2, 3, 1, 1, 4}) == 2 && fewestJumps(new int[] {0}) == 0);
+        check(fewestJumps(new int[] {1, 0, 2}) == -1);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the fewest jumps to the last place, or null if it cannot be reached. */
+function fewestJumps(longestJumps) {
+  let jumps = 0;
+  let reach = 0; // the limit with the jumps so far
+  let farthest = 0;
+  for (let place = 0; place < longestJumps.length - 1; place += 1) {
+    farthest = Math.max(farthest, place + longestJumps[place]);
+    if (place < reach) continue;
+    if (farthest === place) return null;
+    jumps += 1;
+    reach = farthest;
+  }
+  return jumps;
+}
+
+assert.equal(fewestJumps([2, 3, 1, 1, 4]), 2);
+assert.equal(fewestJumps([0]), 0);
+assert.equal(fewestJumps([1, 0, 2]), null);
+```
+
+### Rust
+
+```rust
+/// Returns how many children get a cookie at least as large as they need.
+fn children_content(mut needs: Vec<u32>, mut cookies: Vec<u32>) -> usize {
+    needs.sort();
+    cookies.sort();
+    let mut content = 0;
+    for cookie in cookies {
+        // each cookie goes to the least demanding child left
+        if needs.get(content).is_some_and(|&need| cookie >= need) {
+            content += 1;
+        }
+    }
+    content
+}
+
+fn main() {
+    assert_eq!(children_content(vec![1, 2, 3], vec![1, 1]), 1);
+    assert_eq!(children_content(vec![2, 1], vec![3, 1, 2]), 2);
+}
+```
+
 ## Variants
 
 - **Sort and scan**: activity selection, fractional knapsack.

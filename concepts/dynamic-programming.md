@@ -119,6 +119,218 @@ assert rob_small([]) == 0
 assert cheapest_path([[1, 3, 1], [1, 5, 1], [4, 2, 1]]) == 7
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+/* Returns the most money from houses in a row when no two neighbours may be robbed. */
+int rob(const int *money, size_t count) {
+    int before = 0, best = 0; /* best totals without and with the latest house in reach */
+    for (size_t index = 0; index < count; index++) {
+        int with_house = before + money[index];
+        before = best;
+        if (with_house > best) best = with_house;
+    }
+    return best;
+}
+
+int main(void) {
+    int money[] = {2, 7, 9, 3, 1};
+    assert(rob(money, 5) == 12 && rob(money, 1) == 2 && rob(money, 0) == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <limits>
+#include <unordered_map>
+#include <vector>
+
+/// Top-down: the most money from the first count houses, remembering each answer.
+int rob(const std::vector<int>& money, std::size_t count, std::unordered_map<std::size_t, int>& known) {
+    if (count == 0) return 0;
+    if (count == 1) return money[0];
+    if (auto found = known.find(count); found != known.end()) return found->second;
+    int best = std::max(rob(money, count - 1, known), rob(money, count - 2, known) + money[count - 1]);
+    return known[count] = best;
+}
+
+/// Bottom-up: the cheapest way from the top left to the bottom right, moving right or down.
+int cheapest_path(std::vector<std::vector<int>> cost) {
+    for (std::size_t row = 0; row < cost.size(); ++row)
+        for (std::size_t column = 0; column < cost[row].size(); ++column) {
+            if (row == 0 && column == 0) continue;
+            int above = row > 0 ? cost[row - 1][column] : std::numeric_limits<int>::max();
+            int left = column > 0 ? cost[row][column - 1] : std::numeric_limits<int>::max();
+            cost[row][column] += std::min(above, left);
+        }
+    return cost.back().back();
+}
+
+int main() {
+    std::unordered_map<std::size_t, int> known;
+    assert(rob({2, 7, 9, 3, 1}, 5, known) == 12);
+    assert(cheapest_path({{1, 3, 1}, {1, 5, 1}, {4, 2, 1}}) == 7);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(Rob([2, 7, 9, 3, 1]) == 12 && Rob([]) == 0);
+Check(CheapestPath([[1, 3, 1], [1, 5, 1], [4, 2, 1]]) == 7);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the most money from houses in a row when no two neighbours may be robbed.
+    public static int Rob(int[] money)
+    {
+        int before = 0, best = 0;
+        foreach (var amount in money) (before, best) = (best, Math.Max(best, before + amount));
+        return best;
+    }
+
+    // Returns the cheapest way from the top left to the bottom right, moving right or down.
+    public static int CheapestPath(int[][] cost)
+    {
+        var row = Enumerable.Repeat(int.MaxValue, cost[0].Length).ToArray();
+        row[0] = 0;
+        foreach (var line in cost)
+            for (var column = 0; column < row.Length; column++)
+                row[column] = line[column] + (column == 0 ? row[0] : Math.Min(row[column], row[column - 1]));
+        return row[^1];
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// robTopDown remembers the answer for each number of houses.
+func robTopDown(money []int) int {
+	known := map[int]int{}
+	var best func(count int) int
+	best = func(count int) int {
+		if count <= 0 {
+			return 0
+		}
+		if _, done := known[count]; !done {
+			known[count] = max(best(count-1), best(count-2)+money[count-1])
+		}
+		return known[count]
+	}
+	return best(len(money))
+}
+
+// robBottomUp needs only the last two answers.
+func robBottomUp(money []int) int {
+	before, best := 0, 0
+	for _, amount := range money {
+		before, best = best, max(best, before+amount)
+	}
+	return best
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	money := []int{2, 7, 9, 3, 1}
+	check(robTopDown(money) == 12 && robBottomUp(money) == 12)
+	check(robTopDown(nil) == 0 && robBottomUp(nil) == 0)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the most money from houses in a row when no two neighbours may be robbed. */
+    static int rob(int[] money) {
+        int[] best = new int[money.length + 2]; // best[i + 2]: answer for the houses 0..i
+        for (int house = 0; house < money.length; house++) {
+            best[house + 2] = Math.max(best[house + 1], best[house] + money[house]);
+        }
+        return best[money.length + 1];
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(rob(new int[] {2, 7, 9, 3, 1}) == 12);
+        check(rob(new int[] {5}) == 5 && rob(new int[0]) == 0);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns a function that remembers the results of a one-argument function. */
+function memoize(compute) {
+  const known = new Map();
+  return (key) => {
+    if (!known.has(key)) known.set(key, compute(key));
+    return known.get(key);
+  };
+}
+
+/** Returns the most money from houses in a row when no two neighbours may be robbed. */
+function rob(money) {
+  const best = memoize((count) => (count <= 0 ? 0 : Math.max(best(count - 1), best(count - 2) + money[count - 1])));
+  return best(money.length);
+}
+
+assert.equal(rob([2, 7, 9, 3, 1]), 12);
+assert.equal(rob([]), 0);
+assert.equal(rob(new Array(100).fill(1)), 50); // hopeless without remembering
+```
+
+### Rust
+
+```rust
+/// Returns the most money from houses in a row when no two neighbours may be robbed.
+fn rob(money: &[u32]) -> u32 {
+    let (mut before, mut best) = (0, 0);
+    for amount in money {
+        (before, best) = (best, best.max(before + amount));
+    }
+    best
+}
+
+fn main() {
+    assert_eq!(rob(&[2, 7, 9, 3, 1]), 12);
+    assert_eq!(rob(&[]), 0);
+}
+```
+
 ## Variants
 
 - **Optimise, count or decide**: use min or max, a sum, or true and false. The structure stays the same.

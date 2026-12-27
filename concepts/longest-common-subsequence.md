@@ -104,6 +104,232 @@ assert len(longest_common_subsequence("ABCBDAB", "BDCABA")) == 4 == common_lengt
 assert longest_common_subsequence("abc", "xyz") == ""
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <string.h>
+
+enum { MAX_LENGTH = 100 };
+
+/* Returns the length of the longest common subsequence, keeping only one row. */
+int common_length(const char *first, const char *second) {
+    int row[MAX_LENGTH + 1] = {0};
+    size_t columns = strlen(second);
+    for (; *first != '\0'; first++) {
+        int diagonal = 0; /* the value up and to the left */
+        for (size_t column = 1; column <= columns; column++) {
+            int above = row[column];
+            if (*first == second[column - 1]) row[column] = diagonal + 1;
+            else if (row[column - 1] > above) row[column] = row[column - 1];
+            diagonal = above;
+        }
+    }
+    return row[columns];
+}
+
+int main(void) {
+    assert(common_length("AGGTAB", "GXTXAYB") == 4);
+    assert(common_length("ABC", "XYZ") == 0 && common_length("", "ABC") == 0);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <string>
+#include <vector>
+
+/// Returns one longest common subsequence.
+std::string longest_common_subsequence(const std::string& first, const std::string& second) {
+    std::vector length(first.size() + 1, std::vector<int>(second.size() + 1));
+    for (std::size_t i = 1; i <= first.size(); ++i)
+        for (std::size_t j = 1; j <= second.size(); ++j)
+            length[i][j] = first[i - 1] == second[j - 1] ? length[i - 1][j - 1] + 1
+                                                         : std::max(length[i - 1][j], length[i][j - 1]);
+    std::string common;
+    for (std::size_t i = first.size(), j = second.size(); i > 0 && j > 0;) {  // walk back
+        if (first[i - 1] == second[j - 1]) {
+            common.push_back(first[i - 1]);
+            --i, --j;
+        } else if (length[i - 1][j] >= length[i][j - 1]) --i;
+        else --j;
+    }
+    return {common.rbegin(), common.rend()};
+}
+
+int main() {
+    assert(longest_common_subsequence("AGGTAB", "GXTXAYB") == "GTAB");
+    assert(longest_common_subsequence("ABC", "XYZ").empty());
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(LongestCommonSubsequence("AGGTAB", "GXTXAYB") == "GTAB");
+Check(LongestCommonSubsequence("ABC", "XYZ") == "");
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns one longest common subsequence.
+    public static string LongestCommonSubsequence(string first, string second)
+    {
+        // length[i, j] belongs to first[i..] and second[j..], so the answer reads forwards.
+        var length = new int[first.Length + 1, second.Length + 1];
+        for (var i = first.Length - 1; i >= 0; i--)
+            for (var j = second.Length - 1; j >= 0; j--)
+                length[i, j] = first[i] == second[j] ? length[i + 1, j + 1] + 1 : Math.Max(length[i + 1, j], length[i, j + 1]);
+        var common = "";
+        for (int i = 0, j = 0; i < first.Length && j < second.Length;)
+        {
+            if (first[i] == second[j]) (common, i, j) = (common + first[i], i + 1, j + 1);
+            else if (length[i + 1, j] >= length[i, j + 1]) i++;
+            else j++;
+        }
+        return common;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// commonLength returns the length of the longest common subsequence, keeping two rows.
+func commonLength(first, second string) int {
+	previous := make([]int, len(second)+1)
+	for i := range len(first) {
+		current := make([]int, len(second)+1)
+		for j := range len(second) {
+			if first[i] == second[j] {
+				current[j+1] = previous[j] + 1
+			} else {
+				current[j+1] = max(previous[j+1], current[j])
+			}
+		}
+		previous = current
+	}
+	return previous[len(second)]
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(commonLength("AGGTAB", "GXTXAYB") == 4)
+	check(commonLength("ABC", "XYZ") == 0 && commonLength("", "ABC") == 0)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns one longest common subsequence. */
+    static String longestCommonSubsequence(String first, String second) {
+        // length[i][j] belongs to the suffixes from i and j, so the answer reads forwards.
+        int[][] length = new int[first.length() + 1][second.length() + 1];
+        for (int i = first.length() - 1; i >= 0; i--) {
+            for (int j = second.length() - 1; j >= 0; j--) {
+                length[i][j] = first.charAt(i) == second.charAt(j)
+                        ? length[i + 1][j + 1] + 1 : Math.max(length[i + 1][j], length[i][j + 1]);
+            }
+        }
+        StringBuilder common = new StringBuilder();
+        int i = 0;
+        int j = 0;
+        while (length[i][j] > 0) {
+            if (first.charAt(i) == second.charAt(j)) {
+                common.append(first.charAt(i));
+                i++;
+                j++;
+            } else if (length[i + 1][j] >= length[i][j + 1]) i++;
+            else j++;
+        }
+        return common.toString();
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(longestCommonSubsequence("AGGTAB", "GXTXAYB").equals("GTAB"));
+        check(longestCommonSubsequence("ABC", "XYZ").isEmpty());
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the length of the longest common subsequence, keeping two rows. */
+function commonLength(first, second) {
+  let previous = new Array(second.length + 1).fill(0);
+  for (const letter of first) {
+    const current = [0];
+    for (let column = 1; column <= second.length; column += 1) {
+      current[column] = letter === second[column - 1]
+        ? previous[column - 1] + 1
+        : Math.max(previous[column], current[column - 1]);
+    }
+    previous = current;
+  }
+  return previous.at(-1);
+}
+
+assert.equal(commonLength('AGGTAB', 'GXTXAYB'), 4);
+assert.equal(commonLength('ABC', 'XYZ'), 0);
+```
+
+### Rust
+
+```rust
+/// Returns the length of the longest common subsequence, keeping two rows.
+fn common_length<T: PartialEq>(first: &[T], second: &[T]) -> usize {
+    let mut previous = vec![0; second.len() + 1];
+    for left in first {
+        let mut current = vec![0];
+        for (column, right) in second.iter().enumerate() {
+            current.push(if left == right {
+                previous[column] + 1
+            } else {
+                previous[column + 1].max(current[column])
+            });
+        }
+        previous = current;
+    }
+    previous[second.len()]
+}
+
+fn main() {
+    assert_eq!(common_length(b"AGGTAB", b"GXTXAYB"), 4);
+    assert_eq!(common_length(&[1, 2], &[3, 4]), 0);
+}
+```
+
 ## Variants
 
 | Problem | Relation |
