@@ -749,6 +749,327 @@
   {
     "aliases": [],
     "kind": "problem",
+    "path": "problems/leetcode-0001-two-sum.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0001-two-sum",
+    "status": "unsolved",
+    "summary": "Find the positions of two numbers in an array that add up to a target.",
+    "tags": [
+      "arrays",
+      "hashing"
+    ],
+    "title": "Two Sum"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0003-longest-substring-without-repeating-characters.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0003-longest-substring-without-repeating-characters",
+    "status": "unsolved",
+    "summary": "Length of the longest part of a string in which no character repeats.",
+    "tags": [
+      "hashing",
+      "sliding-window",
+      "strings"
+    ],
+    "title": "Longest Substring Without Repeating Characters"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0015-3sum.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0015-3sum",
+    "status": "unsolved",
+    "summary": "Find all different triples in an array that add up to zero.",
+    "tags": [
+      "arrays",
+      "sorting",
+      "two-pointers"
+    ],
+    "title": "3Sum"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0020-valid-parentheses.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0020-valid-parentheses",
+    "status": "unsolved",
+    "summary": "Check whether every bracket in a string is closed by the right kind in the right order.",
+    "tags": [
+      "stacks-queues",
+      "strings"
+    ],
+    "title": "Valid Parentheses"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0021-merge-two-sorted-lists.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0021-merge-two-sorted-lists",
+    "status": "unsolved",
+    "summary": "Merge two sorted linked lists into one sorted list by relinking their nodes.",
+    "tags": [
+      "linked-lists"
+    ],
+    "title": "Merge Two Sorted Lists"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0033-search-in-rotated-sorted-array.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0033-search-in-rotated-sorted-array",
+    "status": "unsolved",
+    "summary": "Find a value in O(log n) in a sorted array that was rotated by an unknown amount.",
+    "tags": [
+      "arrays",
+      "binary-search"
+    ],
+    "title": "Search in Rotated Sorted Array"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0042-trapping-rain-water.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0042-trapping-rain-water",
+    "status": "unsolved",
+    "summary": "Total rain water held between bars of different heights.",
+    "tags": [
+      "arrays",
+      "two-pointers"
+    ],
+    "title": "Trapping Rain Water"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0049-group-anagrams.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0049-group-anagrams",
+    "status": "unsolved",
+    "summary": "Group the words that consist of the same letters.",
+    "tags": [
+      "hashing",
+      "strings"
+    ],
+    "title": "Group Anagrams"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0053-maximum-subarray.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0053-maximum-subarray",
+    "status": "unsolved",
+    "summary": "Largest sum of a non-empty run of neighbouring items in an array.",
+    "tags": [
+      "arrays",
+      "dynamic-programming"
+    ],
+    "title": "Maximum Subarray"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0056-merge-intervals.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0056-merge-intervals",
+    "status": "unsolved",
+    "summary": "Merge all overlapping intervals into the fewest separate ones.",
+    "tags": [
+      "intervals",
+      "sorting"
+    ],
+    "title": "Merge Intervals"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0070-climbing-stairs.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0070-climbing-stairs",
+    "status": "unsolved",
+    "summary": "Number of ways to climb n steps when taking one or two steps at a time.",
+    "tags": [
+      "dynamic-programming"
+    ],
+    "title": "Climbing Stairs"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0076-minimum-window-substring.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0076-minimum-window-substring",
+    "status": "unsolved",
+    "summary": "Shortest part of a text that contains all letters of a pattern, counting repeats.",
+    "tags": [
+      "hashing",
+      "sliding-window",
+      "strings"
+    ],
+    "title": "Minimum Window Substring"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0078-subsets.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0078-subsets",
+    "status": "unsolved",
+    "summary": "List every subset of a set of different numbers.",
+    "tags": [
+      "backtracking",
+      "combinatorics"
+    ],
+    "title": "Subsets"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0079-word-search.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0079-word-search",
+    "status": "unsolved",
+    "summary": "Check whether a word can be traced through neighbouring cells of a letter grid.",
+    "tags": [
+      "backtracking",
+      "matrices"
+    ],
+    "title": "Word Search"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0098-validate-binary-search-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0098-validate-binary-search-tree",
+    "status": "unsolved",
+    "summary": "Check whether a binary tree follows the ordering rule of a search tree.",
+    "tags": [
+      "recursion",
+      "trees"
+    ],
+    "title": "Validate Binary Search Tree"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0102-binary-tree-level-order-traversal.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0102-binary-tree-level-order-traversal",
+    "status": "unsolved",
+    "summary": "Return the values of a binary tree level by level, from left to right.",
+    "tags": [
+      "stacks-queues",
+      "trees"
+    ],
+    "title": "Binary Tree Level Order Traversal"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0121-best-time-to-buy-and-sell-stock.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0121-best-time-to-buy-and-sell-stock",
+    "status": "unsolved",
+    "summary": "Largest profit from buying once and selling once on a later day.",
+    "tags": [
+      "arrays",
+      "greedy"
+    ],
+    "title": "Best Time to Buy and Sell Stock"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0128-longest-consecutive-sequence.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0128-longest-consecutive-sequence",
+    "status": "unsolved",
+    "summary": "Length of the longest run of consecutive integers in an unsorted array, in O(n).",
+    "tags": [
+      "arrays",
+      "hashing"
+    ],
+    "title": "Longest Consecutive Sequence"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0139-word-break.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0139-word-break",
+    "status": "unsolved",
+    "summary": "Check whether a string can be cut into words from a dictionary.",
+    "tags": [
+      "dynamic-programming",
+      "strings"
+    ],
+    "title": "Word Break"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0141-linked-list-cycle.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0141-linked-list-cycle",
+    "status": "unsolved",
+    "summary": "Detect whether following a linked list leads around in a circle.",
+    "tags": [
+      "linked-lists",
+      "two-pointers"
+    ],
+    "title": "Linked List Cycle"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
     "path": "problems/leetcode-0239-sliding-window-maximum.md",
     "show_on": [
       "portfolio"

@@ -134,11 +134,11 @@
     "z-array": "z-algorithm",
     "z-function": "z-algorithm"
   },
-  "content_hash": "f8b677dd42cfb45f406f3a92d8c7c3690cec07f6090a86620059621a2e7a93d9",
+  "content_hash": "40be611b4927fbb6eb44b87120839d116807842c023643a3d312b36636bab0dc",
   "counts": {
     "concepts": 67,
     "discussions": 1,
-    "problems": 1
+    "problems": 21
   },
   "diagnostics": {
     "warnings": []
@@ -207,7 +207,9 @@
         ],
         "related": [],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0056-merge-intervals"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -475,7 +477,10 @@
         ],
         "related": [],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0078-subsets",
+          "leetcode-0079-word-search"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -585,7 +590,9 @@
           "b-tree",
           "longest-increasing-subsequence"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0033-search-in-rotated-sorted-array"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -643,7 +650,9 @@
           "b-tree",
           "red-black-tree"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0098-validate-binary-search-tree"
+        ],
         "variant_of": "binary-tree",
         "variants": [
           "avl-tree",
@@ -709,7 +718,10 @@
           "segment-tree",
           "trie"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0098-validate-binary-search-tree",
+          "leetcode-0102-binary-tree-level-order-traversal"
+        ],
         "variant_of": null,
         "variants": [
           "binary-search-tree"
@@ -764,7 +776,9 @@
         "required_by": [
           "fast-exponentiation"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0078-subsets"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -815,7 +829,9 @@
         "required_by": [
           "maximum-flow"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0102-binary-tree-level-order-traversal"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1169,7 +1185,9 @@
           "strongly-connected-components",
           "topological-sort"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0079-word-search"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1273,7 +1291,9 @@
           "quick-sort",
           "segment-tree"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0053-maximum-subarray"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1381,7 +1401,12 @@
           "longest-increasing-subsequence",
           "matrix-chain-multiplication"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0053-maximum-subarray",
+          "leetcode-0070-climbing-stairs",
+          "leetcode-0121-best-time-to-buy-and-sell-stock",
+          "leetcode-0139-word-break"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1746,7 +1771,10 @@
           "kruskal",
           "prim"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0056-merge-intervals",
+          "leetcode-0121-best-time-to-buy-and-sell-stock"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1806,7 +1834,14 @@
           "rabin-karp",
           "trie"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0001-two-sum",
+          "leetcode-0003-longest-substring-without-repeating-characters",
+          "leetcode-0049-group-anagrams",
+          "leetcode-0076-minimum-window-substring",
+          "leetcode-0128-longest-consecutive-sequence",
+          "leetcode-0139-word-break"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -2204,6 +2239,773 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/kruskal.md",
       "xrefs": []
     },
+    "leetcode-0001-two-sum": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0015-3sum"
+        ],
+        "uses": [
+          "hash-table"
+        ]
+      },
+      "path": "problems/leetcode-0001-two-sum.md",
+      "problem_url": "https://leetcode.com/problems/two-sum/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "1",
+      "status": "unsolved",
+      "summary": "Find the positions of two numbers in an array that add up to a target.",
+      "tags": [
+        "arrays",
+        "hashing"
+      ],
+      "title": "Two Sum",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0001-two-sum.md",
+      "xrefs": []
+    },
+    "leetcode-0003-longest-substring-without-repeating-characters": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0076-minimum-window-substring"
+        ],
+        "uses": [
+          "hash-table",
+          "sliding-window"
+        ]
+      },
+      "path": "problems/leetcode-0003-longest-substring-without-repeating-characters.md",
+      "problem_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "3",
+      "status": "unsolved",
+      "summary": "Length of the longest part of a string in which no character repeats.",
+      "tags": [
+        "hashing",
+        "sliding-window",
+        "strings"
+      ],
+      "title": "Longest Substring Without Repeating Characters",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0003-longest-substring-without-repeating-characters.md",
+      "xrefs": []
+    },
+    "leetcode-0015-3sum": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0001-two-sum"
+        ],
+        "uses": [
+          "two-pointers"
+        ]
+      },
+      "path": "problems/leetcode-0015-3sum.md",
+      "problem_url": "https://leetcode.com/problems/3sum/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "15",
+      "status": "unsolved",
+      "summary": "Find all different triples in an array that add up to zero.",
+      "tags": [
+        "arrays",
+        "sorting",
+        "two-pointers"
+      ],
+      "title": "3Sum",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0015-3sum.md",
+      "xrefs": []
+    },
+    "leetcode-0020-valid-parentheses": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "stack"
+        ]
+      },
+      "path": "problems/leetcode-0020-valid-parentheses.md",
+      "problem_url": "https://leetcode.com/problems/valid-parentheses/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "20",
+      "status": "unsolved",
+      "summary": "Check whether every bracket in a string is closed by the right kind in the right order.",
+      "tags": [
+        "stacks-queues",
+        "strings"
+      ],
+      "title": "Valid Parentheses",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0020-valid-parentheses.md",
+      "xrefs": []
+    },
+    "leetcode-0021-merge-two-sorted-lists": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "linked-list",
+          "merge-sort"
+        ]
+      },
+      "path": "problems/leetcode-0021-merge-two-sorted-lists.md",
+      "problem_url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "21",
+      "status": "unsolved",
+      "summary": "Merge two sorted linked lists into one sorted list by relinking their nodes.",
+      "tags": [
+        "linked-lists"
+      ],
+      "title": "Merge Two Sorted Lists",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0021-merge-two-sorted-lists.md",
+      "xrefs": []
+    },
+    "leetcode-0033-search-in-rotated-sorted-array": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "binary-search"
+        ]
+      },
+      "path": "problems/leetcode-0033-search-in-rotated-sorted-array.md",
+      "problem_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "33",
+      "status": "unsolved",
+      "summary": "Find a value in O(log n) in a sorted array that was rotated by an unknown amount.",
+      "tags": [
+        "arrays",
+        "binary-search"
+      ],
+      "title": "Search in Rotated Sorted Array",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0033-search-in-rotated-sorted-array.md",
+      "xrefs": []
+    },
+    "leetcode-0042-trapping-rain-water": {
+      "created": "2026-12-27",
+      "difficulty": "Hard",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "two-pointers"
+        ]
+      },
+      "path": "problems/leetcode-0042-trapping-rain-water.md",
+      "problem_url": "https://leetcode.com/problems/trapping-rain-water/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "42",
+      "status": "unsolved",
+      "summary": "Total rain water held between bars of different heights.",
+      "tags": [
+        "arrays",
+        "two-pointers"
+      ],
+      "title": "Trapping Rain Water",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0042-trapping-rain-water.md",
+      "xrefs": []
+    },
+    "leetcode-0049-group-anagrams": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "hash-table"
+        ]
+      },
+      "path": "problems/leetcode-0049-group-anagrams.md",
+      "problem_url": "https://leetcode.com/problems/group-anagrams/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "49",
+      "status": "unsolved",
+      "summary": "Group the words that consist of the same letters.",
+      "tags": [
+        "hashing",
+        "strings"
+      ],
+      "title": "Group Anagrams",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0049-group-anagrams.md",
+      "xrefs": []
+    },
+    "leetcode-0053-maximum-subarray": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0121-best-time-to-buy-and-sell-stock"
+        ],
+        "uses": [
+          "divide-and-conquer",
+          "dynamic-programming"
+        ]
+      },
+      "path": "problems/leetcode-0053-maximum-subarray.md",
+      "problem_url": "https://leetcode.com/problems/maximum-subarray/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "53",
+      "status": "unsolved",
+      "summary": "Largest sum of a non-empty run of neighbouring items in an array.",
+      "tags": [
+        "arrays",
+        "dynamic-programming"
+      ],
+      "title": "Maximum Subarray",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0053-maximum-subarray.md",
+      "xrefs": []
+    },
+    "leetcode-0056-merge-intervals": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "activity-selection",
+          "greedy"
+        ]
+      },
+      "path": "problems/leetcode-0056-merge-intervals.md",
+      "problem_url": "https://leetcode.com/problems/merge-intervals/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "56",
+      "status": "unsolved",
+      "summary": "Merge all overlapping intervals into the fewest separate ones.",
+      "tags": [
+        "intervals",
+        "sorting"
+      ],
+      "title": "Merge Intervals",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0056-merge-intervals.md",
+      "xrefs": []
+    },
+    "leetcode-0070-climbing-stairs": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "dynamic-programming",
+          "recursion"
+        ]
+      },
+      "path": "problems/leetcode-0070-climbing-stairs.md",
+      "problem_url": "https://leetcode.com/problems/climbing-stairs/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "70",
+      "status": "unsolved",
+      "summary": "Number of ways to climb n steps when taking one or two steps at a time.",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "title": "Climbing Stairs",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0070-climbing-stairs.md",
+      "xrefs": []
+    },
+    "leetcode-0076-minimum-window-substring": {
+      "created": "2026-12-27",
+      "difficulty": "Hard",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0003-longest-substring-without-repeating-characters"
+        ],
+        "uses": [
+          "hash-table",
+          "sliding-window"
+        ]
+      },
+      "path": "problems/leetcode-0076-minimum-window-substring.md",
+      "problem_url": "https://leetcode.com/problems/minimum-window-substring/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "76",
+      "status": "unsolved",
+      "summary": "Shortest part of a text that contains all letters of a pattern, counting repeats.",
+      "tags": [
+        "hashing",
+        "sliding-window",
+        "strings"
+      ],
+      "title": "Minimum Window Substring",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0076-minimum-window-substring.md",
+      "xrefs": []
+    },
+    "leetcode-0078-subsets": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "backtracking",
+          "bit-manipulation"
+        ]
+      },
+      "path": "problems/leetcode-0078-subsets.md",
+      "problem_url": "https://leetcode.com/problems/subsets/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "78",
+      "status": "unsolved",
+      "summary": "List every subset of a set of different numbers.",
+      "tags": [
+        "backtracking",
+        "combinatorics"
+      ],
+      "title": "Subsets",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0078-subsets.md",
+      "xrefs": []
+    },
+    "leetcode-0079-word-search": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "backtracking",
+          "depth-first-search"
+        ]
+      },
+      "path": "problems/leetcode-0079-word-search.md",
+      "problem_url": "https://leetcode.com/problems/word-search/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "79",
+      "status": "unsolved",
+      "summary": "Check whether a word can be traced through neighbouring cells of a letter grid.",
+      "tags": [
+        "backtracking",
+        "matrices"
+      ],
+      "title": "Word Search",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0079-word-search.md",
+      "xrefs": []
+    },
+    "leetcode-0098-validate-binary-search-tree": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "binary-search-tree",
+          "binary-tree"
+        ]
+      },
+      "path": "problems/leetcode-0098-validate-binary-search-tree.md",
+      "problem_url": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "98",
+      "status": "unsolved",
+      "summary": "Check whether a binary tree follows the ordering rule of a search tree.",
+      "tags": [
+        "recursion",
+        "trees"
+      ],
+      "title": "Validate Binary Search Tree",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0098-validate-binary-search-tree.md",
+      "xrefs": []
+    },
+    "leetcode-0102-binary-tree-level-order-traversal": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "binary-tree",
+          "breadth-first-search",
+          "queue"
+        ]
+      },
+      "path": "problems/leetcode-0102-binary-tree-level-order-traversal.md",
+      "problem_url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "102",
+      "status": "unsolved",
+      "summary": "Return the values of a binary tree level by level, from left to right.",
+      "tags": [
+        "stacks-queues",
+        "trees"
+      ],
+      "title": "Binary Tree Level Order Traversal",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0102-binary-tree-level-order-traversal.md",
+      "xrefs": []
+    },
+    "leetcode-0121-best-time-to-buy-and-sell-stock": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0053-maximum-subarray"
+        ],
+        "uses": [
+          "dynamic-programming",
+          "greedy"
+        ]
+      },
+      "path": "problems/leetcode-0121-best-time-to-buy-and-sell-stock.md",
+      "problem_url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "121",
+      "status": "unsolved",
+      "summary": "Largest profit from buying once and selling once on a later day.",
+      "tags": [
+        "arrays",
+        "greedy"
+      ],
+      "title": "Best Time to Buy and Sell Stock",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0121-best-time-to-buy-and-sell-stock.md",
+      "xrefs": []
+    },
+    "leetcode-0128-longest-consecutive-sequence": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "hash-table"
+        ]
+      },
+      "path": "problems/leetcode-0128-longest-consecutive-sequence.md",
+      "problem_url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "128",
+      "status": "unsolved",
+      "summary": "Length of the longest run of consecutive integers in an unsorted array, in O(n).",
+      "tags": [
+        "arrays",
+        "hashing"
+      ],
+      "title": "Longest Consecutive Sequence",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0128-longest-consecutive-sequence.md",
+      "xrefs": []
+    },
+    "leetcode-0139-word-break": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "dynamic-programming",
+          "hash-table"
+        ]
+      },
+      "path": "problems/leetcode-0139-word-break.md",
+      "problem_url": "https://leetcode.com/problems/word-break/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "139",
+      "status": "unsolved",
+      "summary": "Check whether a string can be cut into words from a dictionary.",
+      "tags": [
+        "dynamic-programming",
+        "strings"
+      ],
+      "title": "Word Break",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0139-word-break.md",
+      "xrefs": []
+    },
+    "leetcode-0141-linked-list-cycle": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "linked-list",
+          "two-pointers"
+        ]
+      },
+      "path": "problems/leetcode-0141-linked-list-cycle.md",
+      "problem_url": "https://leetcode.com/problems/linked-list-cycle/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "141",
+      "status": "unsolved",
+      "summary": "Detect whether following a linked list leads around in a circle.",
+      "tags": [
+        "linked-lists",
+        "two-pointers"
+      ],
+      "title": "Linked List Cycle",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0141-linked-list-cycle.md",
+      "xrefs": []
+    },
     "leetcode-0239-sliding-window-maximum": {
       "created": "2026-11-18",
       "difficulty": "Hard",
@@ -2348,7 +3150,10 @@
           "graph-representation",
           "hash-table"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0021-merge-two-sorted-lists",
+          "leetcode-0141-linked-list-cycle"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -2588,7 +3393,9 @@
           "quick-sort"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0021-merge-two-sorted-lists"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -2864,7 +3671,9 @@
           "breadth-first-search",
           "topological-sort"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0102-binary-tree-level-order-traversal"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3119,7 +3928,9 @@
           "divide-and-conquer",
           "euclidean-gcd"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0070-climbing-stairs"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3379,6 +4190,8 @@
           "rabin-karp"
         ],
         "used_by": [
+          "leetcode-0003-longest-substring-without-repeating-characters",
+          "leetcode-0076-minimum-window-substring",
           "leetcode-0239-sliding-window-maximum"
         ],
         "variant_of": null,
@@ -3441,7 +4254,9 @@
           "depth-first-search",
           "monotonic-stack"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0020-valid-parentheses"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3628,7 +4443,11 @@
         "required_by": [
           "z-algorithm"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0015-3sum",
+          "leetcode-0042-trapping-rain-water",
+          "leetcode-0141-linked-list-cycle"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3763,6 +4582,13 @@
       "arrays",
       "binary-search",
       "dynamic-array",
+      "leetcode-0001-two-sum",
+      "leetcode-0015-3sum",
+      "leetcode-0033-search-in-rotated-sorted-array",
+      "leetcode-0042-trapping-rain-water",
+      "leetcode-0053-maximum-subarray",
+      "leetcode-0121-best-time-to-buy-and-sell-stock",
+      "leetcode-0128-longest-consecutive-sequence",
       "leetcode-0239-sliding-window-maximum",
       "linear-search",
       "longest-increasing-subsequence",
@@ -3774,10 +4600,13 @@
       "two-pointers"
     ],
     "backtracking": [
-      "backtracking"
+      "backtracking",
+      "leetcode-0078-subsets",
+      "leetcode-0079-word-search"
     ],
     "binary-search": [
       "binary-search",
+      "leetcode-0033-search-in-rotated-sorted-array",
       "longest-increasing-subsequence"
     ],
     "bit-manipulation": [
@@ -3785,7 +4614,8 @@
       "fenwick-tree"
     ],
     "combinatorics": [
-      "backtracking"
+      "backtracking",
+      "leetcode-0078-subsets"
     ],
     "complexity": [
       "amortized-analysis",
@@ -3806,6 +4636,9 @@
       "edit-distance",
       "floyd-warshall",
       "knapsack",
+      "leetcode-0053-maximum-subarray",
+      "leetcode-0070-climbing-stairs",
+      "leetcode-0139-word-break",
       "longest-common-subsequence",
       "longest-increasing-subsequence",
       "matrix-chain-multiplication"
@@ -3834,10 +4667,16 @@
       "huffman-coding",
       "knapsack",
       "kruskal",
+      "leetcode-0121-best-time-to-buy-and-sell-stock",
       "prim"
     ],
     "hashing": [
       "hash-table",
+      "leetcode-0001-two-sum",
+      "leetcode-0003-longest-substring-without-repeating-characters",
+      "leetcode-0049-group-anagrams",
+      "leetcode-0076-minimum-window-substring",
+      "leetcode-0128-longest-consecutive-sequence",
       "rabin-karp"
     ],
     "heaps": [
@@ -3848,9 +4687,12 @@
       "prim"
     ],
     "intervals": [
-      "activity-selection"
+      "activity-selection",
+      "leetcode-0056-merge-intervals"
     ],
     "linked-lists": [
+      "leetcode-0021-merge-two-sorted-lists",
+      "leetcode-0141-linked-list-cycle",
       "linked-list"
     ],
     "math": [
@@ -3863,6 +4705,7 @@
     "matrices": [
       "fast-exponentiation",
       "floyd-warshall",
+      "leetcode-0079-word-search",
       "matrix-chain-multiplication"
     ],
     "number-theory": [
@@ -3885,6 +4728,7 @@
       "depth-first-search",
       "divide-and-conquer",
       "dynamic-programming",
+      "leetcode-0098-validate-binary-search-tree",
       "merge-sort",
       "quick-sort",
       "recursion"
@@ -3913,6 +4757,8 @@
       "floyd-warshall"
     ],
     "sliding-window": [
+      "leetcode-0003-longest-substring-without-repeating-characters",
+      "leetcode-0076-minimum-window-substring",
       "leetcode-0239-sliding-window-maximum",
       "monotonic-deque",
       "rabin-karp",
@@ -3926,12 +4772,16 @@
       "heap-sort",
       "insertion-sort",
       "kruskal",
+      "leetcode-0015-3sum",
+      "leetcode-0056-merge-intervals",
       "merge-sort",
       "quick-sort",
       "radix-sort",
       "selection-sort"
     ],
     "stacks-queues": [
+      "leetcode-0020-valid-parentheses",
+      "leetcode-0102-binary-tree-level-order-traversal",
       "monotonic-deque",
       "monotonic-stack",
       "queue",
@@ -3940,6 +4790,11 @@
     "strings": [
       "edit-distance",
       "kmp",
+      "leetcode-0003-longest-substring-without-repeating-characters",
+      "leetcode-0020-valid-parentheses",
+      "leetcode-0049-group-anagrams",
+      "leetcode-0076-minimum-window-substring",
+      "leetcode-0139-word-break",
       "longest-common-subsequence",
       "rabin-karp",
       "sliding-window",
@@ -3953,6 +4808,8 @@
       "binary-tree",
       "heap",
       "huffman-coding",
+      "leetcode-0098-validate-binary-search-tree",
+      "leetcode-0102-binary-tree-level-order-traversal",
       "red-black-tree",
       "segment-tree",
       "trie"
@@ -3961,6 +4818,9 @@
       "trie"
     ],
     "two-pointers": [
+      "leetcode-0015-3sum",
+      "leetcode-0042-trapping-rain-water",
+      "leetcode-0141-linked-list-cycle",
       "two-pointers"
     ],
     "union-find": [
