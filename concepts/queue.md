@@ -203,7 +203,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 var waiting = new CircularQueue<char>(4);

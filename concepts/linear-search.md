@@ -66,6 +66,165 @@ assert find_first([3, 8, 12], lambda value: value > 5) == 8
 
 Python's `x in values` and `values.index(x)` are linear searches.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+/* Returns the index of the first item equal to target, or -1. */
+long linear_search(const int *values, size_t count, int target) {
+    for (size_t index = 0; index < count; index++)
+        if (values[index] == target) return (long)index;
+    return -1;
+}
+
+int main(void) {
+    int values[] = {4, 9, 7, 1};
+    assert(linear_search(values, 4, 7) == 2);
+    assert(linear_search(values, 4, 5) == -1 && linear_search(values, 0, 4) == -1);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <optional>
+#include <vector>
+
+/// Returns the index of the first item equal to target, or nothing.
+std::optional<std::size_t> linear_search(const std::vector<int>& values, int target) {
+    for (std::size_t index = 0; index < values.size(); ++index)
+        if (values[index] == target) return index;
+    return std::nullopt;  // the library version is std::find
+}
+
+int main() {
+    assert(linear_search({4, 9, 7, 1}, 7) == 2);
+    assert(!linear_search({4, 9, 7, 1}, 5) && !linear_search({}, 4));
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+Check(LinearSearch([4, 9, 7, 1], 7) == 2);
+Check(LinearSearch([4, 9, 7, 1], 5) == -1 && LinearSearch([], 4) == -1);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the index of the first item equal to target, or -1, like Array.IndexOf.
+    public static int LinearSearch<T>(IReadOnlyList<T> values, T target)
+    {
+        for (var index = 0; index < values.Count; index++)
+            if (EqualityComparer<T>.Default.Equals(values[index], target)) return index;
+        return -1;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+// linearSearch returns the index of the first item equal to target, or -1, like slices.Index.
+func linearSearch[T comparable](values []T, target T) int {
+	for index, value := range values {
+		if value == target {
+			return index
+		}
+	}
+	return -1
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	check(linearSearch([]int{4, 9, 7, 1}, 7) == 2)
+	check(linearSearch([]int{4, 9, 7, 1}, 5) == -1 && linearSearch(nil, 4) == -1)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the index of the first item equal to target, or -1. */
+    static int linearSearch(int[] values, int target) {
+        for (int index = 0; index < values.length; index++) {
+            if (values[index] == target) return index;
+        }
+        return -1;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        check(linearSearch(new int[] {4, 9, 7, 1}, 7) == 2);
+        check(linearSearch(new int[] {4, 9, 7, 1}, 5) == -1 && linearSearch(new int[0], 4) == -1);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the index of the first item equal to target, or -1, like Array.indexOf. */
+function linearSearch(values, target) {
+  for (const [index, value] of values.entries()) {
+    if (value === target) return index;
+  }
+  return -1;
+}
+
+assert.equal(linearSearch([4, 9, 7, 1], 7), 2);
+assert.equal(linearSearch([4, 9, 7, 1], 5), -1);
+assert.equal(linearSearch([], 4), -1);
+```
+
+### Rust
+
+```rust
+/// Returns the index of the first item equal to target, or None.
+fn linear_search<T: PartialEq>(values: &[T], target: &T) -> Option<usize> {
+    for (index, value) in values.iter().enumerate() {
+        if value == target {
+            return Some(index);
+        }
+    }
+    None // the library version is iter().position(...)
+}
+
+fn main() {
+    assert_eq!(linear_search(&[4, 9, 7, 1], &7), Some(2));
+    assert_eq!(linear_search(&[4, 9, 7, 1], &5), None);
+}
+```
+
 ## Variants
 
 - **Sentinel search**: put the target in an extra slot at the end, so the loop needs no bounds check.

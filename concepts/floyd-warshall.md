@@ -103,6 +103,214 @@ assert path_between(following, 0, 2) == [0, 1, 2]
 assert path_between(following, 0, 3) is None
 ```
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+
+enum { VERTEX_COUNT = 4, FAR = 1000000000 }; /* FAR + FAR still fits in an int */
+
+/* Turns a matrix of edge weights into a matrix of shortest distances. */
+void floyd_warshall(int distance[VERTEX_COUNT][VERTEX_COUNT]) {
+    for (int stop = 0; stop < VERTEX_COUNT; stop++)
+        for (int start = 0; start < VERTEX_COUNT; start++)
+            for (int end = 0; end < VERTEX_COUNT; end++) {
+                if (distance[start][stop] == FAR || distance[stop][end] == FAR) continue;
+                int through = distance[start][stop] + distance[stop][end];
+                if (through < distance[start][end]) distance[start][end] = through;
+            }
+}
+
+int main(void) {
+    int distance[VERTEX_COUNT][VERTEX_COUNT] = {
+        {0, 3, 8, FAR}, {FAR, 0, 2, FAR}, {5, FAR, 0, FAR}, {FAR, FAR, FAR, 0}};
+    floyd_warshall(distance);
+    assert(distance[0][2] == 5 && distance[1][0] == 7 && distance[2][1] == 8);
+    assert(distance[0][3] == FAR);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+constexpr long long far = 1'000'000'000'000'000;  // far + far still fits
+
+using Matrix = std::vector<std::vector<long long>>;
+
+/// Returns the shortest distances for a matrix of edge weights (far: no edge).
+Matrix floyd_warshall(Matrix distance) {
+    for (std::size_t stop = 0; stop < distance.size(); ++stop)
+        for (auto& row : distance)
+            for (std::size_t end = 0; end < row.size(); ++end)
+                if (row[stop] < far && distance[stop][end] < far)
+                    row[end] = std::min(row[end], row[stop] + distance[stop][end]);
+    return distance;
+}
+
+int main() {
+    auto distance = floyd_warshall({{0, 3, 8, far}, {far, 0, 2, far}, {5, far, 0, far}, {far, far, far, 0}});
+    assert((distance == Matrix{{0, 3, 5, far}, {7, 0, 2, far}, {5, 8, 0, far}, {far, far, far, 0}}));
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+const double far = double.PositiveInfinity;
+double[,] distance = { { 0, 3, 8, far }, { far, 0, 2, far }, { 5, far, 0, far }, { far, far, far, 0 } };
+FloydWarshall(distance);
+Check(distance[0, 2] == 5 && distance[1, 0] == 7 && distance[2, 1] == 8 && distance[0, 3] == far);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Turns a matrix of edge weights into shortest distances. Infinity means no edge.
+    public static void FloydWarshall(double[,] distance)
+    {
+        var count = distance.GetLength(0);
+        for (var stop = 0; stop < count; stop++)
+            for (var start = 0; start < count; start++)
+                for (var end = 0; end < count; end++)
+                    distance[start, end] = Math.Min(distance[start, end], distance[start, stop] + distance[stop, end]);
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "math"
+
+const far = math.MaxInt / 2 // far + far still fits
+
+// floydWarshall turns a matrix of edge weights into shortest distances.
+func floydWarshall(distance [][]int) {
+	for stop := range distance {
+		for _, row := range distance {
+			for end := range row {
+				if row[stop] < far && distance[stop][end] < far {
+					row[end] = min(row[end], row[stop]+distance[stop][end])
+				}
+			}
+		}
+	}
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	distance := [][]int{{0, 3, 8, far}, {far, 0, 2, far}, {5, far, 0, far}, {far, far, far, 0}}
+	floydWarshall(distance)
+	check(distance[0][2] == 5 && distance[1][0] == 7 && distance[2][1] == 8 && distance[0][3] == far)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    static final int FAR = 1_000_000_000; // FAR + FAR still fits in an int
+
+    /** Turns a matrix of edge weights into shortest distances. */
+    static void floydWarshall(int[][] distance) {
+        for (int stop = 0; stop < distance.length; stop++) {
+            for (int[] row : distance) {
+                for (int end = 0; end < row.length; end++) {
+                    if (row[stop] == FAR || distance[stop][end] == FAR) continue;
+                    row[end] = Math.min(row[end], row[stop] + distance[stop][end]);
+                }
+            }
+        }
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        int[][] distance = {{0, 3, 8, FAR}, {FAR, 0, 2, FAR}, {5, FAR, 0, FAR}, {FAR, FAR, FAR, 0}};
+        floydWarshall(distance);
+        check(distance[0][2] == 5 && distance[1][0] == 7 && distance[2][1] == 8 && distance[0][3] == FAR);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the shortest distances for a matrix of edge weights (Infinity: no edge). */
+function floydWarshall(weights) {
+  const distance = weights.map((row) => [...row]);
+  for (const stop of distance.keys()) {
+    for (const row of distance) {
+      for (const end of row.keys()) row[end] = Math.min(row[end], row[stop] + distance[stop][end]);
+    }
+  }
+  return distance;
+}
+
+const far = Infinity;
+const distance = floydWarshall([[0, 3, 8, far], [far, 0, 2, far], [5, far, 0, far], [far, far, far, 0]]);
+assert.deepEqual(distance, [[0, 3, 5, far], [7, 0, 2, far], [5, 8, 0, far], [far, far, far, 0]]);
+```
+
+### Rust
+
+```rust
+/// Turns a matrix of edge weights into shortest distances. None means no path.
+fn floyd_warshall(distance: &mut [Vec<Option<i32>>]) {
+    let count = distance.len();
+    for stop in 0..count {
+        for start in 0..count {
+            for end in 0..count {
+                if let (Some(first), Some(second)) = (distance[start][stop], distance[stop][end]) {
+                    let through = first + second;
+                    if distance[start][end].is_none_or(|known| through < known) {
+                        distance[start][end] = Some(through);
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn main() {
+    let mut distance = vec![
+        vec![Some(0), Some(3), Some(8), None],
+        vec![None, Some(0), Some(2), None],
+        vec![Some(5), None, Some(0), None],
+        vec![None, None, None, Some(0)],
+    ];
+    floyd_warshall(&mut distance);
+    assert_eq!(distance[0], [Some(0), Some(3), Some(5), None]);
+    assert_eq!((distance[1][0], distance[2][1]), (Some(7), Some(8)));
+}
+```
+
 ## Variants
 
 - **Transitive closure (Warshall)**: store true or false, with `reach[i][j] or (reach[i][k] and reach[k][j])`. Bit sets make it much faster.

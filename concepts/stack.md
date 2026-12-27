@@ -233,7 +233,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 Check(Brackets.IsBalanced("{[()]}") && Brackets.IsBalanced(""));

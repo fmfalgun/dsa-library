@@ -267,7 +267,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 var list = new SinglyLinkedList();

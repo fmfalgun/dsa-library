@@ -279,7 +279,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 var squares = new HashTable<string, int>();

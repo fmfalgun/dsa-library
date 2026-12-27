@@ -298,7 +298,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 Node? root = null;

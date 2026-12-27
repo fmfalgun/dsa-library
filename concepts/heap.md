@@ -274,7 +274,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 var heap = new MinHeap([9, 5, 4, 2]);

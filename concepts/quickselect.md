@@ -85,6 +85,266 @@ assert kth_smallest([3, 1, 3, 3], 2) == 3
 
 The copy costs O(n) space. Work directly on the input if changing it is allowed.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+/* Swaps two items. */
+static void swap(int *first, int *second) {
+    int saved = *first;
+    *first = *second;
+    *second = saved;
+}
+
+/* Returns the item that sorting would put at position target; reorders values. */
+int quickselect(int *values, size_t count, size_t target) {
+    size_t low = 0, high = count - 1;
+    for (;;) {
+        swap(&values[low + (high - low) / 2], &values[high]); /* the pivot waits at the end */
+        size_t boundary = low;
+        for (size_t index = low; index < high; index++)
+            if (values[index] < values[high]) swap(&values[index], &values[boundary++]);
+        swap(&values[boundary], &values[high]);
+        if (boundary == target) return values[boundary];
+        if (boundary < target) low = boundary + 1;
+        else high = boundary - 1;
+    }
+}
+
+int main(void) {
+    int expected[] = {2, 4, 5, 7, 9};
+    for (size_t target = 0; target < 5; target++) {
+        int values[] = {7, 2, 9, 4, 5};
+        assert(quickselect(values, 5, target) == expected[target]);
+    }
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+/// Returns the item that sorting would put at position target.
+int quickselect(std::vector<int> values, std::size_t target) {
+    std::size_t low = 0, high = values.size() - 1;
+    while (true) {
+        std::swap(values[low + (high - low) / 2], values[high]);  // the pivot waits at the end
+        std::size_t boundary = low;
+        for (std::size_t index = low; index < high; ++index)
+            if (values[index] < values[high]) std::swap(values[index], values[boundary++]);
+        std::swap(values[boundary], values[high]);
+        if (boundary == target) return values[boundary];
+        if (boundary < target) low = boundary + 1;
+        else high = boundary - 1;
+    }
+}
+
+int main() {
+    std::vector<int> values{7, 2, 9, 4, 5}, sorted{2, 4, 5, 7, 9};
+    for (std::size_t target = 0; target < 5; ++target) assert(quickselect(values, target) == sorted[target]);
+    // In real code, use std::nth_element.
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+int[] sorted = [2, 4, 5, 7, 9];
+for (var target = 0; target < 5; target++) Check(Quickselect([7, 2, 9, 4, 5], target) == sorted[target]);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the item that sorting would put at position target; reorders values.
+    public static int Quickselect(int[] values, int target)
+    {
+        int low = 0, high = values.Length - 1;
+        while (true)
+        {
+            Swap(values, Random.Shared.Next(low, high + 1), high); // the pivot waits at the end
+            var boundary = low;
+            for (var index = low; index < high; index++)
+                if (values[index] < values[high]) Swap(values, index, boundary++);
+            Swap(values, boundary, high);
+            if (boundary == target) return values[boundary];
+            if (boundary < target) low = boundary + 1;
+            else high = boundary - 1;
+        }
+    }
+
+    // Exchanges two items.
+    private static void Swap(int[] values, int first, int second) =>
+        (values[first], values[second]) = (values[second], values[first]);
+}
+```
+
+### Go
+
+```go
+package main
+
+// quickselect returns the item that sorting would put at position target; it reorders values.
+func quickselect(values []int, target int) int {
+	low, high := 0, len(values)-1
+	for {
+		middle := low + (high-low)/2
+		values[middle], values[high] = values[high], values[middle] // the pivot waits at the end
+		boundary := low
+		for index := low; index < high; index++ {
+			if values[index] < values[high] {
+				values[index], values[boundary] = values[boundary], values[index]
+				boundary++
+			}
+		}
+		values[boundary], values[high] = values[high], values[boundary]
+		switch {
+		case boundary == target:
+			return values[boundary]
+		case boundary < target:
+			low = boundary + 1
+		default:
+			high = boundary - 1
+		}
+	}
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	for target, expected := range []int{2, 4, 5, 7, 9} {
+		check(quickselect([]int{7, 2, 9, 4, 5}, target) == expected)
+	}
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the item that sorting would put at position target; reorders values. */
+    static int quickselect(int[] values, int target) {
+        int low = 0;
+        int high = values.length - 1;
+        while (true) {
+            swap(values, low + (high - low) / 2, high); // the pivot waits at the end
+            int boundary = low;
+            for (int index = low; index < high; index++) {
+                if (values[index] < values[high]) swap(values, index, boundary++);
+            }
+            swap(values, boundary, high);
+            if (boundary == target) return values[boundary];
+            if (boundary < target) low = boundary + 1;
+            else high = boundary - 1;
+        }
+    }
+
+    /** Exchanges two items. */
+    private static void swap(int[] values, int first, int second) {
+        int saved = values[first];
+        values[first] = values[second];
+        values[second] = saved;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        int[] sorted = {2, 4, 5, 7, 9};
+        for (int target = 0; target < 5; target++) {
+            check(quickselect(new int[] {7, 2, 9, 4, 5}, target) == sorted[target]);
+        }
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the item that sorting would put at position target; works on a copy. */
+function quickselect(input, target) {
+  const values = [...input];
+  const swap = (first, second) => {
+    [values[first], values[second]] = [values[second], values[first]];
+  };
+  let low = 0;
+  let high = values.length - 1;
+  while (true) {
+    swap(low + Math.floor(Math.random() * (high - low + 1)), high); // the pivot waits at the end
+    let boundary = low;
+    for (let index = low; index < high; index += 1) {
+      if (values[index] < values[high]) swap(index, boundary++);
+    }
+    swap(boundary, high);
+    if (boundary === target) return values[boundary];
+    if (boundary < target) low = boundary + 1;
+    else high = boundary - 1;
+  }
+}
+
+[2, 4, 5, 7, 9].forEach((expected, target) => {
+  assert.equal(quickselect([7, 2, 9, 4, 5], target), expected);
+});
+```
+
+### Rust
+
+```rust
+/// Returns the item that sorting would put at position target; reorders values.
+fn quickselect(values: &mut [i32], target: usize) -> i32 {
+    let (mut low, mut high) = (0, values.len() - 1);
+    loop {
+        values.swap(low + (high - low) / 2, high); // the pivot waits at the end
+        let mut boundary = low;
+        for index in low..high {
+            if values[index] < values[high] {
+                values.swap(index, boundary);
+                boundary += 1;
+            }
+        }
+        values.swap(boundary, high);
+        if boundary == target {
+            return values[boundary];
+        }
+        if boundary < target {
+            low = boundary + 1;
+        } else {
+            high = boundary - 1;
+        }
+    }
+}
+
+fn main() {
+    for (target, expected) in [2, 4, 5, 7, 9].into_iter().enumerate() {
+        assert_eq!(quickselect(&mut [7, 2, 9, 4, 5], target), expected);
+    }
+    // In real code, use select_nth_unstable.
+}
+```
+
 ## Variants
 
 - **Median of medians**: groups of 5, take each group's median, and use the median of those as pivot. At least about 30% of items are removed each round, which gives O(n) in the worst case: T(n) <= T(n/5) + T(7n/10) + O(n).

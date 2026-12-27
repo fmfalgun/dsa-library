@@ -133,7 +133,7 @@ int main() {
 }
 ```
 
-### C#
+### C# (.NET)
 
 ```csharp
 var values = Enumerable.Range(0, 300).Select(index => index * 37 % 101).ToArray();

@@ -128,6 +128,233 @@ assert smallest_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5) == 15
 
 In real Python code, use `bisect.bisect_left` and `bisect.bisect_right`.
 
+The same idea in other languages follows. Each program is complete and checks itself.
+
+### C
+
+```c
+#include <assert.h>
+#include <stddef.h>
+
+/* Returns the index of the first item >= target in sorted values, or count. */
+size_t lower_bound(const int *values, size_t count, int target) {
+    size_t low = 0, high = count;
+    while (low < high) {
+        size_t middle = low + (high - low) / 2; /* low + high could overflow */
+        if (values[middle] < target) low = middle + 1;
+        else high = middle;
+    }
+    return low;
+}
+
+/* Returns an index of target in sorted values, or -1. */
+long binary_search(const int *values, size_t count, int target) {
+    size_t index = lower_bound(values, count, target);
+    return index < count && values[index] == target ? (long)index : -1;
+}
+
+int main(void) {
+    int values[] = {1, 2, 2, 2, 3, 8};
+    assert(lower_bound(values, 6, 2) == 1 && lower_bound(values, 6, 3) == 4 && lower_bound(values, 6, 9) == 6);
+    assert(binary_search(values, 6, 8) == 5 && binary_search(values, 6, 4) == -1);
+    return 0;
+}
+```
+
+### C++
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+/// Returns the first position in [low, high) where condition is true, else high.
+template <typename Condition>
+long long first_true(long long low, long long high, Condition condition) {
+    while (low < high) {
+        long long middle = low + (high - low) / 2;
+        if (condition(middle)) high = middle;
+        else low = middle + 1;
+    }
+    return low;
+}
+
+int main() {
+    std::vector<int> values{1, 2, 2, 2, 3, 8};
+    auto lower = first_true(0, values.size(), [&](auto index) { return values[index] >= 2; });
+    auto upper = first_true(0, values.size(), [&](auto index) { return values[index] > 2; });
+    assert(lower == 1 && upper == 4);
+    assert(std::lower_bound(values.begin(), values.end(), 2) - values.begin() == lower);
+    // Binary search on the answer: the smallest x with x * x >= 1000.
+    assert(first_true(0, 1000, [](auto x) { return x * x >= 1000; }) == 32);
+}
+```
+
+### C# (.NET)
+
+```csharp
+using static Algorithms;
+
+int[] values = [1, 2, 2, 2, 3, 8];
+Check(FirstTrue(0, 6, index => values[index] >= 2) == 1);
+Check(FirstTrue(0, 6, index => values[index] > 2) == 4);
+Check(BinarySearch(values, 8) == 5 && BinarySearch(values, 4) == -1);
+
+// Throws when a condition does not hold.
+static void Check(bool condition)
+{
+    if (!condition) throw new Exception("check failed");
+}
+
+static class Algorithms
+{
+    // Returns the first position in [low, high) where condition is true, else high.
+    public static int FirstTrue(int low, int high, Func<int, bool> condition)
+    {
+        while (low < high)
+        {
+            var middle = low + (high - low) / 2;
+            if (condition(middle)) high = middle;
+            else low = middle + 1;
+        }
+        return low;
+    }
+
+    // Returns an index of target in sorted values, or -1.
+    public static int BinarySearch(int[] values, int target)
+    {
+        var index = FirstTrue(0, values.Length, place => values[place] >= target);
+        return index < values.Length && values[index] == target ? index : -1;
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import "slices"
+
+// firstTrue returns the first position in [low, high) where condition is true, else high.
+func firstTrue(low, high int, condition func(int) bool) int {
+	for low < high {
+		middle := low + (high-low)/2
+		if condition(middle) {
+			high = middle
+		} else {
+			low = middle + 1
+		}
+	}
+	return low
+}
+
+// check panics when a condition does not hold.
+func check(condition bool) {
+	if !condition {
+		panic("check failed")
+	}
+}
+
+func main() {
+	values := []int{1, 2, 2, 2, 3, 8}
+	lower := firstTrue(0, len(values), func(index int) bool { return values[index] >= 2 })
+	upper := firstTrue(0, len(values), func(index int) bool { return values[index] > 2 })
+	check(lower == 1 && upper == 4)
+	library, found := slices.BinarySearch(values, 2)
+	check(library == lower && found)
+}
+```
+
+### Java
+
+```java
+public class Main {
+    /** Returns the index of the first item >= target in sorted values, or the length. */
+    static int lowerBound(int[] values, int target) {
+        int low = 0;
+        int high = values.length;
+        while (low < high) {
+            int middle = low + (high - low) / 2; // low + high could overflow
+            if (values[middle] < target) low = middle + 1;
+            else high = middle;
+        }
+        return low;
+    }
+
+    /** Returns an index of target in sorted values, or -1. */
+    static int binarySearch(int[] values, int target) {
+        int index = lowerBound(values, target);
+        return index < values.length && values[index] == target ? index : -1;
+    }
+
+    /** Throws when a condition does not hold. */
+    static void check(boolean condition) {
+        if (!condition) throw new AssertionError("check failed");
+    }
+
+    public static void main(String[] args) {
+        int[] values = {1, 2, 2, 2, 3, 8};
+        check(lowerBound(values, 2) == 1 && lowerBound(values, 3) == 4 && lowerBound(values, 9) == 6);
+        check(binarySearch(values, 8) == 5 && binarySearch(values, 4) == -1);
+    }
+}
+```
+
+### JavaScript
+
+```javascript
+import assert from 'node:assert/strict';
+
+/** Returns the first position in [low, high) where condition is true, else high. */
+function firstTrue(low, high, condition) {
+  while (low < high) {
+    const middle = low + Math.floor((high - low) / 2);
+    if (condition(middle)) high = middle;
+    else low = middle + 1;
+  }
+  return low;
+}
+
+/** Returns an index of target in sorted values, or -1. */
+function binarySearch(values, target) {
+  const index = firstTrue(0, values.length, (place) => values[place] >= target);
+  return values[index] === target ? index : -1;
+}
+
+const values = [1, 2, 2, 2, 3, 8];
+assert.equal(firstTrue(0, 6, (index) => values[index] >= 2), 1);
+assert.equal(firstTrue(0, 6, (index) => values[index] > 2), 4);
+assert.equal(binarySearch(values, 8), 5);
+assert.equal(binarySearch(values, 4), -1);
+```
+
+### Rust
+
+```rust
+/// Returns the first position in [low, high) where condition is true, else high.
+fn first_true(mut low: usize, mut high: usize, condition: impl Fn(usize) -> bool) -> usize {
+    while low < high {
+        let middle = low + (high - low) / 2;
+        if condition(middle) {
+            high = middle;
+        } else {
+            low = middle + 1;
+        }
+    }
+    low
+}
+
+fn main() {
+    let values = [1, 2, 2, 2, 3, 8];
+    let lower = first_true(0, values.len(), |index| values[index] >= 2);
+    let upper = first_true(0, values.len(), |index| values[index] > 2);
+    assert_eq!((lower, upper), (1, 4));
+    assert_eq!(values.partition_point(|&value| value < 2), lower); // the library version
+    assert_eq!(values.binary_search(&8), Ok(5));
+}
+```
+
 ## Variants
 
 - **Rotated sorted array**: at least one half is always sorted. Check whether the target lies in that half.
