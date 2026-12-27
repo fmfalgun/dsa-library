@@ -30,7 +30,7 @@ site can fetch them directly from the browser.
 | Change | Bump | Where |
 | --- | --- | --- |
 | New items, edits to content | none (`content_hash` changes) | `api/v1/` |
-| New optional field, link type, tag, site or source | minor (1.0 to 1.1) | `api/v1/` |
+| New optional field, link type, concept type, tag, site or source | minor (1.0 to 1.1) | `api/v1/` |
 | Field removed or renamed, meaning or structure changed | major | new `api/v2/` |
 
 ## Example

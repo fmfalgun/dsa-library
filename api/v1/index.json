@@ -134,9 +134,9 @@
     "z-array": "z-algorithm",
     "z-function": "z-algorithm"
   },
-  "content_hash": "1298f518d3da6d910d82d7ae8b07adff3c4a710cc6c4a515e293fa0f88061168",
+  "content_hash": "7baddfeae4e2ecdf84baecb1c57b63a619c40b23edb08c1d6ae9d19f08a71c47",
   "counts": {
-    "concepts": 67,
+    "concepts": 73,
     "discussions": 1,
     "problems": 41
   },
@@ -1005,6 +1005,109 @@
       "type": "algorithm",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/bucket-sort.md",
+      "xrefs": []
+    },
+    "c-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "c-features"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/c-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Types, conditions, loops, functions, arrays, strings, pointers and memory in C.",
+      "tags": [
+        "c",
+        "language-basics"
+      ],
+      "title": "C basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/c-basics.md",
+      "xrefs": []
+    },
+    "c-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "c-basics"
+        ],
+        "related": [],
+        "required_by": [
+          "c-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/c-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Structs, unions, enums, function pointers, the preprocessor, bit fields of memory, and the procedural style of C.",
+      "tags": [
+        "c"
+      ],
+      "title": "C language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/c-features.md",
+      "xrefs": []
+    },
+    "c-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "c-features"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/c-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Encapsulation, polymorphism and inheritance built by hand with structs and function pointers.",
+      "tags": [
+        "c",
+        "oop"
+      ],
+      "title": "Object-oriented style in C",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/c-oop.md",
       "xrefs": []
     },
     "coin-change": {
@@ -4437,6 +4540,108 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/prim.md",
       "xrefs": []
     },
+    "python-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "python-features",
+          "python-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/python-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Values, conditions, loops, functions, collections, files and errors in Python, with the differences from C.",
+      "tags": [
+        "language-basics",
+        "python"
+      ],
+      "title": "Python basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/python-basics.md",
+      "xrefs": []
+    },
+    "python-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "python-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/python-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Comprehensions, generators, first-class functions, closures, decorators, context managers, unpacking and pattern matching.",
+      "tags": [
+        "python"
+      ],
+      "title": "Python language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/python-features.md",
+      "xrefs": []
+    },
+    "python-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "python-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/python-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Classes, attributes, inheritance, special methods, properties, dataclasses and abstract classes in Python.",
+      "tags": [
+        "oop",
+        "python"
+      ],
+      "title": "Object-oriented Python",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/python-oop.md",
+      "xrefs": []
+    },
     "queue": {
       "aliases": [
         "circular queue",
@@ -5396,7 +5601,7 @@
     }
   },
   "redirects": {},
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "tags": {
     "arrays": [
       "arrays",
@@ -5440,6 +5645,11 @@
     "bit-manipulation": [
       "bit-manipulation",
       "fenwick-tree"
+    ],
+    "c": [
+      "c-basics",
+      "c-features",
+      "c-oop"
     ],
     "combinatorics": [
       "backtracking",
@@ -5535,6 +5745,10 @@
     "interview": [
       "leetcode-0146-lru-cache"
     ],
+    "language-basics": [
+      "c-basics",
+      "python-basics"
+    ],
     "linked-lists": [
       "leetcode-0021-merge-two-sorted-lists",
       "leetcode-0023-merge-k-sorted-lists",
@@ -5562,6 +5776,10 @@
       "fast-exponentiation",
       "sieve-of-eratosthenes"
     ],
+    "oop": [
+      "c-oop",
+      "python-oop"
+    ],
     "prefix-sums": [
       "fenwick-tree",
       "leetcode-0238-product-of-array-except-self",
@@ -5571,6 +5789,11 @@
     "proofs": [
       "amortized-analysis",
       "greedy"
+    ],
+    "python": [
+      "python-basics",
+      "python-features",
+      "python-oop"
     ],
     "recursion": [
       "backtracking",

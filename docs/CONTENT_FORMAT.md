@@ -12,7 +12,7 @@ in every `TODO`. The checker reports the leftovers.
 
 | Kind | Folder | Holds | Must not hold |
 | --- | --- | --- | --- |
-| concept | `concepts/` | How a data structure, algorithm, technique, pattern, paradigm or maths idea works | Walkthroughs of specific problems |
+| concept | `concepts/` | How a data structure, algorithm, technique, pattern, paradigm, maths idea or part of a programming language works | Walkthroughs of specific problems |
 | problem | `problems/` | One problem: own-words summary, constraints, approaches, solution | Re-explanations of a concept: link it with `uses` |
 | discussion | `discussions/` | One question or insight spanning two or more items | Anything about a single item |
 
@@ -51,12 +51,18 @@ and URL patterns are in `config/sources.json`.
 ## Concept
 
 Extra fields: `type` (required: `data-structure`, `algorithm`, `technique`,
-`pattern`, `paradigm`, `math`), `aliases`, `complexity` (map of operation to
+`pattern`, `paradigm`, `math`, `language`), `aliases`, `complexity` (map of operation to
 `{time, space}`), `prerequisites`, `variant_of`, `related`.
 `status`: `stub`, `draft`, `solid`.
 
 Body sections, in order: Intuition, How it works, Operations and complexity,
 Implementation, Variants, When to use / signals in a problem, Pitfalls, Notes.
+
+Type `language` explains a part of a programming language. Its slug is
+`<language>-basics`, `<language>-features` or `<language>-oop`, it carries the
+language's tag, and its body sections are, in order: Overview, Syntax at a
+glance, Examples, Pitfalls, Notes. Every example is a complete program that
+checks itself.
 
 ## Problem
 

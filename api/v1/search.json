@@ -303,6 +303,53 @@
     "title": "Bucket sort"
   },
   {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/c-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "c-basics",
+    "status": "draft",
+    "summary": "Types, conditions, loops, functions, arrays, strings, pointers and memory in C.",
+    "tags": [
+      "c",
+      "language-basics"
+    ],
+    "title": "C basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/c-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "c-features",
+    "status": "draft",
+    "summary": "Structs, unions, enums, function pointers, the preprocessor, bit fields of memory, and the procedural style of C.",
+    "tags": [
+      "c"
+    ],
+    "title": "C language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/c-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "c-oop",
+    "status": "draft",
+    "summary": "Encapsulation, polymorphism and inheritance built by hand with structs and function pointers.",
+    "tags": [
+      "c",
+      "oop"
+    ],
+    "title": "Object-oriented style in C"
+  },
+  {
     "aliases": [
       "minimum coins"
     ],
@@ -1612,6 +1659,53 @@
       "heaps"
     ],
     "title": "Prim's algorithm"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/python-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "python-basics",
+    "status": "draft",
+    "summary": "Values, conditions, loops, functions, collections, files and errors in Python, with the differences from C.",
+    "tags": [
+      "language-basics",
+      "python"
+    ],
+    "title": "Python basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/python-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "python-features",
+    "status": "draft",
+    "summary": "Comprehensions, generators, first-class functions, closures, decorators, context managers, unpacking and pattern matching.",
+    "tags": [
+      "python"
+    ],
+    "title": "Python language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/python-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "python-oop",
+    "status": "draft",
+    "summary": "Classes, attributes, inheritance, special methods, properties, dataclasses and abstract classes in Python.",
+    "tags": [
+      "oop",
+      "python"
+    ],
+    "title": "Object-oriented Python"
   },
   {
     "aliases": [

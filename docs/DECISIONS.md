@@ -85,3 +85,9 @@ rule); each exempt directory carries a note in `README.md`.
 | 32 | `notify.yml` repo names | Derived from `base_url` of the form `https://<owner>.github.io/<repo>/` | `config/repos.json` has no owner/repo field and the spec adds none |
 | 33 | Python version | Developed on 3.14 with pinned PyYAML 6.0.2, jsonschema 4.23.0, pytest 8.3.4; CI runs 3.12 | Spec asks for 3.11 or newer |
 | 34 | Local venv | `.venv/` (gitignored) holds the pinned requirements; the hook prefers it over `python3` | System Python lacks the packages |
+
+## Language pages (2026-12-27)
+
+| # | Topic | Decision | Why |
+| --- | --- | --- | --- |
+| 35 | Programming-language pages | They are concepts of the new type `language`, not a new kind | Consumers handle kinds, folders and links; a new type needs no change in them. Schema version 1.1.0 |
