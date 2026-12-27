@@ -134,9 +134,9 @@
     "z-array": "z-algorithm",
     "z-function": "z-algorithm"
   },
-  "content_hash": "7baddfeae4e2ecdf84baecb1c57b63a619c40b23edb08c1d6ae9d19f08a71c47",
+  "content_hash": "81d1423fd9dc37298a218b531d60b92e3885d625ca6ef867ab7cb0793e195f5a",
   "counts": {
-    "concepts": 73,
+    "concepts": 82,
     "discussions": 1,
     "problems": 41
   },
@@ -1263,6 +1263,210 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/counting-sort.md",
       "xrefs": []
     },
+    "cpp-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "cpp-features",
+          "cpp-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/cpp-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Types, references, strings, vectors, loops, functions and errors in modern C++, with the differences from C.",
+      "tags": [
+        "cpp",
+        "language-basics"
+      ],
+      "title": "C++ basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/cpp-basics.md",
+      "xrefs": []
+    },
+    "cpp-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "cpp-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/cpp-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "RAII, smart pointers, move semantics, templates, lambdas and the standard algorithms of C++.",
+      "tags": [
+        "cpp"
+      ],
+      "title": "C++ language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/cpp-features.md",
+      "xrefs": []
+    },
+    "cpp-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "cpp-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/cpp-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Classes, access control, constructors, inheritance, virtual functions, abstract classes and operators in C++.",
+      "tags": [
+        "cpp",
+        "oop"
+      ],
+      "title": "Object-oriented C++",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/cpp-oop.md",
+      "xrefs": []
+    },
+    "csharp-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "csharp-features",
+          "csharp-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/csharp-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Types, conditions, loops, methods, strings, collections, null safety and errors in C#.",
+      "tags": [
+        "csharp",
+        "language-basics"
+      ],
+      "title": "C# basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/csharp-basics.md",
+      "xrefs": []
+    },
+    "csharp-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "csharp-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/csharp-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Delegates, lambdas, LINQ, iterators, async and await, records, pattern matching and extension methods in C#.",
+      "tags": [
+        "csharp"
+      ],
+      "title": "C# language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/csharp-features.md",
+      "xrefs": []
+    },
+    "csharp-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "csharp-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/csharp-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Classes, properties, inheritance, interfaces, abstract classes, generics and structs in C#.",
+      "tags": [
+        "csharp",
+        "oop"
+      ],
+      "title": "Object-oriented C#",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/csharp-oop.md",
+      "xrefs": []
+    },
     "depth-first-search": {
       "aliases": [
         "dfs"
@@ -2212,6 +2416,108 @@
       "type": "algorithm",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/insertion-sort.md",
+      "xrefs": []
+    },
+    "java-basics": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [
+          "java-features",
+          "java-oop"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/java-basics.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Types, conditions, loops, methods, strings, arrays, collections and exceptions in Java.",
+      "tags": [
+        "java",
+        "language-basics"
+      ],
+      "title": "Java basics",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/java-basics.md",
+      "xrefs": []
+    },
+    "java-features": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "java-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/java-features.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Generics, lambdas, streams, records, sealed types, pattern matching, Optional and threads in Java.",
+      "tags": [
+        "java"
+      ],
+      "title": "Java language features",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/java-features.md",
+      "xrefs": []
+    },
+    "java-oop": {
+      "aliases": [],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "java-basics"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/java-oop.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Classes, encapsulation, inheritance, interfaces, abstract classes, equality and enums in Java.",
+      "tags": [
+        "java",
+        "oop"
+      ],
+      "title": "Object-oriented Java",
+      "type": "language",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/java-oop.md",
       "xrefs": []
     },
     "kmp": {
@@ -5660,6 +5966,16 @@
       "complexity-analysis",
       "dynamic-array"
     ],
+    "cpp": [
+      "cpp-basics",
+      "cpp-features",
+      "cpp-oop"
+    ],
+    "csharp": [
+      "csharp-basics",
+      "csharp-features",
+      "csharp-oop"
+    ],
     "divide-and-conquer": [
       "divide-and-conquer",
       "merge-sort",
@@ -5745,8 +6061,16 @@
     "interview": [
       "leetcode-0146-lru-cache"
     ],
+    "java": [
+      "java-basics",
+      "java-features",
+      "java-oop"
+    ],
     "language-basics": [
       "c-basics",
+      "cpp-basics",
+      "csharp-basics",
+      "java-basics",
       "python-basics"
     ],
     "linked-lists": [
@@ -5778,6 +6102,9 @@
     ],
     "oop": [
       "c-oop",
+      "cpp-oop",
+      "csharp-oop",
+      "java-oop",
       "python-oop"
     ],
     "prefix-sums": [

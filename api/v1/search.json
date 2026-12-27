@@ -406,6 +406,100 @@
     "title": "Counting sort"
   },
   {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/cpp-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "cpp-basics",
+    "status": "draft",
+    "summary": "Types, references, strings, vectors, loops, functions and errors in modern C++, with the differences from C.",
+    "tags": [
+      "cpp",
+      "language-basics"
+    ],
+    "title": "C++ basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/cpp-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "cpp-features",
+    "status": "draft",
+    "summary": "RAII, smart pointers, move semantics, templates, lambdas and the standard algorithms of C++.",
+    "tags": [
+      "cpp"
+    ],
+    "title": "C++ language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/cpp-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "cpp-oop",
+    "status": "draft",
+    "summary": "Classes, access control, constructors, inheritance, virtual functions, abstract classes and operators in C++.",
+    "tags": [
+      "cpp",
+      "oop"
+    ],
+    "title": "Object-oriented C++"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/csharp-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "csharp-basics",
+    "status": "draft",
+    "summary": "Types, conditions, loops, methods, strings, collections, null safety and errors in C#.",
+    "tags": [
+      "csharp",
+      "language-basics"
+    ],
+    "title": "C# basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/csharp-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "csharp-features",
+    "status": "draft",
+    "summary": "Delegates, lambdas, LINQ, iterators, async and await, records, pattern matching and extension methods in C#.",
+    "tags": [
+      "csharp"
+    ],
+    "title": "C# language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/csharp-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "csharp-oop",
+    "status": "draft",
+    "summary": "Classes, properties, inheritance, interfaces, abstract classes, generics and structs in C#.",
+    "tags": [
+      "csharp",
+      "oop"
+    ],
+    "title": "Object-oriented C#"
+  },
+  {
     "aliases": [
       "dfs"
     ],
@@ -731,6 +825,53 @@
       "sorting"
     ],
     "title": "Insertion sort"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/java-basics.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "java-basics",
+    "status": "draft",
+    "summary": "Types, conditions, loops, methods, strings, arrays, collections and exceptions in Java.",
+    "tags": [
+      "java",
+      "language-basics"
+    ],
+    "title": "Java basics"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/java-features.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "java-features",
+    "status": "draft",
+    "summary": "Generics, lambdas, streams, records, sealed types, pattern matching, Optional and threads in Java.",
+    "tags": [
+      "java"
+    ],
+    "title": "Java language features"
+  },
+  {
+    "aliases": [],
+    "kind": "concept",
+    "path": "concepts/java-oop.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "java-oop",
+    "status": "draft",
+    "summary": "Classes, encapsulation, inheritance, interfaces, abstract classes, equality and enums in Java.",
+    "tags": [
+      "java",
+      "oop"
+    ],
+    "title": "Object-oriented Java"
   },
   {
     "aliases": [
