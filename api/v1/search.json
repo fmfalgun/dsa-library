@@ -54,6 +54,25 @@
   },
   {
     "aliases": [
+      "bellman-ford shortest path"
+    ],
+    "kind": "concept",
+    "path": "concepts/bellman-ford.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "bellman-ford",
+    "status": "draft",
+    "summary": "Finds shortest paths from one source with negative weights allowed, and detects negative cycles, in O(VE).",
+    "tags": [
+      "dynamic-programming",
+      "graphs",
+      "shortest-paths"
+    ],
+    "title": "Bellman-Ford algorithm"
+  },
+  {
+    "aliases": [
       "binary search on the answer",
       "lower bound",
       "upper bound"
@@ -113,6 +132,44 @@
       "trees"
     ],
     "title": "Binary tree and traversals"
+  },
+  {
+    "aliases": [
+      "bfs"
+    ],
+    "kind": "concept",
+    "path": "concepts/breadth-first-search.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "breadth-first-search",
+    "status": "draft",
+    "summary": "Explores a graph level by level with a queue, which finds shortest paths when all edges cost the same.",
+    "tags": [
+      "graphs",
+      "searching",
+      "shortest-paths"
+    ],
+    "title": "Breadth-first search"
+  },
+  {
+    "aliases": [
+      "critical connections",
+      "cut edges",
+      "cut vertices"
+    ],
+    "kind": "concept",
+    "path": "concepts/bridges-and-articulation-points.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "bridges-and-articulation-points",
+    "status": "draft",
+    "summary": "Finds the edges and vertices whose removal disconnects an undirected graph, with a single depth-first search.",
+    "tags": [
+      "graphs"
+    ],
+    "title": "Bridges and articulation points"
   },
   {
     "aliases": [
@@ -206,6 +263,45 @@
   },
   {
     "aliases": [
+      "dfs"
+    ],
+    "kind": "concept",
+    "path": "concepts/depth-first-search.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "depth-first-search",
+    "status": "draft",
+    "summary": "Follows one path as deep as possible before backing up; the basis for cycle detection, ordering and connectivity.",
+    "tags": [
+      "graphs",
+      "recursion",
+      "searching"
+    ],
+    "title": "Depth-first search"
+  },
+  {
+    "aliases": [
+      "dijkstra shortest path"
+    ],
+    "kind": "concept",
+    "path": "concepts/dijkstra.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "dijkstra",
+    "status": "draft",
+    "summary": "Finds shortest paths from one source when edge weights are not negative, always settling the closest vertex next.",
+    "tags": [
+      "graphs",
+      "greedy",
+      "heaps",
+      "shortest-paths"
+    ],
+    "title": "Dijkstra's algorithm"
+  },
+  {
+    "aliases": [
       "divide and conquer algorithm"
     ],
     "kind": "concept",
@@ -259,6 +355,26 @@
       "recursion"
     ],
     "title": "Dynamic programming"
+  },
+  {
+    "aliases": [
+      "all-pairs shortest paths"
+    ],
+    "kind": "concept",
+    "path": "concepts/floyd-warshall.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "floyd-warshall",
+    "status": "draft",
+    "summary": "Finds shortest paths between all pairs of vertices with three nested loops in O(V^3), allowing negative edges.",
+    "tags": [
+      "dynamic-programming",
+      "graphs",
+      "matrices",
+      "shortest-paths"
+    ],
+    "title": "Floyd-Warshall algorithm"
   },
   {
     "aliases": [
@@ -375,6 +491,27 @@
     "title": "Insertion sort"
   },
   {
+    "aliases": [
+      "kruskal minimum spanning tree",
+      "minimum spanning tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/kruskal.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "kruskal",
+    "status": "draft",
+    "summary": "Builds a minimum spanning tree by taking edges from lightest to heaviest and skipping those that close a cycle.",
+    "tags": [
+      "graphs",
+      "greedy",
+      "sorting",
+      "union-find"
+    ],
+    "title": "Kruskal's algorithm"
+  },
+  {
     "aliases": [],
     "kind": "problem",
     "path": "problems/leetcode-0239-sliding-window-maximum.md",
@@ -429,6 +566,26 @@
   },
   {
     "aliases": [
+      "edmonds-karp",
+      "ford-fulkerson",
+      "max flow",
+      "min cut"
+    ],
+    "kind": "concept",
+    "path": "concepts/maximum-flow.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "maximum-flow",
+    "status": "draft",
+    "summary": "Finds the most that can be sent from a source to a sink through edges with limited capacity, and the matching minimum cut.",
+    "tags": [
+      "graphs"
+    ],
+    "title": "Maximum flow"
+  },
+  {
+    "aliases": [
       "mergesort"
     ],
     "kind": "concept",
@@ -464,6 +621,25 @@
       "stacks-queues"
     ],
     "title": "Monotonic deque"
+  },
+  {
+    "aliases": [
+      "prim minimum spanning tree"
+    ],
+    "kind": "concept",
+    "path": "concepts/prim.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "prim",
+    "status": "draft",
+    "summary": "Grows a minimum spanning tree from one vertex by always adding the lightest edge that reaches a new vertex.",
+    "tags": [
+      "graphs",
+      "greedy",
+      "heaps"
+    ],
+    "title": "Prim's algorithm"
   },
   {
     "aliases": [
@@ -615,6 +791,43 @@
   },
   {
     "aliases": [
+      "kosaraju's algorithm",
+      "scc",
+      "tarjan's scc algorithm"
+    ],
+    "kind": "concept",
+    "path": "concepts/strongly-connected-components.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "strongly-connected-components",
+    "status": "draft",
+    "summary": "Groups the vertices of a directed graph so that within each group every vertex can reach every other, in O(V + E).",
+    "tags": [
+      "graphs"
+    ],
+    "title": "Strongly connected components"
+  },
+  {
+    "aliases": [
+      "kahn's algorithm",
+      "topological ordering"
+    ],
+    "kind": "concept",
+    "path": "concepts/topological-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "topological-sort",
+    "status": "draft",
+    "summary": "Orders the vertices of a directed acyclic graph so that every edge points forward; possible only without cycles.",
+    "tags": [
+      "graphs"
+    ],
+    "title": "Topological sort"
+  },
+  {
+    "aliases": [
       "two pointer technique"
     ],
     "kind": "concept",
@@ -630,5 +843,25 @@
       "two-pointers"
     ],
     "title": "Two pointers"
+  },
+  {
+    "aliases": [
+      "disjoint set union",
+      "disjoint-set forest",
+      "dsu"
+    ],
+    "kind": "concept",
+    "path": "concepts/union-find.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "union-find",
+    "status": "draft",
+    "summary": "Keeps items in disjoint groups and answers \"are these two connected?\" in almost constant time while groups merge.",
+    "tags": [
+      "graphs",
+      "union-find"
+    ],
+    "title": "Union-find"
   }
 ]

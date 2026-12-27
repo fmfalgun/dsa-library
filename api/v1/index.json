@@ -2,10 +2,13 @@
   "aliases": {
     "adjacency list": "graph-representation",
     "adjacency matrix": "graph-representation",
+    "all-pairs shortest paths": "floyd-warshall",
     "amortised analysis": "amortized-analysis",
     "amortized cost": "amortized-analysis",
     "array": "arrays",
     "asymptotic analysis": "complexity-analysis",
+    "bellman-ford shortest path": "bellman-ford",
+    "bfs": "breadth-first-search",
     "big-o notation": "complexity-analysis",
     "bin sort": "bucket-sort",
     "binary heap": "heap",
@@ -14,14 +17,24 @@
     "bst": "binary-search-tree",
     "circular linked list": "linked-list",
     "circular queue": "queue",
+    "critical connections": "bridges-and-articulation-points",
+    "cut edges": "bridges-and-articulation-points",
+    "cut vertices": "bridges-and-articulation-points",
     "deque": "queue",
+    "dfs": "depth-first-search",
     "dictionary": "hash-table",
     "digital sort": "radix-sort",
+    "dijkstra shortest path": "dijkstra",
+    "disjoint set union": "union-find",
+    "disjoint-set forest": "union-find",
     "divide and conquer algorithm": "divide-and-conquer",
     "doubly linked list": "linked-list",
     "dp": "dynamic-programming",
+    "dsu": "union-find",
     "edge list": "graph-representation",
+    "edmonds-karp": "maximum-flow",
     "fifo": "queue",
+    "ford-fulkerson": "maximum-flow",
     "graph": "graph-representation",
     "greedy approach": "greedy",
     "greedy choice": "greedy",
@@ -31,42 +44,52 @@
     "heapsort": "heap-sort",
     "hoare's selection algorithm": "quickselect",
     "inorder traversal": "binary-tree",
+    "kahn's algorithm": "topological-sort",
+    "kosaraju's algorithm": "strongly-connected-components",
+    "kruskal minimum spanning tree": "kruskal",
     "level-order traversal": "binary-tree",
     "lifo": "stack",
     "list (fixed-size)": "arrays",
     "lower bound": "binary-search",
     "lsd radix sort": "radix-sort",
+    "max flow": "maximum-flow",
     "max-heap": "heap",
     "mergesort": "merge-sort",
+    "min cut": "maximum-flow",
     "min-heap": "heap",
     "minimum coins": "coin-change",
+    "minimum spanning tree": "kruskal",
     "monotone queue": "monotonic-deque",
     "moving window": "sliding-window",
     "msd radix sort": "radix-sort",
     "partition-exchange sort": "quick-sort",
     "postorder traversal": "binary-tree",
     "preorder traversal": "binary-tree",
+    "prim minimum spanning tree": "prim",
     "priority queue": "heap",
     "quicksort": "quick-sort",
     "recursive function": "recursion",
     "resizable array": "dynamic-array",
     "ring buffer": "queue",
+    "scc": "strongly-connected-components",
     "select sort": "selection-sort",
     "selection algorithm": "quickselect",
     "sequential search": "linear-search",
     "singly linked list": "linked-list",
     "sinking sort": "bubble-sort",
     "straight insertion": "insertion-sort",
+    "tarjan's scc algorithm": "strongly-connected-components",
     "time complexity": "complexity-analysis",
+    "topological ordering": "topological-sort",
     "tree traversal": "binary-tree",
     "two pointer technique": "two-pointers",
     "ultra sort": "counting-sort",
     "upper bound": "binary-search",
     "vector": "dynamic-array"
   },
-  "content_hash": "1fbecb200eff0a89784099db3e95d429d890cc0a37c72ff53393ede26c0d5b03",
+  "content_hash": "0fb3f42cf9c33b971363c5629fe056d27f5d42512b61ab059fd77afe76155a24",
   "counts": {
-    "concepts": 32,
+    "concepts": 44,
     "discussions": 1,
     "problems": 1
   },
@@ -123,7 +146,8 @@
         ],
         "required_by": [
           "dynamic-array",
-          "hash-table"
+          "hash-table",
+          "union-find"
         ],
         "used_by": [],
         "variant_of": null,
@@ -186,7 +210,8 @@
           "queue",
           "selection-sort",
           "sliding-window",
-          "two-pointers"
+          "two-pointers",
+          "union-find"
         ],
         "used_by": [],
         "variant_of": null,
@@ -208,6 +233,56 @@
       "type": "data-structure",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/arrays.md",
+      "xrefs": []
+    },
+    "bellman-ford": {
+      "aliases": [
+        "bellman-ford shortest path"
+      ],
+      "complexity": {
+        "best": {
+          "space": "O(V)",
+          "time": "O(E)"
+        },
+        "worst": {
+          "space": "O(V)",
+          "time": "O(V * E)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-programming",
+          "graph-representation"
+        ],
+        "related": [
+          "dijkstra",
+          "floyd-warshall"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/bellman-ford.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds shortest paths from one source with negative weights allowed, and detects negative cycles, in O(VE).",
+      "tags": [
+        "dynamic-programming",
+        "graphs",
+        "shortest-paths"
+      ],
+      "title": "Bellman-Ford algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/bellman-ford.md",
       "xrefs": []
     },
     "binary-search": {
@@ -380,6 +455,102 @@
       "type": "data-structure",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/binary-tree.md",
+      "xrefs": []
+    },
+    "breadth-first-search": {
+      "aliases": [
+        "bfs"
+      ],
+      "complexity": {
+        "adjacency-list": {
+          "space": "O(V)",
+          "time": "O(V + E)"
+        },
+        "adjacency-matrix": {
+          "space": "O(V)",
+          "time": "O(V^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "graph-representation",
+          "queue"
+        ],
+        "related": [
+          "depth-first-search",
+          "dijkstra"
+        ],
+        "required_by": [
+          "maximum-flow"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/breadth-first-search.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Explores a graph level by level with a queue, which finds shortest paths when all edges cost the same.",
+      "tags": [
+        "graphs",
+        "searching",
+        "shortest-paths"
+      ],
+      "title": "Breadth-first search",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/breadth-first-search.md",
+      "xrefs": []
+    },
+    "bridges-and-articulation-points": {
+      "aliases": [
+        "critical connections",
+        "cut edges",
+        "cut vertices"
+      ],
+      "complexity": {
+        "find-all": {
+          "space": "O(V)",
+          "time": "O(V + E)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "depth-first-search"
+        ],
+        "related": [
+          "strongly-connected-components"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/bridges-and-articulation-points.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the edges and vertices whose removal disconnects an undirected graph, with a single depth-first search.",
+      "tags": [
+        "graphs"
+      ],
+      "title": "Bridges and articulation points",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/bridges-and-articulation-points.md",
       "xrefs": []
     },
     "bubble-sort": {
@@ -632,6 +803,118 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/counting-sort.md",
       "xrefs": []
     },
+    "depth-first-search": {
+      "aliases": [
+        "dfs"
+      ],
+      "complexity": {
+        "adjacency-list": {
+          "space": "O(V)",
+          "time": "O(V + E)"
+        },
+        "adjacency-matrix": {
+          "space": "O(V)",
+          "time": "O(V^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "graph-representation",
+          "recursion",
+          "stack"
+        ],
+        "related": [
+          "breadth-first-search"
+        ],
+        "required_by": [
+          "bridges-and-articulation-points",
+          "strongly-connected-components",
+          "topological-sort"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/depth-first-search.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Follows one path as deep as possible before backing up; the basis for cycle detection, ordering and connectivity.",
+      "tags": [
+        "graphs",
+        "recursion",
+        "searching"
+      ],
+      "title": "Depth-first search",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/depth-first-search.md",
+      "xrefs": []
+    },
+    "dijkstra": {
+      "aliases": [
+        "dijkstra shortest path"
+      ],
+      "complexity": {
+        "array": {
+          "space": "O(V)",
+          "time": "O(V^2)"
+        },
+        "binary-heap": {
+          "space": "O(V + E)",
+          "time": "O((V + E) log V)"
+        },
+        "fibonacci-heap": {
+          "space": "O(V)",
+          "time": "O(E + V log V)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "graph-representation",
+          "greedy",
+          "heap"
+        ],
+        "related": [
+          "bellman-ford",
+          "breadth-first-search",
+          "floyd-warshall",
+          "prim"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/dijkstra.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds shortest paths from one source when edge weights are not negative, always settling the closest vertex next.",
+      "tags": [
+        "graphs",
+        "greedy",
+        "heaps",
+        "shortest-paths"
+      ],
+      "title": "Dijkstra's algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/dijkstra.md",
+      "xrefs": []
+    },
     "divide-and-conquer": {
       "aliases": [
         "divide and conquer algorithm"
@@ -753,7 +1036,9 @@
           "greedy"
         ],
         "required_by": [
-          "coin-change"
+          "bellman-ford",
+          "coin-change",
+          "floyd-warshall"
         ],
         "used_by": [],
         "variant_of": null,
@@ -774,6 +1059,53 @@
       "type": "paradigm",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/dynamic-programming.md",
+      "xrefs": []
+    },
+    "floyd-warshall": {
+      "aliases": [
+        "all-pairs shortest paths"
+      ],
+      "complexity": {
+        "all-pairs": {
+          "space": "O(V^2)",
+          "time": "O(V^3)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-programming",
+          "graph-representation"
+        ],
+        "related": [
+          "bellman-ford",
+          "dijkstra"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/floyd-warshall.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds shortest paths between all pairs of vertices with three nested loops in O(V^3), allowing negative edges.",
+      "tags": [
+        "dynamic-programming",
+        "graphs",
+        "matrices",
+        "shortest-paths"
+      ],
+      "title": "Floyd-Warshall algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/floyd-warshall.md",
       "xrefs": []
     },
     "graph-representation": {
@@ -812,9 +1144,18 @@
           "linked-list"
         ],
         "related": [
-          "binary-tree"
+          "binary-tree",
+          "union-find"
         ],
-        "required_by": [],
+        "required_by": [
+          "bellman-ford",
+          "breadth-first-search",
+          "depth-first-search",
+          "dijkstra",
+          "floyd-warshall",
+          "kruskal",
+          "prim"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -853,7 +1194,11 @@
           "coin-change",
           "dynamic-programming"
         ],
-        "required_by": [],
+        "required_by": [
+          "dijkstra",
+          "kruskal",
+          "prim"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -970,7 +1315,9 @@
           "quickselect"
         ],
         "required_by": [
-          "heap-sort"
+          "dijkstra",
+          "heap-sort",
+          "prim"
         ],
         "used_by": [],
         "variant_of": null,
@@ -1099,6 +1446,54 @@
       "type": "algorithm",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/insertion-sort.md",
+      "xrefs": []
+    },
+    "kruskal": {
+      "aliases": [
+        "kruskal minimum spanning tree",
+        "minimum spanning tree"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(V + E)",
+          "time": "O(E log E)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "graph-representation",
+          "greedy",
+          "union-find"
+        ],
+        "related": [
+          "prim"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/kruskal.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Builds a minimum spanning tree by taking edges from lightest to heaviest and skipping those that close a cycle.",
+      "tags": [
+        "graphs",
+        "greedy",
+        "sorting",
+        "union-find"
+      ],
+      "title": "Kruskal's algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/kruskal.md",
       "xrefs": []
     },
     "leetcode-0239-sliding-window-maximum": {
@@ -1265,6 +1660,53 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/linked-list.md",
       "xrefs": []
     },
+    "maximum-flow": {
+      "aliases": [
+        "edmonds-karp",
+        "ford-fulkerson",
+        "max flow",
+        "min cut"
+      ],
+      "complexity": {
+        "edmonds-karp": {
+          "space": "O(V^2)",
+          "time": "O(V * E^2)"
+        },
+        "ford-fulkerson": {
+          "space": "O(V^2)",
+          "time": "O(E * F)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "breadth-first-search"
+        ],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/maximum-flow.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the most that can be sent from a source to a sink through edges with limited capacity, and the matching minimum cut.",
+      "tags": [
+        "graphs"
+      ],
+      "title": "Maximum flow",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/maximum-flow.md",
+      "xrefs": []
+    },
     "merge-sort": {
       "aliases": [
         "mergesort"
@@ -1370,6 +1812,61 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/monotonic-deque.md",
       "xrefs": []
     },
+    "prim": {
+      "aliases": [
+        "prim minimum spanning tree"
+      ],
+      "complexity": {
+        "array": {
+          "space": "O(V)",
+          "time": "O(V^2)"
+        },
+        "binary-heap": {
+          "space": "O(V + E)",
+          "time": "O(E log V)"
+        },
+        "fibonacci-heap": {
+          "space": "O(V)",
+          "time": "O(E + V log V)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "graph-representation",
+          "greedy",
+          "heap"
+        ],
+        "related": [
+          "dijkstra",
+          "kruskal"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/prim.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Grows a minimum spanning tree from one vertex by always adding the lightest edge that reaches a new vertex.",
+      "tags": [
+        "graphs",
+        "greedy",
+        "heaps"
+      ],
+      "title": "Prim's algorithm",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/prim.md",
+      "xrefs": []
+    },
     "queue": {
       "aliases": [
         "circular queue",
@@ -1410,7 +1907,9 @@
           "stack"
         ],
         "required_by": [
-          "binary-tree"
+          "binary-tree",
+          "breadth-first-search",
+          "topological-sort"
         ],
         "used_by": [],
         "variant_of": null,
@@ -1610,6 +2109,7 @@
         ],
         "required_by": [
           "binary-tree",
+          "depth-first-search",
           "divide-and-conquer"
         ],
         "used_by": [],
@@ -1766,7 +2266,9 @@
           "queue",
           "recursion"
         ],
-        "required_by": [],
+        "required_by": [
+          "depth-first-search"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -1785,6 +2287,99 @@
       "type": "data-structure",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/stack.md",
+      "xrefs": []
+    },
+    "strongly-connected-components": {
+      "aliases": [
+        "kosaraju's algorithm",
+        "scc",
+        "tarjan's scc algorithm"
+      ],
+      "complexity": {
+        "kosaraju": {
+          "space": "O(V + E)",
+          "time": "O(V + E)"
+        },
+        "tarjan": {
+          "space": "O(V)",
+          "time": "O(V + E)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "depth-first-search",
+          "topological-sort"
+        ],
+        "related": [
+          "bridges-and-articulation-points"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/strongly-connected-components.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Groups the vertices of a directed graph so that within each group every vertex can reach every other, in O(V + E).",
+      "tags": [
+        "graphs"
+      ],
+      "title": "Strongly connected components",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/strongly-connected-components.md",
+      "xrefs": []
+    },
+    "topological-sort": {
+      "aliases": [
+        "kahn's algorithm",
+        "topological ordering"
+      ],
+      "complexity": {
+        "sort": {
+          "space": "O(V)",
+          "time": "O(V + E)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "depth-first-search",
+          "queue"
+        ],
+        "related": [],
+        "required_by": [
+          "strongly-connected-components"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/topological-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Orders the vertices of a directed acyclic graph so that every edge points forward; possible only without cycles.",
+      "tags": [
+        "graphs"
+      ],
+      "title": "Topological sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/topological-sort.md",
       "xrefs": []
     },
     "two-pointers": {
@@ -1825,6 +2420,62 @@
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/two-pointers.md",
       "xrefs": []
+    },
+    "union-find": {
+      "aliases": [
+        "disjoint set union",
+        "disjoint-set forest",
+        "dsu"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(n)",
+          "time": "O(n)"
+        },
+        "find": {
+          "space": "O(1)",
+          "time": "O(alpha(n)) amortized"
+        },
+        "union": {
+          "space": "O(1)",
+          "time": "O(alpha(n)) amortized"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "amortized-analysis",
+          "arrays"
+        ],
+        "related": [
+          "graph-representation"
+        ],
+        "required_by": [
+          "kruskal"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/union-find.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Keeps items in disjoint groups and answers \"are these two connected?\" in almost constant time while groups merge.",
+      "tags": [
+        "graphs",
+        "union-find"
+      ],
+      "title": "Union-find",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/union-find.md",
+      "xrefs": []
     }
   },
   "redirects": {},
@@ -1856,29 +2507,51 @@
     ],
     "dynamic-programming": [
       "2026-11-17-why-greedy-fails-coin-change",
+      "bellman-ford",
       "coin-change",
-      "dynamic-programming"
+      "dynamic-programming",
+      "floyd-warshall"
     ],
     "graphs": [
-      "graph-representation"
+      "bellman-ford",
+      "breadth-first-search",
+      "bridges-and-articulation-points",
+      "depth-first-search",
+      "dijkstra",
+      "floyd-warshall",
+      "graph-representation",
+      "kruskal",
+      "maximum-flow",
+      "prim",
+      "strongly-connected-components",
+      "topological-sort",
+      "union-find"
     ],
     "greedy": [
       "2026-11-17-why-greedy-fails-coin-change",
       "coin-change",
-      "greedy"
+      "dijkstra",
+      "greedy",
+      "kruskal",
+      "prim"
     ],
     "hashing": [
       "hash-table"
     ],
     "heaps": [
+      "dijkstra",
       "heap",
-      "heap-sort"
+      "heap-sort",
+      "prim"
     ],
     "linked-lists": [
       "linked-list"
     ],
     "math": [
       "complexity-analysis"
+    ],
+    "matrices": [
+      "floyd-warshall"
     ],
     "proofs": [
       "amortized-analysis",
@@ -1887,6 +2560,7 @@
     "recursion": [
       "binary-tree",
       "complexity-analysis",
+      "depth-first-search",
       "divide-and-conquer",
       "dynamic-programming",
       "merge-sort",
@@ -1896,8 +2570,16 @@
     "searching": [
       "binary-search",
       "binary-search-tree",
+      "breadth-first-search",
+      "depth-first-search",
       "linear-search",
       "quickselect"
+    ],
+    "shortest-paths": [
+      "bellman-ford",
+      "breadth-first-search",
+      "dijkstra",
+      "floyd-warshall"
     ],
     "sliding-window": [
       "leetcode-0239-sliding-window-maximum",
@@ -1910,6 +2592,7 @@
       "counting-sort",
       "heap-sort",
       "insertion-sort",
+      "kruskal",
       "merge-sort",
       "quick-sort",
       "radix-sort",
@@ -1930,6 +2613,10 @@
     ],
     "two-pointers": [
       "two-pointers"
+    ],
+    "union-find": [
+      "kruskal",
+      "union-find"
     ]
   },
   "topic_keys": {
