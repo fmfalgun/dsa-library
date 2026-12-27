@@ -7,13 +7,17 @@
     "array": "arrays",
     "asymptotic analysis": "complexity-analysis",
     "big-o notation": "complexity-analysis",
+    "bin sort": "bucket-sort",
     "binary heap": "heap",
+    "binary search on the answer": "binary-search",
     "binary tree": "binary-tree",
     "bst": "binary-search-tree",
     "circular linked list": "linked-list",
     "circular queue": "queue",
     "deque": "queue",
     "dictionary": "hash-table",
+    "digital sort": "radix-sort",
+    "divide and conquer algorithm": "divide-and-conquer",
     "doubly linked list": "linked-list",
     "dp": "dynamic-programming",
     "edge list": "graph-representation",
@@ -24,30 +28,45 @@
     "growable array": "dynamic-array",
     "hash map": "hash-table",
     "hash set": "hash-table",
+    "heapsort": "heap-sort",
+    "hoare's selection algorithm": "quickselect",
     "inorder traversal": "binary-tree",
     "level-order traversal": "binary-tree",
     "lifo": "stack",
     "list (fixed-size)": "arrays",
+    "lower bound": "binary-search",
+    "lsd radix sort": "radix-sort",
     "max-heap": "heap",
+    "mergesort": "merge-sort",
     "min-heap": "heap",
     "minimum coins": "coin-change",
     "monotone queue": "monotonic-deque",
     "moving window": "sliding-window",
+    "msd radix sort": "radix-sort",
+    "partition-exchange sort": "quick-sort",
     "postorder traversal": "binary-tree",
     "preorder traversal": "binary-tree",
     "priority queue": "heap",
+    "quicksort": "quick-sort",
     "recursive function": "recursion",
     "resizable array": "dynamic-array",
     "ring buffer": "queue",
+    "select sort": "selection-sort",
+    "selection algorithm": "quickselect",
+    "sequential search": "linear-search",
     "singly linked list": "linked-list",
+    "sinking sort": "bubble-sort",
+    "straight insertion": "insertion-sort",
     "time complexity": "complexity-analysis",
     "tree traversal": "binary-tree",
     "two pointer technique": "two-pointers",
+    "ultra sort": "counting-sort",
+    "upper bound": "binary-search",
     "vector": "dynamic-array"
   },
-  "content_hash": "67508300f40ad32924497a7f0cc850875775e0e758426cba9bab6f2260761335",
+  "content_hash": "1fbecb200eff0a89784099db3e95d429d890cc0a37c72ff53393ede26c0d5b03",
   "counts": {
-    "concepts": 19,
+    "concepts": 32,
     "discussions": 1,
     "problems": 1
   },
@@ -156,10 +175,16 @@
           "linked-list"
         ],
         "required_by": [
+          "binary-search",
+          "bubble-sort",
+          "counting-sort",
           "graph-representation",
           "hash-table",
+          "insertion-sort",
+          "linear-search",
           "monotonic-deque",
           "queue",
+          "selection-sort",
           "sliding-window",
           "two-pointers"
         ],
@@ -183,6 +208,63 @@
       "type": "data-structure",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/arrays.md",
+      "xrefs": []
+    },
+    "binary-search": {
+      "aliases": [
+        "binary search on the answer",
+        "lower bound",
+        "upper bound"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "divide-and-conquer"
+        ],
+        "related": [
+          "binary-search-tree",
+          "linear-search",
+          "two-pointers"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/binary-search.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Halves a sorted range at every step to find a value or a boundary in O(log n).",
+      "tags": [
+        "arrays",
+        "binary-search",
+        "searching"
+      ],
+      "title": "Binary search",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/binary-search.md",
       "xrefs": []
     },
     "binary-search-tree": {
@@ -213,7 +295,9 @@
       "links": {
         "discussed_in": [],
         "prerequisites": [],
-        "related": [],
+        "related": [
+          "binary-search"
+        ],
         "required_by": [],
         "used_by": [],
         "variant_of": "binary-tree",
@@ -298,6 +382,110 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/binary-tree.md",
       "xrefs": []
     },
+    "bubble-sort": {
+      "aliases": [
+        "sinking sort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [
+          "insertion-sort",
+          "selection-sort"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/bubble-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Repeatedly swaps neighbours that are in the wrong order, so the largest remaining item moves to the end each pass.",
+      "tags": [
+        "sorting"
+      ],
+      "title": "Bubble sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/bubble-sort.md",
+      "xrefs": []
+    },
+    "bucket-sort": {
+      "aliases": [
+        "bin sort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(n + b)",
+          "time": "O(n + n^2/b + b)"
+        },
+        "best": {
+          "space": "O(n + b)",
+          "time": "O(n + b)"
+        },
+        "worst": {
+          "space": "O(n + b)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "insertion-sort"
+        ],
+        "related": [
+          "counting-sort",
+          "hash-table",
+          "radix-sort"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/bucket-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Spreads items into ranges, sorts each range and joins them; O(n) on average when values are evenly spread.",
+      "tags": [
+        "sorting"
+      ],
+      "title": "Bucket sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/bucket-sort.md",
+      "xrefs": []
+    },
     "coin-change": {
       "aliases": [
         "minimum coins"
@@ -360,8 +548,14 @@
           "amortized-analysis"
         ],
         "required_by": [
+          "bubble-sort",
+          "counting-sort",
+          "divide-and-conquer",
+          "insertion-sort",
+          "linear-search",
           "linked-list",
-          "recursion"
+          "recursion",
+          "selection-sort"
         ],
         "used_by": [],
         "variant_of": null,
@@ -383,6 +577,102 @@
       "type": "math",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/complexity-analysis.md",
+      "xrefs": []
+    },
+    "counting-sort": {
+      "aliases": [
+        "ultra sort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(n + k)",
+          "time": "O(n + k)"
+        },
+        "best": {
+          "space": "O(n + k)",
+          "time": "O(n + k)"
+        },
+        "worst": {
+          "space": "O(n + k)",
+          "time": "O(n + k)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [
+          "bucket-sort"
+        ],
+        "required_by": [
+          "radix-sort"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/counting-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Sorts integers from a small range by counting each value, in O(n + k) without comparisons.",
+      "tags": [
+        "sorting"
+      ],
+      "title": "Counting sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/counting-sort.md",
+      "xrefs": []
+    },
+    "divide-and-conquer": {
+      "aliases": [
+        "divide and conquer algorithm"
+      ],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "complexity-analysis",
+          "recursion"
+        ],
+        "related": [
+          "dynamic-programming"
+        ],
+        "required_by": [
+          "binary-search",
+          "merge-sort",
+          "quick-sort"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/divide-and-conquer.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Splits a problem into independent smaller problems of the same kind, solves them, and combines their answers.",
+      "tags": [
+        "divide-and-conquer",
+        "recursion"
+      ],
+      "title": "Divide and conquer",
+      "type": "paradigm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/divide-and-conquer.md",
       "xrefs": []
     },
     "dynamic-array": {
@@ -459,6 +749,7 @@
         ],
         "prerequisites": [],
         "related": [
+          "divide-and-conquer",
           "greedy"
         ],
         "required_by": [
@@ -614,7 +905,9 @@
           "arrays",
           "linked-list"
         ],
-        "related": [],
+        "related": [
+          "bucket-sort"
+        ],
         "required_by": [
           "graph-representation"
         ],
@@ -673,9 +966,12 @@
           "dynamic-array"
         ],
         "related": [
-          "queue"
+          "queue",
+          "quickselect"
         ],
-        "required_by": [],
+        "required_by": [
+          "heap-sort"
+        ],
         "used_by": [],
         "variant_of": null,
         "variants": []
@@ -695,6 +991,114 @@
       "type": "data-structure",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/heap.md",
+      "xrefs": []
+    },
+    "heap-sort": {
+      "aliases": [
+        "heapsort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n log n)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(n log n)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "heap"
+        ],
+        "related": [
+          "merge-sort",
+          "quick-sort",
+          "selection-sort"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/heap-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Builds a max-heap and repeatedly moves the largest item to the end, giving O(n log n) in place.",
+      "tags": [
+        "heaps",
+        "sorting"
+      ],
+      "title": "Heap sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/heap-sort.md",
+      "xrefs": []
+    },
+    "insertion-sort": {
+      "aliases": [
+        "straight insertion"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [
+          "bubble-sort",
+          "merge-sort",
+          "selection-sort"
+        ],
+        "required_by": [
+          "bucket-sort"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/insertion-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Grows a sorted front part by inserting each next item into its place; very fast on small or nearly sorted input.",
+      "tags": [
+        "sorting"
+      ],
+      "title": "Insertion sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/insertion-sort.md",
       "xrefs": []
     },
     "leetcode-0239-sliding-window-maximum": {
@@ -735,6 +1139,58 @@
       "title": "Sliding Window Maximum",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0239-sliding-window-maximum.md",
+      "xrefs": []
+    },
+    "linear-search": {
+      "aliases": [
+        "sequential search"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [
+          "binary-search"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/linear-search.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Checks each element in turn until the target is found or the input ends; works on unsorted data in O(n).",
+      "tags": [
+        "arrays",
+        "searching"
+      ],
+      "title": "Linear search",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/linear-search.md",
       "xrefs": []
     },
     "linked-list": {
@@ -780,6 +1236,7 @@
         "related": [
           "arrays",
           "dynamic-array",
+          "merge-sort",
           "queue",
           "stack"
         ],
@@ -806,6 +1263,61 @@
       "type": "data-structure",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/linked-list.md",
+      "xrefs": []
+    },
+    "merge-sort": {
+      "aliases": [
+        "mergesort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        },
+        "best": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        },
+        "worst": {
+          "space": "O(n)",
+          "time": "O(n log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "divide-and-conquer"
+        ],
+        "related": [
+          "heap-sort",
+          "insertion-sort",
+          "linked-list",
+          "quick-sort"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/merge-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Sorts each half recursively and merges the two sorted halves, giving a stable O(n log n) sort in every case.",
+      "tags": [
+        "divide-and-conquer",
+        "recursion",
+        "sorting"
+      ],
+      "title": "Merge sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/merge-sort.md",
       "xrefs": []
     },
     "monotonic-deque": {
@@ -920,6 +1432,166 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/queue.md",
       "xrefs": []
     },
+    "quick-sort": {
+      "aliases": [
+        "partition-exchange sort",
+        "quicksort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(log n)",
+          "time": "O(n log n)"
+        },
+        "best": {
+          "space": "O(log n)",
+          "time": "O(n log n)"
+        },
+        "worst": {
+          "space": "O(log n)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "divide-and-conquer"
+        ],
+        "related": [
+          "heap-sort",
+          "merge-sort"
+        ],
+        "required_by": [
+          "quickselect"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/quick-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Partitions items around a pivot and sorts each side recursively; O(n log n) on average with small constants.",
+      "tags": [
+        "divide-and-conquer",
+        "recursion",
+        "sorting"
+      ],
+      "title": "Quick sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/quick-sort.md",
+      "xrefs": []
+    },
+    "quickselect": {
+      "aliases": [
+        "hoare's selection algorithm",
+        "selection algorithm"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "quick-sort"
+        ],
+        "related": [
+          "heap"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/quickselect.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the k-th smallest item by partitioning like quick sort but following only one side; O(n) on average.",
+      "tags": [
+        "divide-and-conquer",
+        "searching"
+      ],
+      "title": "Quickselect",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/quickselect.md",
+      "xrefs": []
+    },
+    "radix-sort": {
+      "aliases": [
+        "digital sort",
+        "lsd radix sort",
+        "msd radix sort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(n + b)",
+          "time": "O(d(n + b))"
+        },
+        "best": {
+          "space": "O(n + b)",
+          "time": "O(d(n + b))"
+        },
+        "worst": {
+          "space": "O(n + b)",
+          "time": "O(d(n + b))"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "counting-sort"
+        ],
+        "related": [
+          "bucket-sort"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/radix-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Sorts integers or fixed-length strings one digit at a time using a stable sort for each digit, in O(d(n + b)).",
+      "tags": [
+        "sorting"
+      ],
+      "title": "Radix sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/radix-sort.md",
+      "xrefs": []
+    },
     "recursion": {
       "aliases": [
         "recursive function"
@@ -937,7 +1609,8 @@
           "stack"
         ],
         "required_by": [
-          "binary-tree"
+          "binary-tree",
+          "divide-and-conquer"
         ],
         "used_by": [],
         "variant_of": null,
@@ -957,6 +1630,59 @@
       "type": "technique",
       "updated": "2026-12-27",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/recursion.md",
+      "xrefs": []
+    },
+    "selection-sort": {
+      "aliases": [
+        "select sort"
+      ],
+      "complexity": {
+        "average": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        },
+        "best": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        },
+        "worst": {
+          "space": "O(1)",
+          "time": "O(n^2)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "complexity-analysis"
+        ],
+        "related": [
+          "bubble-sort",
+          "heap-sort",
+          "insertion-sort"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/selection-sort.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Finds the smallest remaining item and swaps it into the next position, using at most n - 1 swaps.",
+      "tags": [
+        "sorting"
+      ],
+      "title": "Selection sort",
+      "type": "algorithm",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/selection-sort.md",
       "xrefs": []
     },
     "sliding-window": {
@@ -1075,6 +1801,7 @@
           "arrays"
         ],
         "related": [
+          "binary-search",
           "sliding-window"
         ],
         "required_by": [],
@@ -1105,16 +1832,27 @@
   "tags": {
     "arrays": [
       "arrays",
+      "binary-search",
       "dynamic-array",
       "leetcode-0239-sliding-window-maximum",
+      "linear-search",
       "monotonic-deque",
       "sliding-window",
       "two-pointers"
+    ],
+    "binary-search": [
+      "binary-search"
     ],
     "complexity": [
       "amortized-analysis",
       "complexity-analysis",
       "dynamic-array"
+    ],
+    "divide-and-conquer": [
+      "divide-and-conquer",
+      "merge-sort",
+      "quick-sort",
+      "quickselect"
     ],
     "dynamic-programming": [
       "2026-11-17-why-greedy-fails-coin-change",
@@ -1133,7 +1871,8 @@
       "hash-table"
     ],
     "heaps": [
-      "heap"
+      "heap",
+      "heap-sort"
     ],
     "linked-lists": [
       "linked-list"
@@ -1148,16 +1887,33 @@
     "recursion": [
       "binary-tree",
       "complexity-analysis",
+      "divide-and-conquer",
       "dynamic-programming",
+      "merge-sort",
+      "quick-sort",
       "recursion"
     ],
     "searching": [
-      "binary-search-tree"
+      "binary-search",
+      "binary-search-tree",
+      "linear-search",
+      "quickselect"
     ],
     "sliding-window": [
       "leetcode-0239-sliding-window-maximum",
       "monotonic-deque",
       "sliding-window"
+    ],
+    "sorting": [
+      "bubble-sort",
+      "bucket-sort",
+      "counting-sort",
+      "heap-sort",
+      "insertion-sort",
+      "merge-sort",
+      "quick-sort",
+      "radix-sort",
+      "selection-sort"
     ],
     "stacks-queues": [
       "monotonic-deque",

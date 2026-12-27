@@ -54,6 +54,27 @@
   },
   {
     "aliases": [
+      "binary search on the answer",
+      "lower bound",
+      "upper bound"
+    ],
+    "kind": "concept",
+    "path": "concepts/binary-search.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "binary-search",
+    "status": "draft",
+    "summary": "Halves a sorted range at every step to find a value or a boundary in O(log n).",
+    "tags": [
+      "arrays",
+      "binary-search",
+      "searching"
+    ],
+    "title": "Binary search"
+  },
+  {
+    "aliases": [
       "bst"
     ],
     "kind": "concept",
@@ -95,6 +116,40 @@
   },
   {
     "aliases": [
+      "sinking sort"
+    ],
+    "kind": "concept",
+    "path": "concepts/bubble-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "bubble-sort",
+    "status": "draft",
+    "summary": "Repeatedly swaps neighbours that are in the wrong order, so the largest remaining item moves to the end each pass.",
+    "tags": [
+      "sorting"
+    ],
+    "title": "Bubble sort"
+  },
+  {
+    "aliases": [
+      "bin sort"
+    ],
+    "kind": "concept",
+    "path": "concepts/bucket-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "bucket-sort",
+    "status": "draft",
+    "summary": "Spreads items into ranges, sorts each range and joins them; O(n) on average when values are evenly spread.",
+    "tags": [
+      "sorting"
+    ],
+    "title": "Bucket sort"
+  },
+  {
+    "aliases": [
       "minimum coins"
     ],
     "kind": "concept",
@@ -131,6 +186,41 @@
       "recursion"
     ],
     "title": "Complexity analysis"
+  },
+  {
+    "aliases": [
+      "ultra sort"
+    ],
+    "kind": "concept",
+    "path": "concepts/counting-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "counting-sort",
+    "status": "draft",
+    "summary": "Sorts integers from a small range by counting each value, in O(n + k) without comparisons.",
+    "tags": [
+      "sorting"
+    ],
+    "title": "Counting sort"
+  },
+  {
+    "aliases": [
+      "divide and conquer algorithm"
+    ],
+    "kind": "concept",
+    "path": "concepts/divide-and-conquer.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "divide-and-conquer",
+    "status": "draft",
+    "summary": "Splits a problem into independent smaller problems of the same kind, solves them, and combines their answers.",
+    "tags": [
+      "divide-and-conquer",
+      "recursion"
+    ],
+    "title": "Divide and conquer"
   },
   {
     "aliases": [
@@ -250,6 +340,41 @@
     "title": "Heap and priority queue"
   },
   {
+    "aliases": [
+      "heapsort"
+    ],
+    "kind": "concept",
+    "path": "concepts/heap-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "heap-sort",
+    "status": "draft",
+    "summary": "Builds a max-heap and repeatedly moves the largest item to the end, giving O(n log n) in place.",
+    "tags": [
+      "heaps",
+      "sorting"
+    ],
+    "title": "Heap sort"
+  },
+  {
+    "aliases": [
+      "straight insertion"
+    ],
+    "kind": "concept",
+    "path": "concepts/insertion-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "insertion-sort",
+    "status": "draft",
+    "summary": "Grows a sorted front part by inserting each next item into its place; very fast on small or nearly sorted input.",
+    "tags": [
+      "sorting"
+    ],
+    "title": "Insertion sort"
+  },
+  {
     "aliases": [],
     "kind": "problem",
     "path": "problems/leetcode-0239-sliding-window-maximum.md",
@@ -264,6 +389,24 @@
       "sliding-window"
     ],
     "title": "Sliding Window Maximum"
+  },
+  {
+    "aliases": [
+      "sequential search"
+    ],
+    "kind": "concept",
+    "path": "concepts/linear-search.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "linear-search",
+    "status": "draft",
+    "summary": "Checks each element in turn until the target is found or the input ends; works on unsorted data in O(n).",
+    "tags": [
+      "arrays",
+      "searching"
+    ],
+    "title": "Linear search"
   },
   {
     "aliases": [
@@ -283,6 +426,25 @@
       "linked-lists"
     ],
     "title": "Linked list"
+  },
+  {
+    "aliases": [
+      "mergesort"
+    ],
+    "kind": "concept",
+    "path": "concepts/merge-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "merge-sort",
+    "status": "draft",
+    "summary": "Sorts each half recursively and merges the two sorted halves, giving a stable O(n log n) sort in every case.",
+    "tags": [
+      "divide-and-conquer",
+      "recursion",
+      "sorting"
+    ],
+    "title": "Merge sort"
   },
   {
     "aliases": [
@@ -325,6 +487,64 @@
   },
   {
     "aliases": [
+      "partition-exchange sort",
+      "quicksort"
+    ],
+    "kind": "concept",
+    "path": "concepts/quick-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "quick-sort",
+    "status": "draft",
+    "summary": "Partitions items around a pivot and sorts each side recursively; O(n log n) on average with small constants.",
+    "tags": [
+      "divide-and-conquer",
+      "recursion",
+      "sorting"
+    ],
+    "title": "Quick sort"
+  },
+  {
+    "aliases": [
+      "hoare's selection algorithm",
+      "selection algorithm"
+    ],
+    "kind": "concept",
+    "path": "concepts/quickselect.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "quickselect",
+    "status": "draft",
+    "summary": "Finds the k-th smallest item by partitioning like quick sort but following only one side; O(n) on average.",
+    "tags": [
+      "divide-and-conquer",
+      "searching"
+    ],
+    "title": "Quickselect"
+  },
+  {
+    "aliases": [
+      "digital sort",
+      "lsd radix sort",
+      "msd radix sort"
+    ],
+    "kind": "concept",
+    "path": "concepts/radix-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "radix-sort",
+    "status": "draft",
+    "summary": "Sorts integers or fixed-length strings one digit at a time using a stable sort for each digit, in O(d(n + b)).",
+    "tags": [
+      "sorting"
+    ],
+    "title": "Radix sort"
+  },
+  {
+    "aliases": [
       "recursive function"
     ],
     "kind": "concept",
@@ -339,6 +559,23 @@
       "recursion"
     ],
     "title": "Recursion"
+  },
+  {
+    "aliases": [
+      "select sort"
+    ],
+    "kind": "concept",
+    "path": "concepts/selection-sort.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "selection-sort",
+    "status": "draft",
+    "summary": "Finds the smallest remaining item and swaps it into the next position, using at most n - 1 swaps.",
+    "tags": [
+      "sorting"
+    ],
+    "title": "Selection sort"
   },
   {
     "aliases": [
