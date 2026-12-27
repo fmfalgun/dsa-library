@@ -1,23 +1,53 @@
 {
   "aliases": {
+    "adjacency list": "graph-representation",
+    "adjacency matrix": "graph-representation",
     "amortised analysis": "amortized-analysis",
     "amortized cost": "amortized-analysis",
     "array": "arrays",
+    "asymptotic analysis": "complexity-analysis",
+    "big-o notation": "complexity-analysis",
+    "binary heap": "heap",
+    "binary tree": "binary-tree",
+    "bst": "binary-search-tree",
+    "circular linked list": "linked-list",
+    "circular queue": "queue",
+    "deque": "queue",
+    "dictionary": "hash-table",
+    "doubly linked list": "linked-list",
     "dp": "dynamic-programming",
+    "edge list": "graph-representation",
+    "fifo": "queue",
+    "graph": "graph-representation",
     "greedy approach": "greedy",
     "greedy choice": "greedy",
     "growable array": "dynamic-array",
+    "hash map": "hash-table",
+    "hash set": "hash-table",
+    "inorder traversal": "binary-tree",
+    "level-order traversal": "binary-tree",
+    "lifo": "stack",
     "list (fixed-size)": "arrays",
+    "max-heap": "heap",
+    "min-heap": "heap",
     "minimum coins": "coin-change",
     "monotone queue": "monotonic-deque",
     "moving window": "sliding-window",
+    "postorder traversal": "binary-tree",
+    "preorder traversal": "binary-tree",
+    "priority queue": "heap",
+    "recursive function": "recursion",
     "resizable array": "dynamic-array",
+    "ring buffer": "queue",
+    "singly linked list": "linked-list",
+    "time complexity": "complexity-analysis",
+    "tree traversal": "binary-tree",
     "two pointer technique": "two-pointers",
     "vector": "dynamic-array"
   },
-  "content_hash": "dbf7a45033f0ebad749c5f7745a2f4690654fb80a055cfaa9e877ce55c7f2300",
+  "content_hash": "67508300f40ad32924497a7f0cc850875775e0e758426cba9bab6f2260761335",
   "counts": {
-    "concepts": 9,
+    "concepts": 19,
     "discussions": 1,
     "problems": 1
   },
@@ -69,9 +99,12 @@
       "links": {
         "discussed_in": [],
         "prerequisites": [],
-        "related": [],
+        "related": [
+          "complexity-analysis"
+        ],
         "required_by": [
-          "dynamic-array"
+          "dynamic-array",
+          "hash-table"
         ],
         "used_by": [],
         "variant_of": null,
@@ -119,9 +152,14 @@
       "links": {
         "discussed_in": [],
         "prerequisites": [],
-        "related": [],
+        "related": [
+          "linked-list"
+        ],
         "required_by": [
+          "graph-representation",
+          "hash-table",
           "monotonic-deque",
+          "queue",
           "sliding-window",
           "two-pointers"
         ],
@@ -145,6 +183,119 @@
       "type": "data-structure",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/arrays.md",
+      "xrefs": []
+    },
+    "binary-search-tree": {
+      "aliases": [
+        "bst"
+      ],
+      "complexity": {
+        "delete": {
+          "space": "O(1)",
+          "time": "O(h)"
+        },
+        "insert": {
+          "space": "O(1)",
+          "time": "O(h)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(h)"
+        },
+        "sorted-traversal": {
+          "space": "O(h)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": "binary-tree",
+        "variants": []
+      },
+      "path": "concepts/binary-search-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A binary tree where smaller keys go left and larger keys go right, so search, insert and delete follow one path.",
+      "tags": [
+        "searching",
+        "trees"
+      ],
+      "title": "Binary search tree",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/binary-search-tree.md",
+      "xrefs": []
+    },
+    "binary-tree": {
+      "aliases": [
+        "binary tree",
+        "inorder traversal",
+        "level-order traversal",
+        "postorder traversal",
+        "preorder traversal",
+        "tree traversal"
+      ],
+      "complexity": {
+        "height": {
+          "space": "O(h)",
+          "time": "O(n)"
+        },
+        "search": {
+          "space": "O(h)",
+          "time": "O(n)"
+        },
+        "traverse": {
+          "space": "O(h)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "linked-list",
+          "queue",
+          "recursion"
+        ],
+        "related": [
+          "graph-representation"
+        ],
+        "required_by": [
+          "heap"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": [
+          "binary-search-tree"
+        ]
+      },
+      "path": "concepts/binary-tree.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A hierarchy where each node has at most two children, with preorder, inorder, postorder and level-order traversals.",
+      "tags": [
+        "recursion",
+        "trees"
+      ],
+      "title": "Binary tree and traversals",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/binary-tree.md",
       "xrefs": []
     },
     "coin-change": {
@@ -192,6 +343,48 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/coin-change.md",
       "xrefs": []
     },
+    "complexity-analysis": {
+      "aliases": [
+        "asymptotic analysis",
+        "big-o notation",
+        "time complexity"
+      ],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [],
+        "related": [
+          "amortized-analysis"
+        ],
+        "required_by": [
+          "linked-list",
+          "recursion"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/complexity-analysis.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Describes how the time and memory of an algorithm grow with input size, using O, Omega and Theta notation.",
+      "tags": [
+        "complexity",
+        "math",
+        "recursion"
+      ],
+      "title": "Complexity analysis",
+      "type": "math",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/complexity-analysis.md",
+      "xrefs": []
+    },
     "dynamic-array": {
       "aliases": [
         "growable array",
@@ -224,8 +417,13 @@
         "prerequisites": [
           "amortized-analysis"
         ],
-        "related": [],
-        "required_by": [],
+        "related": [
+          "linked-list"
+        ],
+        "required_by": [
+          "heap",
+          "stack"
+        ],
         "used_by": [],
         "variant_of": "arrays",
         "variants": []
@@ -287,6 +485,65 @@
       "url": "https://fmfalgun.github.io/dsa-library/concepts/dynamic-programming.md",
       "xrefs": []
     },
+    "graph-representation": {
+      "aliases": [
+        "adjacency list",
+        "adjacency matrix",
+        "edge list",
+        "graph"
+      ],
+      "complexity": {
+        "build-adjacency-list": {
+          "space": "O(V + E)",
+          "time": "O(V + E)"
+        },
+        "build-adjacency-matrix": {
+          "space": "O(V^2)",
+          "time": "O(V^2)"
+        },
+        "edge-lookup-list": {
+          "space": "O(1)",
+          "time": "O(degree)"
+        },
+        "edge-lookup-matrix": {
+          "space": "O(1)",
+          "time": "O(1)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays",
+          "hash-table",
+          "linked-list"
+        ],
+        "related": [
+          "binary-tree"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/graph-representation.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Vertices joined by edges, stored as an adjacency list, adjacency matrix or edge list depending on density and use.",
+      "tags": [
+        "graphs"
+      ],
+      "title": "Graphs and their representation",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/graph-representation.md",
+      "xrefs": []
+    },
     "greedy": {
       "aliases": [
         "greedy approach",
@@ -325,6 +582,119 @@
       "type": "paradigm",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/greedy.md",
+      "xrefs": []
+    },
+    "hash-table": {
+      "aliases": [
+        "dictionary",
+        "hash map",
+        "hash set"
+      ],
+      "complexity": {
+        "delete": {
+          "space": "O(1)",
+          "time": "O(1) expected, O(n) worst"
+        },
+        "insert": {
+          "space": "O(1)",
+          "time": "O(1) expected, O(n) worst"
+        },
+        "lookup": {
+          "space": "O(1)",
+          "time": "O(1) expected, O(n) worst"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "amortized-analysis",
+          "arrays",
+          "linked-list"
+        ],
+        "related": [],
+        "required_by": [
+          "graph-representation"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/hash-table.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Stores key-value pairs in an array indexed by a hash of the key, giving expected O(1) insert, lookup and delete.",
+      "tags": [
+        "hashing"
+      ],
+      "title": "Hash table",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/hash-table.md",
+      "xrefs": []
+    },
+    "heap": {
+      "aliases": [
+        "binary heap",
+        "max-heap",
+        "min-heap",
+        "priority queue"
+      ],
+      "complexity": {
+        "build": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "peek": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "pop": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        },
+        "push": {
+          "space": "O(1)",
+          "time": "O(log n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "binary-tree",
+          "dynamic-array"
+        ],
+        "related": [
+          "queue"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/heap.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A complete binary tree in an array where each parent is no larger than its children, giving O(1) minimum and O(log n) updates.",
+      "tags": [
+        "heaps",
+        "trees"
+      ],
+      "title": "Heap and priority queue",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/heap.md",
       "xrefs": []
     },
     "leetcode-0239-sliding-window-maximum": {
@@ -367,6 +737,77 @@
       "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0239-sliding-window-maximum.md",
       "xrefs": []
     },
+    "linked-list": {
+      "aliases": [
+        "circular linked list",
+        "doubly linked list",
+        "singly linked list"
+      ],
+      "complexity": {
+        "access": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "delete-front": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "insert-after-node": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "insert-front": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "reverse": {
+          "space": "O(1)",
+          "time": "O(n)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "complexity-analysis"
+        ],
+        "related": [
+          "arrays",
+          "dynamic-array",
+          "queue",
+          "stack"
+        ],
+        "required_by": [
+          "binary-tree",
+          "graph-representation",
+          "hash-table"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/linked-list.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A sequence of nodes that each store a value and a link to the next node, giving O(1) insertion and removal at a known place.",
+      "tags": [
+        "linked-lists"
+      ],
+      "title": "Linked list",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/linked-list.md",
+      "xrefs": []
+    },
     "monotonic-deque": {
       "aliases": [
         "monotone queue"
@@ -389,7 +830,9 @@
         "prerequisites": [
           "arrays"
         ],
-        "related": [],
+        "related": [
+          "queue"
+        ],
         "required_by": [],
         "used_by": [
           "leetcode-0239-sliding-window-maximum"
@@ -413,6 +856,107 @@
       "type": "data-structure",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/monotonic-deque.md",
+      "xrefs": []
+    },
+    "queue": {
+      "aliases": [
+        "circular queue",
+        "deque",
+        "fifo",
+        "ring buffer"
+      ],
+      "complexity": {
+        "dequeue": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "enqueue": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "peek": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "arrays"
+        ],
+        "related": [
+          "heap",
+          "linked-list",
+          "monotonic-deque",
+          "stack"
+        ],
+        "required_by": [
+          "binary-tree"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/queue.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A collection where the first item added is the first removed, with O(1) enqueue and dequeue.",
+      "tags": [
+        "stacks-queues"
+      ],
+      "title": "Queue",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/queue.md",
+      "xrefs": []
+    },
+    "recursion": {
+      "aliases": [
+        "recursive function"
+      ],
+      "complexity": {},
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "complexity-analysis"
+        ],
+        "related": [
+          "stack"
+        ],
+        "required_by": [
+          "binary-tree"
+        ],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/recursion.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "Solves a problem by calling the same function on smaller inputs until a base case answers directly.",
+      "tags": [
+        "recursion"
+      ],
+      "title": "Recursion",
+      "type": "technique",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/recursion.md",
       "xrefs": []
     },
     "sliding-window": {
@@ -459,6 +1003,62 @@
       "type": "technique",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/concepts/sliding-window.md",
+      "xrefs": []
+    },
+    "stack": {
+      "aliases": [
+        "lifo"
+      ],
+      "complexity": {
+        "peek": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "pop": {
+          "space": "O(1)",
+          "time": "O(1)"
+        },
+        "push": {
+          "space": "O(1)",
+          "time": "O(1) amortized"
+        },
+        "search": {
+          "space": "O(1)",
+          "time": "O(n)"
+        }
+      },
+      "created": "2026-12-27",
+      "extra": {},
+      "kind": "concept",
+      "links": {
+        "discussed_in": [],
+        "prerequisites": [
+          "dynamic-array"
+        ],
+        "related": [
+          "linked-list",
+          "queue",
+          "recursion"
+        ],
+        "required_by": [],
+        "used_by": [],
+        "variant_of": null,
+        "variants": []
+      },
+      "path": "concepts/stack.md",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "status": "draft",
+      "summary": "A collection where the last item added is the first removed, with O(1) push, pop and peek.",
+      "tags": [
+        "stacks-queues"
+      ],
+      "title": "Stack",
+      "type": "data-structure",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/concepts/stack.md",
       "xrefs": []
     },
     "two-pointers": {
@@ -513,6 +1113,7 @@
     ],
     "complexity": [
       "amortized-analysis",
+      "complexity-analysis",
       "dynamic-array"
     ],
     "dynamic-programming": [
@@ -520,17 +1121,38 @@
       "coin-change",
       "dynamic-programming"
     ],
+    "graphs": [
+      "graph-representation"
+    ],
     "greedy": [
       "2026-11-17-why-greedy-fails-coin-change",
       "coin-change",
       "greedy"
+    ],
+    "hashing": [
+      "hash-table"
+    ],
+    "heaps": [
+      "heap"
+    ],
+    "linked-lists": [
+      "linked-list"
+    ],
+    "math": [
+      "complexity-analysis"
     ],
     "proofs": [
       "amortized-analysis",
       "greedy"
     ],
     "recursion": [
-      "dynamic-programming"
+      "binary-tree",
+      "complexity-analysis",
+      "dynamic-programming",
+      "recursion"
+    ],
+    "searching": [
+      "binary-search-tree"
     ],
     "sliding-window": [
       "leetcode-0239-sliding-window-maximum",
@@ -538,10 +1160,17 @@
       "sliding-window"
     ],
     "stacks-queues": [
-      "monotonic-deque"
+      "monotonic-deque",
+      "queue",
+      "stack"
     ],
     "strings": [
       "sliding-window"
+    ],
+    "trees": [
+      "binary-search-tree",
+      "binary-tree",
+      "heap"
     ],
     "two-pointers": [
       "two-pointers"

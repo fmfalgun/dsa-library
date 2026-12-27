@@ -54,6 +54,47 @@
   },
   {
     "aliases": [
+      "bst"
+    ],
+    "kind": "concept",
+    "path": "concepts/binary-search-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "binary-search-tree",
+    "status": "draft",
+    "summary": "A binary tree where smaller keys go left and larger keys go right, so search, insert and delete follow one path.",
+    "tags": [
+      "searching",
+      "trees"
+    ],
+    "title": "Binary search tree"
+  },
+  {
+    "aliases": [
+      "binary tree",
+      "inorder traversal",
+      "level-order traversal",
+      "postorder traversal",
+      "preorder traversal",
+      "tree traversal"
+    ],
+    "kind": "concept",
+    "path": "concepts/binary-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "binary-tree",
+    "status": "draft",
+    "summary": "A hierarchy where each node has at most two children, with preorder, inorder, postorder and level-order traversals.",
+    "tags": [
+      "recursion",
+      "trees"
+    ],
+    "title": "Binary tree and traversals"
+  },
+  {
+    "aliases": [
       "minimum coins"
     ],
     "kind": "concept",
@@ -69,6 +110,27 @@
       "greedy"
     ],
     "title": "Coin change"
+  },
+  {
+    "aliases": [
+      "asymptotic analysis",
+      "big-o notation",
+      "time complexity"
+    ],
+    "kind": "concept",
+    "path": "concepts/complexity-analysis.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "complexity-analysis",
+    "status": "draft",
+    "summary": "Describes how the time and memory of an algorithm grow with input size, using O, Omega and Theta notation.",
+    "tags": [
+      "complexity",
+      "math",
+      "recursion"
+    ],
+    "title": "Complexity analysis"
   },
   {
     "aliases": [
@@ -110,6 +172,26 @@
   },
   {
     "aliases": [
+      "adjacency list",
+      "adjacency matrix",
+      "edge list",
+      "graph"
+    ],
+    "kind": "concept",
+    "path": "concepts/graph-representation.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "graph-representation",
+    "status": "draft",
+    "summary": "Vertices joined by edges, stored as an adjacency list, adjacency matrix or edge list depending on density and use.",
+    "tags": [
+      "graphs"
+    ],
+    "title": "Graphs and their representation"
+  },
+  {
+    "aliases": [
       "greedy approach",
       "greedy choice"
     ],
@@ -128,6 +210,46 @@
     "title": "Greedy algorithms"
   },
   {
+    "aliases": [
+      "dictionary",
+      "hash map",
+      "hash set"
+    ],
+    "kind": "concept",
+    "path": "concepts/hash-table.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "hash-table",
+    "status": "draft",
+    "summary": "Stores key-value pairs in an array indexed by a hash of the key, giving expected O(1) insert, lookup and delete.",
+    "tags": [
+      "hashing"
+    ],
+    "title": "Hash table"
+  },
+  {
+    "aliases": [
+      "binary heap",
+      "max-heap",
+      "min-heap",
+      "priority queue"
+    ],
+    "kind": "concept",
+    "path": "concepts/heap.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "heap",
+    "status": "draft",
+    "summary": "A complete binary tree in an array where each parent is no larger than its children, giving O(1) minimum and O(log n) updates.",
+    "tags": [
+      "heaps",
+      "trees"
+    ],
+    "title": "Heap and priority queue"
+  },
+  {
     "aliases": [],
     "kind": "problem",
     "path": "problems/leetcode-0239-sliding-window-maximum.md",
@@ -142,6 +264,25 @@
       "sliding-window"
     ],
     "title": "Sliding Window Maximum"
+  },
+  {
+    "aliases": [
+      "circular linked list",
+      "doubly linked list",
+      "singly linked list"
+    ],
+    "kind": "concept",
+    "path": "concepts/linked-list.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "linked-list",
+    "status": "draft",
+    "summary": "A sequence of nodes that each store a value and a link to the next node, giving O(1) insertion and removal at a known place.",
+    "tags": [
+      "linked-lists"
+    ],
+    "title": "Linked list"
   },
   {
     "aliases": [
@@ -164,6 +305,43 @@
   },
   {
     "aliases": [
+      "circular queue",
+      "deque",
+      "fifo",
+      "ring buffer"
+    ],
+    "kind": "concept",
+    "path": "concepts/queue.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "queue",
+    "status": "draft",
+    "summary": "A collection where the first item added is the first removed, with O(1) enqueue and dequeue.",
+    "tags": [
+      "stacks-queues"
+    ],
+    "title": "Queue"
+  },
+  {
+    "aliases": [
+      "recursive function"
+    ],
+    "kind": "concept",
+    "path": "concepts/recursion.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "recursion",
+    "status": "draft",
+    "summary": "Solves a problem by calling the same function on smaller inputs until a base case answers directly.",
+    "tags": [
+      "recursion"
+    ],
+    "title": "Recursion"
+  },
+  {
+    "aliases": [
       "moving window"
     ],
     "kind": "concept",
@@ -180,6 +358,23 @@
       "strings"
     ],
     "title": "Sliding window"
+  },
+  {
+    "aliases": [
+      "lifo"
+    ],
+    "kind": "concept",
+    "path": "concepts/stack.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "stack",
+    "status": "draft",
+    "summary": "A collection where the last item added is the first removed, with O(1) push, pop and peek.",
+    "tags": [
+      "stacks-queues"
+    ],
+    "title": "Stack"
   },
   {
     "aliases": [
