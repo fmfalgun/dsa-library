@@ -830,6 +830,22 @@
   {
     "aliases": [],
     "kind": "problem",
+    "path": "problems/leetcode-0023-merge-k-sorted-lists.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0023-merge-k-sorted-lists",
+    "status": "unsolved",
+    "summary": "Merge several sorted linked lists into one sorted list.",
+    "tags": [
+      "heaps",
+      "linked-lists"
+    ],
+    "title": "Merge k Sorted Lists"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
     "path": "problems/leetcode-0033-search-in-rotated-sorted-array.md",
     "show_on": [
       "portfolio"
@@ -1070,6 +1086,149 @@
   {
     "aliases": [],
     "kind": "problem",
+    "path": "problems/leetcode-0146-lru-cache.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0146-lru-cache",
+    "status": "unsolved",
+    "summary": "A cache with O(1) operations that drops the least recently used entry when full.",
+    "tags": [
+      "hashing",
+      "interview",
+      "linked-lists"
+    ],
+    "title": "LRU Cache"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0155-min-stack.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0155-min-stack",
+    "status": "unsolved",
+    "summary": "A stack that also returns its smallest item in O(1).",
+    "tags": [
+      "stacks-queues"
+    ],
+    "title": "Min Stack"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0200-number-of-islands.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0200-number-of-islands",
+    "status": "unsolved",
+    "summary": "Count the connected groups of land cells in a grid.",
+    "tags": [
+      "graphs",
+      "matrices"
+    ],
+    "title": "Number of Islands"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0206-reverse-linked-list.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0206-reverse-linked-list",
+    "status": "unsolved",
+    "summary": "Reverse a singly linked list in place.",
+    "tags": [
+      "linked-lists"
+    ],
+    "title": "Reverse Linked List"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0207-course-schedule.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0207-course-schedule",
+    "status": "unsolved",
+    "summary": "Decide whether courses with prerequisites can all be completed.",
+    "tags": [
+      "graphs"
+    ],
+    "title": "Course Schedule"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0208-implement-trie-prefix-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0208-implement-trie-prefix-tree",
+    "status": "unsolved",
+    "summary": "Build a trie that stores words and answers word and prefix queries.",
+    "tags": [
+      "strings",
+      "tries"
+    ],
+    "title": "Implement Trie (Prefix Tree)"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0215-kth-largest-element-in-an-array.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0215-kth-largest-element-in-an-array",
+    "status": "unsolved",
+    "summary": "Find the k-th largest item of an unsorted array.",
+    "tags": [
+      "arrays",
+      "heaps",
+      "sorting"
+    ],
+    "title": "Kth Largest Element in an Array"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0236-lowest-common-ancestor-of-a-binary-tree.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0236-lowest-common-ancestor-of-a-binary-tree",
+    "status": "unsolved",
+    "summary": "Find the deepest node that has two given nodes below it or is one of them.",
+    "tags": [
+      "recursion",
+      "trees"
+    ],
+    "title": "Lowest Common Ancestor of a Binary Tree"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0238-product-of-array-except-self.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0238-product-of-array-except-self",
+    "status": "unsolved",
+    "summary": "For each position, the product of all other items, without using division.",
+    "tags": [
+      "arrays",
+      "prefix-sums"
+    ],
+    "title": "Product of Array Except Self"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
     "path": "problems/leetcode-0239-sliding-window-maximum.md",
     "show_on": [
       "portfolio"
@@ -1082,6 +1241,167 @@
       "sliding-window"
     ],
     "title": "Sliding Window Maximum"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0295-find-median-from-data-stream.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0295-find-median-from-data-stream",
+    "status": "unsolved",
+    "summary": "Keep a growing collection of numbers and return its median at any time.",
+    "tags": [
+      "heaps",
+      "sorting"
+    ],
+    "title": "Find Median from Data Stream"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0322-coin-change.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0322-coin-change",
+    "status": "unsolved",
+    "summary": "Fewest coins that add up to an amount, with unlimited coins of each kind.",
+    "tags": [
+      "dynamic-programming"
+    ],
+    "title": "Coin Change"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0347-top-k-frequent-elements.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0347-top-k-frequent-elements",
+    "status": "unsolved",
+    "summary": "Find the k values that occur most often in an array.",
+    "tags": [
+      "arrays",
+      "hashing",
+      "heaps"
+    ],
+    "title": "Top K Frequent Elements"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0416-partition-equal-subset-sum.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0416-partition-equal-subset-sum",
+    "status": "unsolved",
+    "summary": "Decide whether an array can be split into two parts with equal sums.",
+    "tags": [
+      "arrays",
+      "dynamic-programming"
+    ],
+    "title": "Partition Equal Subset Sum"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0560-subarray-sum-equals-k.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0560-subarray-sum-equals-k",
+    "status": "unsolved",
+    "summary": "Count the runs of neighbouring items with a given sum.",
+    "tags": [
+      "arrays",
+      "hashing",
+      "prefix-sums"
+    ],
+    "title": "Subarray Sum Equals K"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0684-redundant-connection.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0684-redundant-connection",
+    "status": "unsolved",
+    "summary": "Find the edge that closes the cycle in a tree with one extra edge.",
+    "tags": [
+      "graphs",
+      "union-find"
+    ],
+    "title": "Redundant Connection"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0739-daily-temperatures.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0739-daily-temperatures",
+    "status": "unsolved",
+    "summary": "For each day, the number of days until a warmer one.",
+    "tags": [
+      "arrays",
+      "stacks-queues"
+    ],
+    "title": "Daily Temperatures"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0743-network-delay-time.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0743-network-delay-time",
+    "status": "unsolved",
+    "summary": "Time until a signal from one node of a directed network reaches all others.",
+    "tags": [
+      "graphs",
+      "shortest-paths"
+    ],
+    "title": "Network Delay Time"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-0875-koko-eating-bananas.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-0875-koko-eating-bananas",
+    "status": "unsolved",
+    "summary": "Smallest eating speed that finishes all piles within a number of hours.",
+    "tags": [
+      "arrays",
+      "binary-search"
+    ],
+    "title": "Koko Eating Bananas"
+  },
+  {
+    "aliases": [],
+    "kind": "problem",
+    "path": "problems/leetcode-1143-longest-common-subsequence.md",
+    "show_on": [
+      "portfolio"
+    ],
+    "slug": "leetcode-1143-longest-common-subsequence",
+    "status": "unsolved",
+    "summary": "Length of the longest sequence of characters that occurs in order in two strings.",
+    "tags": [
+      "dynamic-programming",
+      "strings"
+    ],
+    "title": "Longest Common Subsequence"
   },
   {
     "aliases": [

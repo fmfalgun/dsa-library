@@ -134,11 +134,11 @@
     "z-array": "z-algorithm",
     "z-function": "z-algorithm"
   },
-  "content_hash": "40be611b4927fbb6eb44b87120839d116807842c023643a3d312b36636bab0dc",
+  "content_hash": "1298f518d3da6d910d82d7ae8b07adff3c4a710cc6c4a515e293fa0f88061168",
   "counts": {
     "concepts": 67,
     "discussions": 1,
-    "problems": 21
+    "problems": 41
   },
   "diagnostics": {
     "warnings": []
@@ -591,7 +591,8 @@
           "longest-increasing-subsequence"
         ],
         "used_by": [
-          "leetcode-0033-search-in-rotated-sorted-array"
+          "leetcode-0033-search-in-rotated-sorted-array",
+          "leetcode-0875-koko-eating-bananas"
         ],
         "variant_of": null,
         "variants": []
@@ -720,7 +721,8 @@
         ],
         "used_by": [
           "leetcode-0098-validate-binary-search-tree",
-          "leetcode-0102-binary-tree-level-order-traversal"
+          "leetcode-0102-binary-tree-level-order-traversal",
+          "leetcode-0236-lowest-common-ancestor-of-a-binary-tree"
         ],
         "variant_of": null,
         "variants": [
@@ -777,7 +779,8 @@
           "fast-exponentiation"
         ],
         "used_by": [
-          "leetcode-0078-subsets"
+          "leetcode-0078-subsets",
+          "leetcode-0416-partition-equal-subset-sum"
         ],
         "variant_of": null,
         "variants": []
@@ -830,7 +833,8 @@
           "maximum-flow"
         ],
         "used_by": [
-          "leetcode-0102-binary-tree-level-order-traversal"
+          "leetcode-0102-binary-tree-level-order-traversal",
+          "leetcode-0200-number-of-islands"
         ],
         "variant_of": null,
         "variants": []
@@ -981,7 +985,9 @@
           "radix-sort"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0347-top-k-frequent-elements"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1026,7 +1032,9 @@
           "knapsack"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0322-coin-change"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1186,7 +1194,10 @@
           "topological-sort"
         ],
         "used_by": [
-          "leetcode-0079-word-search"
+          "leetcode-0079-word-search",
+          "leetcode-0200-number-of-islands",
+          "leetcode-0207-course-schedule",
+          "leetcode-0236-lowest-common-ancestor-of-a-binary-tree"
         ],
         "variant_of": null,
         "variants": []
@@ -1244,7 +1255,9 @@
           "prim"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0743-network-delay-time"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -1292,6 +1305,7 @@
           "segment-tree"
         ],
         "used_by": [
+          "leetcode-0023-merge-k-sorted-lists",
           "leetcode-0053-maximum-subarray"
         ],
         "variant_of": null,
@@ -1405,7 +1419,10 @@
           "leetcode-0053-maximum-subarray",
           "leetcode-0070-climbing-stairs",
           "leetcode-0121-best-time-to-buy-and-sell-stock",
-          "leetcode-0139-word-break"
+          "leetcode-0139-word-break",
+          "leetcode-0322-coin-change",
+          "leetcode-0416-partition-equal-subset-sum",
+          "leetcode-1143-longest-common-subsequence"
         ],
         "variant_of": null,
         "variants": []
@@ -1840,7 +1857,10 @@
           "leetcode-0049-group-anagrams",
           "leetcode-0076-minimum-window-substring",
           "leetcode-0128-longest-consecutive-sequence",
-          "leetcode-0139-word-break"
+          "leetcode-0139-word-break",
+          "leetcode-0146-lru-cache",
+          "leetcode-0347-top-k-frequent-elements",
+          "leetcode-0560-subarray-sum-equals-k"
         ],
         "variant_of": null,
         "variants": []
@@ -1907,7 +1927,12 @@
           "huffman-coding",
           "prim"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0023-merge-k-sorted-lists",
+          "leetcode-0215-kth-largest-element-in-an-array",
+          "leetcode-0295-find-median-from-data-stream",
+          "leetcode-0347-top-k-frequent-elements"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -2170,7 +2195,9 @@
           "greedy"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0416-partition-equal-subset-sum"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -2253,7 +2280,8 @@
         "follow_up_of": null,
         "follow_ups": [],
         "similar": [
-          "leetcode-0015-3sum"
+          "leetcode-0015-3sum",
+          "leetcode-0560-subarray-sum-equals-k"
         ],
         "uses": [
           "hash-table"
@@ -2409,7 +2437,9 @@
         "discussed_in": [],
         "follow_up_of": null,
         "follow_ups": [],
-        "similar": [],
+        "similar": [
+          "leetcode-0023-merge-k-sorted-lists"
+        ],
         "uses": [
           "linked-list",
           "merge-sort"
@@ -2433,6 +2463,47 @@
       "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0021-merge-two-sorted-lists.md",
       "xrefs": []
     },
+    "leetcode-0023-merge-k-sorted-lists": {
+      "created": "2026-12-27",
+      "difficulty": "Hard",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0021-merge-two-sorted-lists"
+        ],
+        "uses": [
+          "divide-and-conquer",
+          "heap",
+          "linked-list"
+        ]
+      },
+      "path": "problems/leetcode-0023-merge-k-sorted-lists.md",
+      "problem_url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "23",
+      "status": "unsolved",
+      "summary": "Merge several sorted linked lists into one sorted list.",
+      "tags": [
+        "heaps",
+        "linked-lists"
+      ],
+      "title": "Merge k Sorted Lists",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0023-merge-k-sorted-lists.md",
+      "xrefs": []
+    },
     "leetcode-0033-search-in-rotated-sorted-array": {
       "created": "2026-12-27",
       "difficulty": "Medium",
@@ -2446,7 +2517,9 @@
         "discussed_in": [],
         "follow_up_of": null,
         "follow_ups": [],
-        "similar": [],
+        "similar": [
+          "leetcode-0875-koko-eating-bananas"
+        ],
         "uses": [
           "binary-search"
         ]
@@ -3006,6 +3079,347 @@
       "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0141-linked-list-cycle.md",
       "xrefs": []
     },
+    "leetcode-0146-lru-cache": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "hash-table",
+          "linked-list"
+        ]
+      },
+      "path": "problems/leetcode-0146-lru-cache.md",
+      "problem_url": "https://leetcode.com/problems/lru-cache/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "146",
+      "status": "unsolved",
+      "summary": "A cache with O(1) operations that drops the least recently used entry when full.",
+      "tags": [
+        "hashing",
+        "interview",
+        "linked-lists"
+      ],
+      "title": "LRU Cache",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0146-lru-cache.md",
+      "xrefs": []
+    },
+    "leetcode-0155-min-stack": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "stack"
+        ]
+      },
+      "path": "problems/leetcode-0155-min-stack.md",
+      "problem_url": "https://leetcode.com/problems/min-stack/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "155",
+      "status": "unsolved",
+      "summary": "A stack that also returns its smallest item in O(1).",
+      "tags": [
+        "stacks-queues"
+      ],
+      "title": "Min Stack",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0155-min-stack.md",
+      "xrefs": []
+    },
+    "leetcode-0200-number-of-islands": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "breadth-first-search",
+          "depth-first-search",
+          "union-find"
+        ]
+      },
+      "path": "problems/leetcode-0200-number-of-islands.md",
+      "problem_url": "https://leetcode.com/problems/number-of-islands/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "200",
+      "status": "unsolved",
+      "summary": "Count the connected groups of land cells in a grid.",
+      "tags": [
+        "graphs",
+        "matrices"
+      ],
+      "title": "Number of Islands",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0200-number-of-islands.md",
+      "xrefs": []
+    },
+    "leetcode-0206-reverse-linked-list": {
+      "created": "2026-12-27",
+      "difficulty": "Easy",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "linked-list"
+        ]
+      },
+      "path": "problems/leetcode-0206-reverse-linked-list.md",
+      "problem_url": "https://leetcode.com/problems/reverse-linked-list/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "206",
+      "status": "unsolved",
+      "summary": "Reverse a singly linked list in place.",
+      "tags": [
+        "linked-lists"
+      ],
+      "title": "Reverse Linked List",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0206-reverse-linked-list.md",
+      "xrefs": []
+    },
+    "leetcode-0207-course-schedule": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "depth-first-search",
+          "topological-sort"
+        ]
+      },
+      "path": "problems/leetcode-0207-course-schedule.md",
+      "problem_url": "https://leetcode.com/problems/course-schedule/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "207",
+      "status": "unsolved",
+      "summary": "Decide whether courses with prerequisites can all be completed.",
+      "tags": [
+        "graphs"
+      ],
+      "title": "Course Schedule",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0207-course-schedule.md",
+      "xrefs": []
+    },
+    "leetcode-0208-implement-trie-prefix-tree": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "trie"
+        ]
+      },
+      "path": "problems/leetcode-0208-implement-trie-prefix-tree.md",
+      "problem_url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "208",
+      "status": "unsolved",
+      "summary": "Build a trie that stores words and answers word and prefix queries.",
+      "tags": [
+        "strings",
+        "tries"
+      ],
+      "title": "Implement Trie (Prefix Tree)",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0208-implement-trie-prefix-tree.md",
+      "xrefs": []
+    },
+    "leetcode-0215-kth-largest-element-in-an-array": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0295-find-median-from-data-stream",
+          "leetcode-0347-top-k-frequent-elements"
+        ],
+        "uses": [
+          "heap",
+          "quickselect"
+        ]
+      },
+      "path": "problems/leetcode-0215-kth-largest-element-in-an-array.md",
+      "problem_url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "215",
+      "status": "unsolved",
+      "summary": "Find the k-th largest item of an unsorted array.",
+      "tags": [
+        "arrays",
+        "heaps",
+        "sorting"
+      ],
+      "title": "Kth Largest Element in an Array",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0215-kth-largest-element-in-an-array.md",
+      "xrefs": []
+    },
+    "leetcode-0236-lowest-common-ancestor-of-a-binary-tree": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "binary-tree",
+          "depth-first-search"
+        ]
+      },
+      "path": "problems/leetcode-0236-lowest-common-ancestor-of-a-binary-tree.md",
+      "problem_url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "236",
+      "status": "unsolved",
+      "summary": "Find the deepest node that has two given nodes below it or is one of them.",
+      "tags": [
+        "recursion",
+        "trees"
+      ],
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0236-lowest-common-ancestor-of-a-binary-tree.md",
+      "xrefs": []
+    },
+    "leetcode-0238-product-of-array-except-self": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "prefix-sums"
+        ]
+      },
+      "path": "problems/leetcode-0238-product-of-array-except-self.md",
+      "problem_url": "https://leetcode.com/problems/product-of-array-except-self/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "238",
+      "status": "unsolved",
+      "summary": "For each position, the product of all other items, without using division.",
+      "tags": [
+        "arrays",
+        "prefix-sums"
+      ],
+      "title": "Product of Array Except Self",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0238-product-of-array-except-self.md",
+      "xrefs": []
+    },
     "leetcode-0239-sliding-window-maximum": {
       "created": "2026-11-18",
       "difficulty": "Hard",
@@ -3044,6 +3458,392 @@
       "title": "Sliding Window Maximum",
       "updated": "2026-11-24",
       "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0239-sliding-window-maximum.md",
+      "xrefs": []
+    },
+    "leetcode-0295-find-median-from-data-stream": {
+      "created": "2026-12-27",
+      "difficulty": "Hard",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0215-kth-largest-element-in-an-array"
+        ],
+        "uses": [
+          "heap"
+        ]
+      },
+      "path": "problems/leetcode-0295-find-median-from-data-stream.md",
+      "problem_url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "295",
+      "status": "unsolved",
+      "summary": "Keep a growing collection of numbers and return its median at any time.",
+      "tags": [
+        "heaps",
+        "sorting"
+      ],
+      "title": "Find Median from Data Stream",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0295-find-median-from-data-stream.md",
+      "xrefs": []
+    },
+    "leetcode-0322-coin-change": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "coin-change",
+          "dynamic-programming"
+        ]
+      },
+      "path": "problems/leetcode-0322-coin-change.md",
+      "problem_url": "https://leetcode.com/problems/coin-change/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "322",
+      "status": "unsolved",
+      "summary": "Fewest coins that add up to an amount, with unlimited coins of each kind.",
+      "tags": [
+        "dynamic-programming"
+      ],
+      "title": "Coin Change",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0322-coin-change.md",
+      "xrefs": []
+    },
+    "leetcode-0347-top-k-frequent-elements": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0215-kth-largest-element-in-an-array"
+        ],
+        "uses": [
+          "bucket-sort",
+          "hash-table",
+          "heap"
+        ]
+      },
+      "path": "problems/leetcode-0347-top-k-frequent-elements.md",
+      "problem_url": "https://leetcode.com/problems/top-k-frequent-elements/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "347",
+      "status": "unsolved",
+      "summary": "Find the k values that occur most often in an array.",
+      "tags": [
+        "arrays",
+        "hashing",
+        "heaps"
+      ],
+      "title": "Top K Frequent Elements",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0347-top-k-frequent-elements.md",
+      "xrefs": []
+    },
+    "leetcode-0416-partition-equal-subset-sum": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "bit-manipulation",
+          "dynamic-programming",
+          "knapsack"
+        ]
+      },
+      "path": "problems/leetcode-0416-partition-equal-subset-sum.md",
+      "problem_url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "416",
+      "status": "unsolved",
+      "summary": "Decide whether an array can be split into two parts with equal sums.",
+      "tags": [
+        "arrays",
+        "dynamic-programming"
+      ],
+      "title": "Partition Equal Subset Sum",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0416-partition-equal-subset-sum.md",
+      "xrefs": []
+    },
+    "leetcode-0560-subarray-sum-equals-k": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0001-two-sum"
+        ],
+        "uses": [
+          "hash-table",
+          "prefix-sums"
+        ]
+      },
+      "path": "problems/leetcode-0560-subarray-sum-equals-k.md",
+      "problem_url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "560",
+      "status": "unsolved",
+      "summary": "Count the runs of neighbouring items with a given sum.",
+      "tags": [
+        "arrays",
+        "hashing",
+        "prefix-sums"
+      ],
+      "title": "Subarray Sum Equals K",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0560-subarray-sum-equals-k.md",
+      "xrefs": []
+    },
+    "leetcode-0684-redundant-connection": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "union-find"
+        ]
+      },
+      "path": "problems/leetcode-0684-redundant-connection.md",
+      "problem_url": "https://leetcode.com/problems/redundant-connection/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "684",
+      "status": "unsolved",
+      "summary": "Find the edge that closes the cycle in a tree with one extra edge.",
+      "tags": [
+        "graphs",
+        "union-find"
+      ],
+      "title": "Redundant Connection",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0684-redundant-connection.md",
+      "xrefs": []
+    },
+    "leetcode-0739-daily-temperatures": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "monotonic-stack"
+        ]
+      },
+      "path": "problems/leetcode-0739-daily-temperatures.md",
+      "problem_url": "https://leetcode.com/problems/daily-temperatures/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "739",
+      "status": "unsolved",
+      "summary": "For each day, the number of days until a warmer one.",
+      "tags": [
+        "arrays",
+        "stacks-queues"
+      ],
+      "title": "Daily Temperatures",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0739-daily-temperatures.md",
+      "xrefs": []
+    },
+    "leetcode-0743-network-delay-time": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "dijkstra"
+        ]
+      },
+      "path": "problems/leetcode-0743-network-delay-time.md",
+      "problem_url": "https://leetcode.com/problems/network-delay-time/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "743",
+      "status": "unsolved",
+      "summary": "Time until a signal from one node of a directed network reaches all others.",
+      "tags": [
+        "graphs",
+        "shortest-paths"
+      ],
+      "title": "Network Delay Time",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0743-network-delay-time.md",
+      "xrefs": []
+    },
+    "leetcode-0875-koko-eating-bananas": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [
+          "leetcode-0033-search-in-rotated-sorted-array"
+        ],
+        "uses": [
+          "binary-search"
+        ]
+      },
+      "path": "problems/leetcode-0875-koko-eating-bananas.md",
+      "problem_url": "https://leetcode.com/problems/koko-eating-bananas/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "875",
+      "status": "unsolved",
+      "summary": "Smallest eating speed that finishes all piles within a number of hours.",
+      "tags": [
+        "arrays",
+        "binary-search"
+      ],
+      "title": "Koko Eating Bananas",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-0875-koko-eating-bananas.md",
+      "xrefs": []
+    },
+    "leetcode-1143-longest-common-subsequence": {
+      "created": "2026-12-27",
+      "difficulty": "Medium",
+      "extra": {},
+      "found_via": [],
+      "kind": "problem",
+      "languages": [
+        "python"
+      ],
+      "links": {
+        "discussed_in": [],
+        "follow_up_of": null,
+        "follow_ups": [],
+        "similar": [],
+        "uses": [
+          "dynamic-programming",
+          "longest-common-subsequence"
+        ]
+      },
+      "path": "problems/leetcode-1143-longest-common-subsequence.md",
+      "problem_url": "https://leetcode.com/problems/longest-common-subsequence/",
+      "refs": [],
+      "show_on": [
+        "portfolio"
+      ],
+      "source": "leetcode",
+      "source_id": "1143",
+      "status": "unsolved",
+      "summary": "Length of the longest sequence of characters that occurs in order in two strings.",
+      "tags": [
+        "dynamic-programming",
+        "strings"
+      ],
+      "title": "Longest Common Subsequence",
+      "updated": "2026-12-27",
+      "url": "https://fmfalgun.github.io/dsa-library/problems/leetcode-1143-longest-common-subsequence.md",
       "xrefs": []
     },
     "linear-search": {
@@ -3152,7 +3952,10 @@
         ],
         "used_by": [
           "leetcode-0021-merge-two-sorted-lists",
-          "leetcode-0141-linked-list-cycle"
+          "leetcode-0023-merge-k-sorted-lists",
+          "leetcode-0141-linked-list-cycle",
+          "leetcode-0146-lru-cache",
+          "leetcode-0206-reverse-linked-list"
         ],
         "variant_of": null,
         "variants": []
@@ -3200,7 +4003,9 @@
           "longest-increasing-subsequence"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-1143-longest-common-subsequence"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3496,7 +4301,9 @@
           "monotonic-deque"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0739-daily-temperatures"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3551,7 +4358,10 @@
           "sliding-window"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0238-product-of-array-except-self",
+          "leetcode-0560-subarray-sum-equals-k"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -3780,7 +4590,9 @@
           "heap"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0215-kth-largest-element-in-an-array"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -4255,7 +5067,8 @@
           "monotonic-stack"
         ],
         "used_by": [
-          "leetcode-0020-valid-parentheses"
+          "leetcode-0020-valid-parentheses",
+          "leetcode-0155-min-stack"
         ],
         "variant_of": null,
         "variants": []
@@ -4349,7 +5162,9 @@
         "required_by": [
           "strongly-connected-components"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0207-course-schedule"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -4401,7 +5216,9 @@
           "huffman-coding"
         ],
         "required_by": [],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0208-implement-trie-prefix-tree"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -4503,7 +5320,10 @@
         "required_by": [
           "kruskal"
         ],
-        "used_by": [],
+        "used_by": [
+          "leetcode-0200-number-of-islands",
+          "leetcode-0684-redundant-connection"
+        ],
         "variant_of": null,
         "variants": []
       },
@@ -4589,7 +5409,14 @@
       "leetcode-0053-maximum-subarray",
       "leetcode-0121-best-time-to-buy-and-sell-stock",
       "leetcode-0128-longest-consecutive-sequence",
+      "leetcode-0215-kth-largest-element-in-an-array",
+      "leetcode-0238-product-of-array-except-self",
       "leetcode-0239-sliding-window-maximum",
+      "leetcode-0347-top-k-frequent-elements",
+      "leetcode-0416-partition-equal-subset-sum",
+      "leetcode-0560-subarray-sum-equals-k",
+      "leetcode-0739-daily-temperatures",
+      "leetcode-0875-koko-eating-bananas",
       "linear-search",
       "longest-increasing-subsequence",
       "monotonic-deque",
@@ -4607,6 +5434,7 @@
     "binary-search": [
       "binary-search",
       "leetcode-0033-search-in-rotated-sorted-array",
+      "leetcode-0875-koko-eating-bananas",
       "longest-increasing-subsequence"
     ],
     "bit-manipulation": [
@@ -4639,6 +5467,9 @@
       "leetcode-0053-maximum-subarray",
       "leetcode-0070-climbing-stairs",
       "leetcode-0139-word-break",
+      "leetcode-0322-coin-change",
+      "leetcode-0416-partition-equal-subset-sum",
+      "leetcode-1143-longest-common-subsequence",
       "longest-common-subsequence",
       "longest-increasing-subsequence",
       "matrix-chain-multiplication"
@@ -4652,6 +5483,10 @@
       "floyd-warshall",
       "graph-representation",
       "kruskal",
+      "leetcode-0200-number-of-islands",
+      "leetcode-0207-course-schedule",
+      "leetcode-0684-redundant-connection",
+      "leetcode-0743-network-delay-time",
       "maximum-flow",
       "prim",
       "strongly-connected-components",
@@ -4677,6 +5512,9 @@
       "leetcode-0049-group-anagrams",
       "leetcode-0076-minimum-window-substring",
       "leetcode-0128-longest-consecutive-sequence",
+      "leetcode-0146-lru-cache",
+      "leetcode-0347-top-k-frequent-elements",
+      "leetcode-0560-subarray-sum-equals-k",
       "rabin-karp"
     ],
     "heaps": [
@@ -4684,15 +5522,25 @@
       "heap",
       "heap-sort",
       "huffman-coding",
+      "leetcode-0023-merge-k-sorted-lists",
+      "leetcode-0215-kth-largest-element-in-an-array",
+      "leetcode-0295-find-median-from-data-stream",
+      "leetcode-0347-top-k-frequent-elements",
       "prim"
     ],
     "intervals": [
       "activity-selection",
       "leetcode-0056-merge-intervals"
     ],
+    "interview": [
+      "leetcode-0146-lru-cache"
+    ],
     "linked-lists": [
       "leetcode-0021-merge-two-sorted-lists",
+      "leetcode-0023-merge-k-sorted-lists",
       "leetcode-0141-linked-list-cycle",
+      "leetcode-0146-lru-cache",
+      "leetcode-0206-reverse-linked-list",
       "linked-list"
     ],
     "math": [
@@ -4706,6 +5554,7 @@
       "fast-exponentiation",
       "floyd-warshall",
       "leetcode-0079-word-search",
+      "leetcode-0200-number-of-islands",
       "matrix-chain-multiplication"
     ],
     "number-theory": [
@@ -4715,6 +5564,8 @@
     ],
     "prefix-sums": [
       "fenwick-tree",
+      "leetcode-0238-product-of-array-except-self",
+      "leetcode-0560-subarray-sum-equals-k",
       "prefix-sums"
     ],
     "proofs": [
@@ -4729,6 +5580,7 @@
       "divide-and-conquer",
       "dynamic-programming",
       "leetcode-0098-validate-binary-search-tree",
+      "leetcode-0236-lowest-common-ancestor-of-a-binary-tree",
       "merge-sort",
       "quick-sort",
       "recursion"
@@ -4754,7 +5606,8 @@
       "bellman-ford",
       "breadth-first-search",
       "dijkstra",
-      "floyd-warshall"
+      "floyd-warshall",
+      "leetcode-0743-network-delay-time"
     ],
     "sliding-window": [
       "leetcode-0003-longest-substring-without-repeating-characters",
@@ -4774,6 +5627,8 @@
       "kruskal",
       "leetcode-0015-3sum",
       "leetcode-0056-merge-intervals",
+      "leetcode-0215-kth-largest-element-in-an-array",
+      "leetcode-0295-find-median-from-data-stream",
       "merge-sort",
       "quick-sort",
       "radix-sort",
@@ -4782,6 +5637,8 @@
     "stacks-queues": [
       "leetcode-0020-valid-parentheses",
       "leetcode-0102-binary-tree-level-order-traversal",
+      "leetcode-0155-min-stack",
+      "leetcode-0739-daily-temperatures",
       "monotonic-deque",
       "monotonic-stack",
       "queue",
@@ -4795,6 +5652,8 @@
       "leetcode-0049-group-anagrams",
       "leetcode-0076-minimum-window-substring",
       "leetcode-0139-word-break",
+      "leetcode-0208-implement-trie-prefix-tree",
+      "leetcode-1143-longest-common-subsequence",
       "longest-common-subsequence",
       "rabin-karp",
       "sliding-window",
@@ -4810,11 +5669,13 @@
       "huffman-coding",
       "leetcode-0098-validate-binary-search-tree",
       "leetcode-0102-binary-tree-level-order-traversal",
+      "leetcode-0236-lowest-common-ancestor-of-a-binary-tree",
       "red-black-tree",
       "segment-tree",
       "trie"
     ],
     "tries": [
+      "leetcode-0208-implement-trie-prefix-tree",
       "trie"
     ],
     "two-pointers": [
@@ -4825,6 +5686,7 @@
     ],
     "union-find": [
       "kruskal",
+      "leetcode-0684-redundant-connection",
       "union-find"
     ]
   },
